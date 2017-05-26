@@ -1,22 +1,23 @@
 include <Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
+use <alu-profile-40.scad>
 
 external=500;
-profilewidth=25;
+profilewidth=40;
 
 bed=300;
 
 translate([0,0,external/2]){
     //Z
-    2525Profile(external);
-    translate([0,external-profilewidth,0]) 2525Profile(external);
-    translate([external-profilewidth,external-profilewidth,0]) 2525Profile(external);
-    translate([external-profilewidth,0,0]) 2525Profile(external);
+    AluProfile40(external);
+    translate([0,external-profilewidth,0]) AluProfile40(external);
+    translate([external-profilewidth,external-profilewidth,0]) AluProfile40(external);
+    translate([external-profilewidth,0,0]) AluProfile40(external);
 }
-translate([(external-profilewidth)/2,0,external-profilewidth/2]) rotate([0,90,0]){
+translate([(external)/2,0,external]) rotate([0,90,0]){
     //X
     XYframe();
 }
-translate([(external-profilewidth),(external-profilewidth)/2,external-profilewidth/2]) rotate([0,90,90]){
+translate([(external),(external)/2,external]) rotate([0,90,90]){
     //Y
     XYframe();
 }
@@ -34,8 +35,8 @@ translate([(external-bed)/2+10,l/2+45-profilewidth/2+5,50]) rotate([0,90,90]) 20
 translate([(external-bed)/2+bed-10,l/2+45-profilewidth/2+5,50]) rotate([0,90,90]) 2020Profile(l);
 
 module XYframe(){
-    2525Profile(external-2*profilewidth);
-    translate([0,external-profilewidth,0]) 2525Profile(external-2*profilewidth);
-    translate([external-profilewidth,external-profilewidth,0]) 2525Profile(external-2*profilewidth);
-    translate([external-profilewidth,0,0]) 2525Profile(external-2*profilewidth);
+    AluProfile40(external-2*profilewidth);
+    translate([0,external-profilewidth,0]) AluProfile40(external-2*profilewidth);
+    translate([external-profilewidth,external-profilewidth,0]) AluProfile40(external-2*profilewidth);
+    translate([external-profilewidth,0,0]) AluProfile40(external-2*profilewidth);
 }
