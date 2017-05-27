@@ -19,18 +19,18 @@ h = clamp_wall_height;
 tol = 1;
 
 rotate([0,-90,0]) {
-    YAxisClamp();
-    //translate([0,0,-36/2]) translate([0,-50+width/3,0]) rotate([180,180,90]) AngleFastener([2.5,50,36],33,8); //replace this with angle
+    YAxisClamp(width, height, rod_diameter, bolt_diameter, thickness, clamp_wall_thickness, clamp_wall_height, bottom_thickness);
+    //translate([0,0,-36/2]) translate([0,-50+width/3,0]) rotate([180,180,90]) AngleFastener([2.5,50,36],33,8);
 }
 
-use <angle_fastener.scad>
+use <angle-fastener.scad>
 
-module YAxisClamp(){
+module YAxisClamp(width = width, height = height, rod_diameter = rod_diameter, bolt_diameter = bolt_diameter, thickness = thickness, clamp_wall_thickness = clamp_wall_thickness, clamp_wall_height = clamp_wall_height, bottom_thickness = bottom_thickness){
     w = width;
     difference(){
         translate([0,0,-12.5]) difference(){
             cube([thickness,w,25]);
-            cube([2.5,w/3,35]); 
+            cube([2.5,YAxisClampAngleOverlap(),35]); 
         }
         //screw holes
         translate([0,10,0]) rotate([0,90,0]) cylinder(h=20,r=M+1);
@@ -47,3 +47,6 @@ module YAxisClamp(){
     }
      
 }
+
+function YAxisClampSize() = [width, thickness, height];
+function YAxisClampAngleOverlap() = width/3;
