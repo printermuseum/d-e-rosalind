@@ -1,6 +1,7 @@
 include <Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
 use <alu-profile-40.scad>
 use <angle-fastener.scad>
+use <x-axis-clamp.scad>
 
 external=500;
 profilewidth=40;
@@ -62,6 +63,14 @@ translate([external-YClampOffset, profilewidth, external-profilewidth/2]) rotate
 use <mechanical.scad>
 translate([YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) rotate([-90,0,0]) LM10LUU();
 translate([external-YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) rotate([-90,0,0]) LM10LUU();
+
+//x-axis
+
+translate([YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) x_axis_clamp();
+translate([external-YClampOffset, profilewidth+xcarriageposition+x_axis_clamp_size()[1], external - profilewidth/2]) rotate([0,0,180]) x_axis_clamp();
+
+
+
 module XYframe(){
     AluProfile40(external-2*profilewidth);
     translate([0,external-profilewidth,0]) AluProfile40(external-2*profilewidth);
