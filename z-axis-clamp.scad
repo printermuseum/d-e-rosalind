@@ -1,0 +1,52 @@
+use <lib/nutsnbolts/cyl_head_bolt.scad>
+
+thickness = 6;
+rod = 8;
+bolt = 8;
+
+mtol = 1;
+
+//z_axis_clamp();
+
+print();
+
+
+height = bolt+8;
+fastener_width=height*3;
+
+module print(){
+    rotate ([0,-90,0]) translate([thickness+rod/2,0,0]) z_axis_clamp();
+}
+
+module z_axis_clamp(){
+    z_axis_clamp_internal();
+}
+
+module z_axis_clamp_internal(){
+    difference(){
+        union() {translate([rod/2,-3*thickness/2,0]) cube([thickness*2,thickness,height]);
+        translate([rod/2,1*thickness/2,0]) cube([thickness*2,thickness,height]);
+            difference(){
+            cylinder(d=rod+thickness*2, h=height );
+            cylinder(d=rod, h=height);
+            translate([0,-thickness/2,0]) cube([thickness*2,thickness,height]);
+        }
+    }
+    //screw
+    h=(thickness*2+rod)*2;
+    translate([rod/2+thickness,h/2,height/2]) rotate([90,0,0]) cylinder(d=3, h=h);
+    
+    //nut & head traps
+    translate([rod/2+thickness,thickness,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
+    translate([rod/2+thickness,-thickness,height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
+    }
+            
+    difference(){
+        translate([-rod/2-thickness,-fastener_width/2,0]) cube([thickness, fastener_width, height]);
+        //screw
+        translate([-rod/2-thickness,fastener_width/3,height/2]) rotate([0,90,0]) cylinder(d=bolt+mtol, h=thickness);
+        translate([-rod/2-thickness,-fastener_width/3,height/2]) rotate([0,90,0]) cylinder(d=bolt+mtol, h=thickness);
+
+    }
+    
+}

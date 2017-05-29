@@ -6,7 +6,7 @@ use <x-axis-clamp.scad>
 external=500;
 profilewidth=40;
 
-xcarriageposition = 70;
+xcarriageposition = 170;
 
 bed=300;
 
@@ -67,7 +67,7 @@ translate([external-YClampOffset, profilewidth+xcarriageposition, external - pro
 //x-axis
 
 translate([YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) x_axis_clamp();
-translate([external-YClampOffset, profilewidth+xcarriageposition+x_axis_clamp_size()[1], external - profilewidth/2]) rotate([0,0,180]) x_axis_clamp();
+translate([external-YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) rotate([0,0,0]) x_axis_clamp();
 
 
 

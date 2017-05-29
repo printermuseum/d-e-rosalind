@@ -2,7 +2,7 @@ use <mechanical.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <x-clamp-bolts.scad>
 
-mtol = 0.5;
+mtol = 1;
 
 sthick = 5;
 bearingHeight = 7;
@@ -31,9 +31,9 @@ alurodY = lpl/2;
 
 bottom = alurodZ-alu_rod_d-alu_rod_dist;
 
-//x_axis_clamp(true);
+x_axis_clamp(true);
 
-print();
+//print();
 
 function x_axis_clamp_size() = [lpw,lpl,lph];
 
@@ -60,7 +60,7 @@ module x_axis_clamp(original_coords=false){
         
         translate([-1,1,-1]) upper_rail_clamp();
         
-        x_rails();
+        //x_rails();
         
         translate([0,0,-1]) lower_rail_clamp();
     }
@@ -98,6 +98,8 @@ module whole(){
         translate([0,0,lph-5]) clamp_screws();
         translate([0,0,bearing2Z+bearingHeight+mtol+sthick+5]) clamp_screws();
     
+        x_rails(2*mtol);
+        
         //upper rail clamp
         upper_rail_clamp_cut();
         
@@ -117,9 +119,9 @@ module whole(){
     
 }
 
-module x_rails(){
-    translate([-1,alurodY,alurodZ]) rotate([0,90,0]) cylinder(d=alu_rod_d, h=200+lpw/2+1); //x-rail
-    translate([lpw/2,alurodY,alurodZ-alu_rod_dist]) rotate([0,90,0]) cylinder(d=alu_rod_d, h=400/2); //x-rail
+module x_rails(tolerance=0){
+    translate([-1,alurodY,alurodZ]) rotate([0,90,0]) cylinder(d=alu_rod_d+tolerance, h=200+lpw/2+1); //x-rail
+    translate([lpw/2,alurodY,alurodZ-alu_rod_dist]) rotate([0,90,0]) cylinder(d=alu_rod_d+tolerance, h=400/2); //x-rail
 }
 
 module upper_rail_clamp(){
@@ -132,13 +134,13 @@ module upper_rail_clamp(){
 
 module upper_rail_clamp_screws(){
     //vertical screw
-    translate([lpw/4,lpl-2*sthick,0]) {
+    translate([5*lpw/16,lpl-2*sthick,0]) {
         cylinder(d=3+mtol, h= screw_end2);
         cylinder(d=6,h=3);
         translate([0,0,screw_end2]) nutcatch_parallel("M3",l=3);
     }
     //horizontal screw
-    translate([lpw/4,bearingRoom,sthick+bearingHeight/2]) {
+    translate([3*lpw/16,bearingRoom,sthick+bearingHeight/2]) {
         rotate([-90,0,0]) {
             cylinder(d=3+mtol,h=lpl-bearingRoom);
             translate([0,0,3]) nutcatch_parallel("M3",l=3);
