@@ -12,10 +12,12 @@ print();
 
 
 height = bolt+8;
-fastener_width=height*3;
+fastener_width=height*3+bolt*2;
+rodt = rod + mtol;
+boltt = bolt+mtol;
 
 module print(){
-    rotate ([0,-90,0]) translate([thickness+rod/2,0,0]) z_axis_clamp();
+    rotate ([0,-90,0]) translate([thickness+rodt/2,0,0]) z_axis_clamp();
 }
 
 module z_axis_clamp(){
@@ -24,28 +26,28 @@ module z_axis_clamp(){
 
 module z_axis_clamp_internal(){
     difference(){
-        union() {translate([rod/2,-3*thickness/2,0]) cube([thickness*2,thickness,height]);
-        translate([rod/2,1*thickness/2,0]) cube([thickness*2,thickness,height]);
+        union() {translate([rodt/2,-3*thickness/2,0]) cube([thickness*2,thickness,height]);
+        translate([rodt/2,1*thickness/2,0]) cube([thickness*2,thickness,height]);
             difference(){
-            cylinder(d=rod+thickness*2, h=height );
-            cylinder(d=rod, h=height);
+            cylinder(d=rodt+thickness*2, h=height );
+            cylinder(d=rodt, h=height);
             translate([0,-thickness/2,0]) cube([thickness*2,thickness,height]);
         }
     }
     //screw
-    h=(thickness*2+rod)*2;
-    translate([rod/2+thickness,h/2,height/2]) rotate([90,0,0]) cylinder(d=3, h=h);
+    h=(thickness*2+rodt)*2;
+    translate([rodt/2+thickness,h/2,height/2]) rotate([90,0,0]) cylinder(d=3, h=h);
     
     //nut & head traps
-    translate([rod/2+thickness,thickness,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
-    translate([rod/2+thickness,-thickness,height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
+    translate([rodt/2+thickness,thickness,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
+    translate([rodt/2+thickness,-thickness,height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
     }
             
     difference(){
-        translate([-rod/2-thickness,-fastener_width/2,0]) cube([thickness, fastener_width, height]);
+        translate([-rodt/2-thickness,-fastener_width/2,0]) cube([thickness, fastener_width, height]);
         //screw
-        translate([-rod/2-thickness,fastener_width/3,height/2]) rotate([0,90,0]) cylinder(d=bolt+mtol, h=thickness);
-        translate([-rod/2-thickness,-fastener_width/3,height/2]) rotate([0,90,0]) cylinder(d=bolt+mtol, h=thickness);
+translate([-rodt/2-thickness,fastener_width/4+thickness/2+bolt/3,height/2]) rotate([0,90,0]) cylinder(d=boltt, h=thickness);
+        translate([-rodt/2-thickness,-fastener_width/4-thickness/2-bolt/3,height/2]) rotate([0,90,0]) cylinder(d=boltt, h=thickness);
 
     }
     

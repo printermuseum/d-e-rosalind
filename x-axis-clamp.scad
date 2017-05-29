@@ -55,7 +55,7 @@ module x_axis_clamp(original_coords=false){
         translate([lpw-7,7,screw_end2]) rotate([0,180,0]) scale([0.95,0.95,1]) longBearingBolt(screw_end2);
         
 
-        body();
+        % body();
         translate([-1,0,1]) clamp();
         
         translate([-1,1,-1]) upper_rail_clamp();

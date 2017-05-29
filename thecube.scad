@@ -3,12 +3,7 @@ use <alu-profile-40.scad>
 use <angle-fastener.scad>
 use <x-axis-clamp.scad>
 
-external=500;
-profilewidth=40;
-
-xcarriageposition = 170;
-
-bed=300;
+include <general-values.scad>
 
 translate([0,0,external/2]){
     //Z
@@ -50,9 +45,9 @@ translate([(external-bed)/2+bed-10,l/2+45-profilewidth/2+5,50]) rotate([0,90,90]
 
 use <y-axis-clamp.scad>
 
-YClampOffset = (profilewidth+AngleFastenerSize()[1]-YAxisClampAngleOverlap()+YAxisClampSize()[0]/2);
+YClampOffset = (profilewidth+smallAngleFastenerHeight);
 2YaxisClamps();
-translate([external-2*YClampOffset,0,0]) 2YaxisClamps(180);
+translate([external-profilewidth,0,0]) rotate([0,0,180]) translate([-profilewidth,-external,0]) 2YaxisClamps(0);
 
 //Y rods
 
@@ -66,8 +61,8 @@ translate([external-YClampOffset, profilewidth+xcarriageposition, external - pro
 
 //x-axis
 
-translate([YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) x_axis_clamp();
-translate([external-YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) rotate([0,0,0]) x_axis_clamp();
+//translate([YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) x_axis_clamp();
+//translate([external-YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) rotate([0,0,0]) x_axis_clamp();
 
 
 
@@ -92,13 +87,12 @@ module XYangles(){
 }
     
 
-module YAxisClampP(rotY=180,rotZ){
-    translate([YClampOffset,profilewidth,external-profilewidth/2]) rotate([0,rotY,0]) rotate(rotZ) 
-    translate([0,-YAxisClampSize()[0]/2,0]) YAxisClamp();
+module YAxisClampP(rotY=0,rotZ){
+    translate([profilewidth+10,profilewidth,external-profilewidth-smallAngleFastenerHeight]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp();
 }
 
 module 2YaxisClamps(rotY){
-    YAxisClampP(rotY, rotZ=90);
-    translate([0,external-profilewidth*2,0]) YAxisClampP(rotY, rotZ=270);  
+    YAxisClampP(rotY, rotZ=0);
+    translate([0,external-profilewidth*2-y_axis_clamp_thickness()*2,0]) YAxisClampP(rotY, rotZ=0);  
 }
 

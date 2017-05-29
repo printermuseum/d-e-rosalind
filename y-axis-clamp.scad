@@ -1,52 +1,81 @@
+use <lib/ISOThreadUM2.scad>
+use <lib/nutsnbolts/cyl_head_bolt.scad>
+include <general-values.scad>
+ 
 //2.15
-rod_diameter = 10.2;
-bolt_diameter = 8;
-height = 25;
+rod = 10;
+bolt = 8;
+mtol = 1; //hole tolerance
+height = 10;
 
-thickness = 9;
-clamp_wall_thickness = 3;
-clamp_wall_height = 15;
+center = false;
+bolt_offset = -rod/2-2*mtol; //bolt position on slab
 
-bottom_thickness = 8/2;
-width = 81.5;
+thickness = 6;
+
+slab_thickness = profilewidth;
+
 
 //calc
 
-r = rod_diameter/2;
-M = bolt_diameter/2;
-t = clamp_wall_thickness;
-h = clamp_wall_height;
-tol = 1;
+fastener_width=bolt*4;
+rodt = rod + mtol;
+boltt = bolt+mtol;
+ifcenter = center ? fastener_width/2 : 0;
 
-rotate([0,-90,0]) {
-    YAxisClamp(width, height, rod_diameter, bolt_diameter, thickness, clamp_wall_thickness, clamp_wall_height, bottom_thickness);
-    //translate([0,0,-36/2]) translate([0,-50+width/3,0]) rotate([180,180,90]) AngleFastener([2.5,50,36],33,8);
+//print();
+
+y_axis_clamp_internal(false);
+
+module print(){
+    translate([thickness+rodt/2,0,0]) y_axis_clamp_internal(true);
 }
 
-use <angle-fastener.scad>
+module y_axis_clamp(){
+    translate([bolt/2,height,0]) rotate([90,0,0]) y_axis_clamp_internal(false);
+}
 
-module YAxisClamp(width = width, height = height, rod_diameter = rod_diameter, bolt_diameter = bolt_diameter, thickness = thickness, clamp_wall_thickness = clamp_wall_thickness, clamp_wall_height = clamp_wall_height, bottom_thickness = bottom_thickness){
-    w = width;
+module y_axis_clamp_internal(print){
     difference(){
-        translate([0,0,-12.5]) difference(){
-            cube([thickness,w,25]);
-            cube([2.5,YAxisClampAngleOverlap(),35]); 
+        union() {
+            //ears
+            translate([rodt/2,-3*thickness/2,0]) cube([thickness*2,thickness,height]);
+            translate([rodt/2,1*thickness/2,0]) cube([thickness*2,thickness,height]);
+            //circle
+            difference(){
+                cylinder(d=rodt+thickness*2, h=height );
+                cylinder(d=rodt, h=height);
+                translate([0,-thickness/2,0]) cube([thickness*2,thickness,height]);
+            }
         }
-        //screw holes
-        translate([0,10,0]) rotate([0,90,0]) cylinder(h=20,r=M+1);
-        translate([0,w-10,0]) rotate([0,90,0]) cylinder(h=20,r=M+1);
+    //screw
+    h=(thickness*2+rodt)*2;
+    translate([rodt/2+thickness,h/2,height/2]) rotate([90,0,0]) cylinder(d=3, h=h);
+    
+    //nut & head traps
+    translate([rodt/2+thickness,thickness,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
+    translate([rodt/2+thickness,-thickness,height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
+    }
+    
+    
+    
+    translate([-slab_thickness-rodt/2-mtol,center?-fastener_width/2:-fastener_width+thickness,height]) rotate([0,90,0]) {
+        difference(){
+            //slab
+            translate([0,0,0]) cube([height, fastener_width, slab_thickness]);
+            //bolts
+            translate([0,fastener_width/4,slab_thickness/2+bolt_offset]) rotate([0,90,0]) cylinder(d=boltt, h=height);
+            translate([0,3*fastener_width/4,slab_thickness/2+bolt_offset]) rotate([0,90,0]) cylinder(d=boltt, h=height);
+        }
+        //if (print==false) translate([-7,0,0]) bolts();
+    }
         
-        //rod hole
-        translate([-tol+bottom_thickness,w/2,0]) rotate([0,90,0]) cylinder(h=thickness+2*tol,r=r);
-    }
-
-    //rod clamp
-    difference(){
-        translate([thickness,w/2,0]) rotate([0,90,0]) cylinder(h=h,d=height,r2=r+t);
-        translate([-tol+bottom_thickness,w/2,0]) rotate([0,90,0]) cylinder(h=h+thickness+2*tol,r=r);
-    }
-     
+    
 }
 
-function YAxisClampSize() = [width, thickness, height];
-function YAxisClampAngleOverlap() = width/3;
+module bolts(){
+    translate([25,fastener_width/4,slab_thickness/2]) rotate([0,90,0]) rotate([0,180,0]) hex_bolt(dia=boltt, hi=height);
+    translate([25,3*fastener_width/4,slab_thickness/2]) rotate([30,0,0]) rotate([0,90,0]) rotate([0,180,0]) hex_bolt(dia=boltt, hi=height);
+}
+
+function y_axis_clamp_thickness() = thickness;
