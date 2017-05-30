@@ -36,7 +36,7 @@ module z_axis_clamp_internal(){
     }
     //screw
     h=(thickness*2+rodt)*2;
-    translate([rodt/2+thickness,h/2,height/2]) rotate([90,0,0]) cylinder(d=3, h=h);
+    translate([rodt/2+thickness,h/2,height/2]) rotate([90,0,0]) cylinder(d=3+mtol, h=h);
     
     //nut & head traps
     translate([rodt/2+thickness,thickness,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);

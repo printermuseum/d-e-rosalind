@@ -15,10 +15,12 @@ thickness = 6;
 
 slab_thickness = profilewidth;
 
+bolt_min_dist = 22;
+
 
 //calc
 
-fastener_width=bolt*4;
+fastener_width=max(bolt*4,bolt_min_dist*1.75);
 rodt = rod + mtol;
 boltt = bolt+mtol;
 ifcenter = center ? fastener_width/2 : 0;
