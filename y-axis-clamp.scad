@@ -6,39 +6,44 @@ include <general-values.scad>
 rod = 10;
 bolt = 8;
 mtol = 1; //hole tolerance
-height = 10;
+height = 30;
 
 center = false;
-bolt_offset = -rod/2-2*mtol; //bolt position on slab
+bolt_offset = -rod*1.5; //bolt position on slab
 
-thickness = 6;
+thickness = clamp_thickness;
 
-slab_thickness = profilewidth;
+slab_thickness = 10;
+slab_height = profilewidth+slab_thickness;
+
 
 bolt_min_dist = 22;
 
 
 //calc
 
-fastener_width=max(bolt*4,bolt_min_dist*1.75);
+slab_width=max(bolt*4,bolt_min_dist*1.75);
 rodt = rod + mtol;
 boltt = bolt+mtol;
-ifcenter = center ? fastener_width/2 : 0;
+ifcenter = center ? slab_width/2 : 0;
 
 //print();
 
 y_axis_clamp_internal(false);
+//y_axis_clamp();
 
 module print(){
     translate([thickness+rodt/2,0,0]) y_axis_clamp_internal(true);
 }
 
 module y_axis_clamp(){
-    translate([bolt/2,height,0]) rotate([90,0,0]) y_axis_clamp_internal(false);
+    translate([0,slab_height/2-bolt_offset,0]) rotate([90,0,0]) y_axis_clamp_internal(false);
 }
 
 module y_axis_clamp_internal(print){
+    
     difference(){
+        //rod holder
         union() {
             //ears
             translate([rodt/2,-3*thickness/2,0]) cube([thickness*2,thickness,height]);
@@ -49,25 +54,33 @@ module y_axis_clamp_internal(print){
                 cylinder(d=rodt, h=height);
                 translate([0,-thickness/2,0]) cube([thickness*2,thickness,height]);
             }
+            
+            //stiffness triangle
+            translate([-thickness/2,0-rodt,0])  cylinder(r=thickness, h=height, $fn=3);
         }
-    //screw
-    h=(thickness*2+rodt)*2;
-    translate([rodt/2+thickness,h/2,height/2]) rotate([90,0,0]) cylinder(d=3, h=h);
-    
-    //nut & head traps
-    translate([rodt/2+thickness,thickness,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
-    translate([rodt/2+thickness,-thickness,height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
+        //screw
+        h=(thickness*2+rodt)*2;
+        translate([rodt/2+thickness,h/2,height/2]) rotate([90,0,0]) cylinder(d=3+mtol, h=h);
+        
+        //nut & head traps
+        translate([rodt/2+thickness,thickness,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
+        translate([rodt/2+thickness,-thickness,height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
     }
     
+    //angle
+    translate([-rod-profilewidth/2,-slab_width+thickness,0]) cube([profilewidth/2,slab_width,thickness]);
     
     
-    translate([-slab_thickness-rodt/2-mtol,center?-fastener_width/2:-fastener_width+thickness,height]) rotate([0,90,0]) {
+    
+    translate([-slab_thickness-rod/2,center?-slab_width/2:-slab_width+thickness,0]) {
         difference(){
             //slab
-            translate([0,0,0]) cube([height, fastener_width, slab_thickness]);
+            translate([0,0,0]) cube([slab_thickness, slab_width, slab_height]);
             //bolts
-            translate([0,fastener_width/4,slab_thickness/2+bolt_offset]) rotate([0,90,0]) cylinder(d=boltt, h=height);
-            translate([0,3*fastener_width/4,slab_thickness/2+bolt_offset]) rotate([0,90,0]) cylinder(d=boltt, h=height);
+            translate([0,0,slab_height/2-bolt_offset]){
+                translate([0,slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
+                translate([0,3*slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
+            }
         }
         //if (print==false) translate([-7,0,0]) bolts();
     }
@@ -76,8 +89,9 @@ module y_axis_clamp_internal(print){
 }
 
 module bolts(){
-    translate([25,fastener_width/4,slab_thickness/2]) rotate([0,90,0]) rotate([0,180,0]) hex_bolt(dia=boltt, hi=height);
-    translate([25,3*fastener_width/4,slab_thickness/2]) rotate([30,0,0]) rotate([0,90,0]) rotate([0,180,0]) hex_bolt(dia=boltt, hi=height);
+    translate([25,slab_width/4,slab_height/2]) rotate([0,90,0]) rotate([0,180,0]) hex_bolt(dia=boltt, hi=height);
+    translate([25,3*slab_width/4,slab_height/2]) rotate([30,0,0]) rotate([0,90,0]) rotate([0,180,0]) hex_bolt(dia=boltt, hi=height);
 }
 
 function y_axis_clamp_thickness() = thickness;
+function y_axis_clamp_offset() = rod/2+slab_thickness;
