@@ -9,13 +9,12 @@ mtol = 1; //hole tolerance
 height = 30;
 
 center = false;
-bolt_offset = -rod*1.5; //bolt position on slab
+
 
 thickness = clamp_thickness;
 
 slab_thickness = 10;
 slab_height = profilewidth+slab_thickness;
-
 
 bolt_min_dist = 22;
 
@@ -26,6 +25,7 @@ slab_width=max(bolt*4,bolt_min_dist*1.75);
 rodt = rod + mtol;
 boltt = bolt+mtol;
 ifcenter = center ? slab_width/2 : 0;
+bolt_Z = height+(slab_height-height)/2; //bolt position on slab
 
 //print();
 
@@ -37,7 +37,7 @@ module print(){
 }
 
 module y_axis_clamp(){
-    translate([0,slab_height/2-bolt_offset,0]) rotate([90,0,0]) y_axis_clamp_internal(false);
+    translate([0,bolt_Z,0]) rotate([90,0,0]) y_axis_clamp_internal(false);
 }
 
 module y_axis_clamp_internal(print){
@@ -68,8 +68,10 @@ module y_axis_clamp_internal(print){
     }
     
     //angle
-    translate([-rod-profilewidth/2,-slab_width+thickness,0]) cube([profilewidth/2,slab_width,thickness]);
-    
+    translate([-profilewidth/3-rod/2-slab_thickness,-slab_width+thickness,0]) hull(){
+        translate([profilewidth/3,0,0]) cube([0.01,slab_width,thickness]);
+        translate([0,0,bolt_Z-profilewidth/2]) cube([profilewidth/3,slab_width,0.01]);
+    }
     
     
     translate([-slab_thickness-rod/2,center?-slab_width/2:-slab_width+thickness,0]) {
@@ -77,7 +79,7 @@ module y_axis_clamp_internal(print){
             //slab
             translate([0,0,0]) cube([slab_thickness, slab_width, slab_height]);
             //bolts
-            translate([0,0,slab_height/2-bolt_offset]){
+            translate([0,0,bolt_Z]){
                 translate([0,slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
                 translate([0,3*slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
             }

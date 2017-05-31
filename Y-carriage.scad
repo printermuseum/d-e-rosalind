@@ -1,4 +1,4 @@
-include <PRZutility.scad>
+include <lib/PRZutility.scad>
 
 Y_carriage();
 
@@ -18,20 +18,25 @@ mirrorx (right)
 //      }
 //      cyly (-18,32,      0,1.5,0, 40);  // Y bearing holder
 //      cubez (12,15,18,  -6,10,-18/2);  
-//      hull() {
-//        cubez (12,14,24, -10,10,-12);  
-//        cubez (10,12,10, -11,5,-5);  
-//      }  
-//      hull() {
-//        dmirrorz()  // X rods holes
-//          cylx (14,12, -10-6,10,12, 32,0);
-//        cubey (12,4,33,  -10,13.5); 
-//      } 
-      cubey (5,4,37.5, -10,13.5); 
-      difference () {
-        cylz (-6.5,37.5,  -10, 14.5);
-        cubey (12,4,40,  -10,13.5+4); 
-      }  
+    //x rods holder
+    translate([2,0,0]){  
+          hull() {
+            cubez (12,14,24, -10,10,-12);  
+            cubez (10,12,10, -11,5,-5);  
+          }
+          hull() {
+            dmirrorz()  // X rods holes
+              cylx (14,12, -10-6,10,12, 32,0);
+            cubey (12,4,33,  -10,13.5); 
+          } 
+          //flat part vertical
+          cubey (5,4,37.5, -10,13.5); 
+          difference () {
+            cylz (-6.5,37.5,  -10, 14.5);
+            cubey (12,4,40,  -10,13.5+4); 
+          }  
+      }
+//      3rd leg
 //      hull() {
 //        cone3x (9.5,5, 12,5,0 ,-24,-12,0);  
 //        cubex (12,2,7,  -23.5,-7,0);

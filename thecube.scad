@@ -2,8 +2,11 @@ include <Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
 use <alu-profile-40.scad>
 use <angle-fastener.scad>
 use <x-axis-clamp.scad>
+include <lib/PRZutility.scad>
 
 include <general-values.scad>
+
+internal = external-profilewidth*2;
 
 translate([0,0,external/2]){
     //Z
@@ -50,14 +53,17 @@ YClampOffset = (profilewidth+smallAngleFastenerHeight);
 translate([external-profilewidth,0,0]) rotate([0,0,180]) translate([-profilewidth,-external,0]) 2YaxisClamps(0);
 
 //Y rods
-
-translate([YClampOffset, profilewidth, external-profilewidth/2]) rotate([-90,0,0]) cylinder(d=10, h=430);
-translate([external-YClampOffset, profilewidth, external-profilewidth/2]) rotate([-90,0,0]) cylinder(d=10, h=430);
+use <mechanical.scad>
+translate([profilewidth,profilewidth,external-YClampOffset]){
+    translate([y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=10, h=430);
+    translate([internal-y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=10, h=430);
+        
+    translate([y_axis_clamp_offset(), profilewidth+xcarriageposition, 0]) rotate([-90,0,0]) LM10LUU();
+    translate([internal-y_axis_clamp_offset(), profilewidth+xcarriageposition, 0]) rotate([-90,0,0]) LM10LUU();
+}
 
 //LM8LUU
-use <mechanical.scad>
-translate([YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) rotate([-90,0,0]) LM10LUU();
-translate([external-YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) rotate([-90,0,0]) LM10LUU();
+
 
 //x-axis
 
@@ -88,11 +94,11 @@ module XYangles(){
     
 
 module YAxisClampP(rotY=0,rotZ){
-    translate([profilewidth+10,profilewidth,external-profilewidth-smallAngleFastenerHeight]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp();
+    translate([profilewidth+y_axis_clamp_offset(),profilewidth/2,external-profilewidth-smallAngleFastenerHeight]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp();
 }
 
 module 2YaxisClamps(rotY){
     YAxisClampP(rotY, rotZ=0);
-    translate([0,external-profilewidth*2-y_axis_clamp_thickness()*2,0]) YAxisClampP(rotY, rotZ=0);  
+    translate([0,external,0]) mirrory() YAxisClampP(rotY, rotZ=0);  
 }
 

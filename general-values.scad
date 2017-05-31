@@ -6,3 +6,5 @@ xcarriageposition = 170;
 bed=300;
 
 smallAngleFastenerHeight = 40;
+
+clamp_thickness = 6;
