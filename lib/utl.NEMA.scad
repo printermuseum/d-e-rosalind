@@ -58,8 +58,11 @@ module nema23(has_back, is_cylinder){
   
 }
 
-module nema17(has_back, is_cylinder){
-  mplate = 42.67; //mounting plate width
+function nema17_size(height) = [42.67,42.67,height];
+function nema17_holes() = [31.0/2,3.5/2];
+
+module nema17(has_back, is_cylinder, height = 48){
+  mplate = nema17_size()[0]; //mounting plate width
   mplateH = 0; //mounting plate height
 
   ringR = 22 / 2; //ring radius, can be 21.95/2
@@ -68,7 +71,7 @@ module nema17(has_back, is_cylinder){
   shaftR = 5/2; //shaft radius, can be 4.988/2
   shaftH = 20.07;  //shaft lenght
 
-  bodyL = 46.5; //25.3, 33.13, 34.7, 40.9, 47.0, ...
+  bodyL = height; //46.5; //25.3, 33.13, 34.7, 40.9, 47.0, ...
 
   holeR = 3.5/2; //M3 or M4 or #4-40
   holeL = 31.0/2; //distance between hole centres
@@ -92,10 +95,14 @@ module nema17(has_back, is_cylinder){
         }
       }
     }
+    nema_holes(holeL,holeR,bodyL);
+  }
+  
+}
+
+module nema_holes(holeL,holeR,bodyL){
     translate(v=[holeL,holeL,0-bodyL/2]) cylinder(r = holeR, h = bodyL+10, center=true);
     translate(v=[-holeL,holeL,0-bodyL/2]) cylinder(r = holeR, h = bodyL+10, center=true);
     translate(v=[-holeL,-holeL,0-bodyL/2]) cylinder(r = holeR, h = bodyL+10, center=true);
     translate(v=[holeL,-holeL,0-bodyL/2]) cylinder(r = holeR, h = bodyL+10, center=true);
-  }
-  
 }

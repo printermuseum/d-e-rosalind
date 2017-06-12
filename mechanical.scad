@@ -1,6 +1,12 @@
-module LM10LUU(){
-    cylinder(d=19, h=55);
+module LM10LUU(tolerance=0){
+    cylinder(d=19+tolerance, h=55);
 }
+
+module LM8UU(tolerance=0){
+    cylinder(d=14+tolerance, h=24);
+};
+
+function LM8UUsize() = [14, 14, 24];
 
 627ZZ(true);
 

@@ -14,7 +14,9 @@ center = false;
 thickness = clamp_thickness;
 
 slab_thickness = 10;
-slab_height = profilewidth+slab_thickness;
+
+angle_height = profilewidth/2;
+slab_height = profilewidth/2+acrylic_position+angle_height;
 
 bolt_min_dist = 22;
 
@@ -25,7 +27,7 @@ slab_width=max(bolt*4,bolt_min_dist*1.75);
 rodt = rod + mtol;
 boltt = bolt+mtol;
 ifcenter = center ? slab_width/2 : 0;
-bolt_Z = height+(slab_height-height)/2; //bolt position on slab
+bolt_Z = angle_height+profilewidth/2; //bolt position on slab
 
 //print();
 
@@ -70,7 +72,7 @@ module y_axis_clamp_internal(print){
     //angle
     translate([-profilewidth/3-rod/2-slab_thickness,-slab_width+thickness,0]) hull(){
         translate([profilewidth/3,0,0]) cube([0.01,slab_width,thickness]);
-        translate([0,0,bolt_Z-profilewidth/2]) cube([profilewidth/3,slab_width,0.01]);
+        translate([0,0,angle_height]) cube([profilewidth/3,slab_width,0.01]);
     }
     
     
@@ -96,4 +98,5 @@ module bolts(){
 }
 
 function y_axis_clamp_thickness() = thickness;
+function y_axis_clamp_size() = [thickness*2+rodt+slab_thickness*2.5,slab_width,slab_height];
 function y_axis_clamp_offset() = rod/2+slab_thickness;

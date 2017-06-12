@@ -1,14 +1,16 @@
 use <mechanical.scad>
+include <general-values.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 
-mtol = 1;
+mtol = 1; //bolt tolerance
+rail_tolerance = 0.5;
 
 sthick = 4;
 bearingHeight = 7;
 nuth = 5;
 
 lpw = 30; //left part width
-lph = 46;
+
 lpl = 55;
 bearingRoom = 20;
 
@@ -17,7 +19,7 @@ lmuPos = 20;
 lmuHeight = 20;
 
 alu_rod_d = 10;
-alu_rod_dist = 50;
+alu_rod_dist = x_carriage_rod_distance;
 
 lmuZ = 0;
 bearing2Z = sthick+mtol+bearingHeight+mtol+sthick+mtol;
@@ -25,12 +27,12 @@ bearing2Z = sthick+mtol+bearingHeight+mtol+sthick+mtol;
 screw_end = bearingHeight+2*mtol+sthick+sthick+nuth;
 screw_end2 = bearing2Z+bearingHeight+sthick+2*mtol;
 
-alurodZ = lph/2+10;
+alurodZ = x_carriage_rod_distance/2;
+lph = (alurodZ-10)*2;
+
 alurodY = lpl-alu_rod_d-sthick;
 
 bottom = alurodZ-alu_rod_d-alu_rod_dist;
-
-
 
 pulley_d = 12; //motor pulley diameter (controls how far apart should the bearings be)
 
@@ -45,7 +47,7 @@ function x_axis_clamp_size() = [lpw,lpl,lph];
 
 module print(side="left"){
     translate([0,0,lpw]) rotate([90,90,90]) body(side);
-    translate([20,110,lpw]) rotate([0,-90,90]) translate([-lpw,0,-screw_end2]) clamp();
+    translate([20,60,lpw]) rotate([0,-90,90]) translate([-lpw,0,-screw_end2]) clamp();
     
 }
 //preview
@@ -55,7 +57,7 @@ module x_axis_clamp(original_coords=false, side="left"){
     translate(trans) rotate(rot){
         body(side);
         translate([-1,0,0]) clamp();
-        x_rails();
+        x_rails_positioned();
 
         //bearings
 //        translate([(lpw+pulley_d)/2,lpw/4,lph/2]) 627ZZ();
@@ -129,20 +131,23 @@ module half(){
         translate([0,0,lmuHeight/2+sthick]) clamp_screws();
 //        translate([0,0,bearing2Z+bearingHeight+mtol+sthick+5]) clamp_screws();
     
-        x_rails(2*mtol);
+        x_rails_positioned(rail_tolerance);
         
         //upper rail clamp slot
         translate([0,alurodY,alurodZ]) cube([lpw,lpl-alurodY,clamp_slot_height]);
         
         //rod support
-        x_rails();
+        x_rails_positioned();
         
     }
 }
 
+module x_rails_positioned(){
+    translate([0,alurodY,0]) x_rails();   
+}
 module x_rail(tolerance=0){
     length = 200+lpw/2+1;
-    translate([lpw+1-length,alurodY,alurodZ]) rotate([0,90,0]) cylinder(d=alu_rod_d+tolerance, h=length); 
+    translate([lpw+1-length,0,alurodZ]) rotate([0,90,0]) cylinder(d=alu_rod_d+tolerance, h=length); 
 }
 
 module x_rails(tolerance=0){
@@ -166,3 +171,4 @@ module clamp_cut(){
     translate([0,0,-lmuHeight/2-sthick*2]) cube([lpw/2,lpl,lmuHeight+4*sthick]); //other part
 }
 
+function x_axis_clamp_height() = lph;

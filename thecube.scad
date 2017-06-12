@@ -2,11 +2,15 @@ include <Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
 use <alu-profile-40.scad>
 use <angle-fastener.scad>
 use <x-axis-clamp.scad>
+use <z-axis-clamp.scad>
 include <lib/PRZutility.scad>
+use <lib/utl.NEMA.scad>
+use <bed.scad>
 
 include <general-values.scad>
 
 internal = external-profilewidth*2;
+
 
 translate([0,0,external/2]){
     //Z
@@ -31,24 +35,16 @@ translate([0,0,external-profilewidth]){
     XYangles();
 }
 //2020Profile(100);
-
-translate([0,260,30]) rotate([0,-90,180]) cube([130,240,70]);
-translate([external/2-150,50,50]) rotate([0,0,0]) cube([300,300,10]);
-
-l = external-2*(45+5);
-translate([bed/2+(external-bed)/2,25+5,50]) rotate([0,90,0]) 2020Profile(bed+50);
-translate([bed/2+(external-bed)/2,l+40+5,50]) rotate([0,90,0]) 2020Profile(bed+50);
-
-
-translate([(external-bed)/2+10,l/2+45-profilewidth/2+5,50]) rotate([0,90,90]) 2020Profile(l);
-translate([(external-bed)/2+bed-10,l/2+45-profilewidth/2+5,50]) rotate([0,90,90]) 2020Profile(l);
+//
+//translate([0,260,30]) rotate([0,-90,180]) cube([130,240,70]);
+//
 
 
 //Y axis clamps
 
 use <y-axis-clamp.scad>
 
-YClampOffset = (profilewidth+smallAngleFastenerHeight);
+YClampOffset = (max(nema_length+1/3*profilewidth+x_axis_clamp_height()/2+10,profilewidth+smallAngleFastenerHeight));
 2YaxisClamps();
 translate([external-profilewidth,0,0]) rotate([0,0,180]) translate([-profilewidth,-external,0]) 2YaxisClamps(0);
 
@@ -56,21 +52,70 @@ translate([external-profilewidth,0,0]) rotate([0,0,180]) translate([-profilewidt
 use <mechanical.scad>
 translate([profilewidth,profilewidth,external-YClampOffset]){
     translate([y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=10, h=430);
-    translate([internal-y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=10, h=430);
-        
-    translate([y_axis_clamp_offset(), profilewidth+xcarriageposition, 0]) rotate([-90,0,0]) LM10LUU();
-    translate([internal-y_axis_clamp_offset(), profilewidth+xcarriageposition, 0]) rotate([-90,0,0]) LM10LUU();
+    translate([internal-y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=Yrods, h=430);
+    //x-axis clamp    
+    translate([y_axis_clamp_offset(), profilewidth+xcarriageposition, 0]) {
+        x_axis_clamp(side="left");
+        rotate([-90,0,0]) LM10LUU();
+    }
+    translate([internal-y_axis_clamp_offset(), profilewidth+xcarriageposition, 0]) {
+        mirror([1,0,0]) x_axis_clamp(side="right");
+        rotate([-90,0,0]) LM10LUU();
+    }
+    
+    
 }
+
+//motors
+
+//translate([profilewidth*1.5+bigAngleFastenerThickness,internal+profilewidth/2-bigAngleFastenerThickness,internal+2*profilewidth/3]) rotate([0,180,0]) nema17(nema_length);
+
+translate([3*profilewidth/4,internal+profilewidth/2-bigAngleFastenerThickness,internal-y_axis_clamp_offset()-y_axis_clamp_size()[2]]) rotate([0,0,0]) nema17(nema_length);
+
+//z axes
+zclamps();
+
 
 //LM8LUU
 
 
-//x-axis
+//acrylic and angles
+translate([profilewidth,acrylic_position,internal]) rotate([0,0,0]) mirror() AngleFastener([3,profilewidth-acrylic_position,20],profilewidth/4,8,4, stiffeners = 2);
 
-//translate([YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) x_axis_clamp();
+z_home = external-YClampOffset-x_carriage_rod_distance/2;
+
+translate([external/2,external/2,z_home-zposition]) bed();
+
+
+//translate([profilewidth+y_axis_clamp_offset(), profilewidth+xcarriageposition, external - profilewidth/2-YClampOffset]) x_axis_clamp();
 //translate([external-YClampOffset, profilewidth+xcarriageposition, external - profilewidth/2]) rotate([0,0,0]) x_axis_clamp();
+module zclamps(){
+    zclampz = profilewidth/2-z_axis_clamp_size()[2]/2;
+    translate([0,0,zclampz]) zclampslevel(true);
+    translate([0,0,zclampz+internal+profilewidth]) zclampslevel();
+}
 
+module zclampslevel(rods=false){
+    translate([external/2,0,0]){
+        zclampsaxis(rods);
+        translate([0,external,0]) mirror([0,1,0]){
+           zclampsaxis(rods); 
+        }
+    }
+}
 
+module zclampsaxis(rods=false){
+    zclamp(rods);
+    mirror() zclamp(rods);
+}
+
+module zclamp(rod=false){
+    zclampx = profilewidth+z_axis_clamp_x_mountpoint_offset();
+    translate([-bed_x_clamps_offset(),zclampx,0]) rotate([0,0,90]) {
+        z_axis_clamp();
+        if (rod) cylinder(d=Zrods, h=external-profilewidth/2);
+    }
+}
 
 module XYframe(){
     AluProfile40(external-2*profilewidth);
@@ -94,7 +139,7 @@ module XYangles(){
     
 
 module YAxisClampP(rotY=0,rotZ){
-    translate([profilewidth+y_axis_clamp_offset(),profilewidth/2,external-profilewidth-smallAngleFastenerHeight]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp();
+    translate([profilewidth+y_axis_clamp_offset(),profilewidth/2,external-YClampOffset]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp();
 }
 
 module 2YaxisClamps(rotY){

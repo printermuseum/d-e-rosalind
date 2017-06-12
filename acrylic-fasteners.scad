@@ -1,3 +1,38 @@
 use <angle-fastener.scad>
+include <general-values.scad>
+use <alu-profile-40.scad>
 
-AngleFastener([3,35,20],20,8,4, stiffeners = 2);
+module acrylic_angles(){
+    AngleFastener([3,profilewidth-acrylic_position,20],profilewidth/4,8,4, stiffeners = 2);
+}
+
+//rotate([0,90,0]) acrylic_angles();
+
+module profile(){
+    translate([0,0,-profilewidth+1]) rotate([0,90,0]) rotate(90) AluProfile40(80);
+}
+height = 30;
+width = 12;
+thickness = 3;
+
+//profile();
+
+module acrylic_clip(){
+    scale([1,1.1,1]) difference() { translate([0,acrylic_position,0]){
+            cube([width,thickness,height]);
+            hull(){
+                    translate([0,0,height-2]) cube([width,thickness,2]);
+                    translate([0,15,-6]) rotate([30,0,0]) cube([width,thickness,4]);
+            }
+            difference() {
+                translate([0,0,-5]) cube([width,8,11]); 
+                translate([0,8,-2]) rotate([30,0,0]) cube([width,7,10]);
+            }
+        }
+        profile();
+        translate([width/2, acrylic_position+thickness*2, width]) rotate([90,0,0]) cylinder(d=2, h=10);
+    }
+}
+
+//acrylic_clip();
+rotate([0,90,0]) acrylic_clip();
