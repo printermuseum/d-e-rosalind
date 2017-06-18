@@ -1,20 +1,35 @@
+use <lib/functions.scad>
+
 module LM10LUU(tolerance=0){
     cylinder(d=19+tolerance, h=55);
 }
 
 module LM8UU(tolerance=0){
     cylinder(d=14+tolerance, h=24);
-};
+}
 
 function LM8UUsize() = [14, 14, 24];
 
-627ZZ(true);
+//627ZZ(true);
+
+bearing(name="627", hq=true);
 
 module 627ZZ(hq=false){
     bearing(7,19,7,hq);
 }
 
-module bearing(id, od, h, hq=false){
+module 688Z(tolerance=0, hq=false){
+    bearing(8-tolerance,16+tolerance,5+tolerance,hq);
+}
+
+module bearing(id, od, h, hq=false, name=undef){
+    
+    if (value(name, bearings)==undef) echo(str("<font color='red'>ERROR: no such bearing ",name," </font>"));
+    
+    id=name!=undef?value(name, bearings)[0]:id;
+    od=name!=undef?value(name, bearings)[1]:od;
+    h=name!=undef?value(name, bearings)[2]:h;
+    
     if (hq){
         difference(){
             hull(){
@@ -41,3 +56,11 @@ module bearing(id, od, h, hq=false){
         }
     }
 }
+
+function bearing_size(name) = value(name, bearings);
+
+bearings = [
+    ["608", [8, 22, 7] ],
+    ["627", [7, 19, 7] ],
+    ["688", [8, 16, 5] ]
+];

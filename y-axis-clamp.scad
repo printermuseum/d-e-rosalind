@@ -15,8 +15,8 @@ thickness = clamp_thickness;
 
 slab_thickness = 10;
 
-angle_height = profilewidth/2;
-slab_height = profilewidth/2+acrylic_position+angle_height;
+angle_height = y_clamps_angle_height;
+slab_height = y_clamps_slab_height;
 
 bolt_min_dist = 22;
 
@@ -44,7 +44,37 @@ module y_axis_clamp(){
 
 module y_axis_clamp_internal(print){
     
-    difference(){
+    rod_clamp();
+    
+    slab();
+        
+    
+}
+
+module slab(angle=true, slab_height=slab_height, slab_width=slab_width){
+    //angle
+    if (angle) translate([-profilewidth/3-rod/2-slab_thickness,-slab_width+thickness,0]) hull(){
+        translate([profilewidth/3,0,0]) cube([0.01,slab_width,thickness]);
+        translate([0,0,angle_height]) cube([profilewidth/3,slab_width,0.01]);
+    }
+    
+    
+    translate([-slab_thickness-rod/2,center?-slab_width/2:-slab_width+thickness,0]) {
+        difference(){
+            //slab
+            translate([0,0,0]) cube([slab_thickness, slab_width, slab_height]);
+            //bolts
+            translate([0,0,bolt_Z]){
+                translate([0,slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
+                translate([0,3*slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
+            }
+        }
+        //if (print==false) translate([-7,0,0]) bolts();
+    }
+}
+
+module rod_clamp(){
+        difference(){
         //rod holder
         union() {
             //ears
@@ -68,28 +98,6 @@ module y_axis_clamp_internal(print){
         translate([rodt/2+thickness,thickness,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
         translate([rodt/2+thickness,-thickness,height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
     }
-    
-    //angle
-    translate([-profilewidth/3-rod/2-slab_thickness,-slab_width+thickness,0]) hull(){
-        translate([profilewidth/3,0,0]) cube([0.01,slab_width,thickness]);
-        translate([0,0,angle_height]) cube([profilewidth/3,slab_width,0.01]);
-    }
-    
-    
-    translate([-slab_thickness-rod/2,center?-slab_width/2:-slab_width+thickness,0]) {
-        difference(){
-            //slab
-            translate([0,0,0]) cube([slab_thickness, slab_width, slab_height]);
-            //bolts
-            translate([0,0,bolt_Z]){
-                translate([0,slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
-                translate([0,3*slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
-            }
-        }
-        //if (print==false) translate([-7,0,0]) bolts();
-    }
-        
-    
 }
 
 module bolts(){
@@ -98,5 +106,6 @@ module bolts(){
 }
 
 function y_axis_clamp_thickness() = thickness;
+function y_axis_slab_thickness() = slab_thickness;
 function y_axis_clamp_size() = [thickness*2+rodt+slab_thickness*2.5,slab_width,slab_height];
 function y_axis_clamp_offset() = rod/2+slab_thickness;

@@ -2,6 +2,7 @@ include <Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
 include <general-values.scad>
 use <bed-clamps.scad>
 use <z-axis-clamp.scad>
+use <lib/utl.NEMA.scad>
 
 autoy=external-2*profilewidth-2*z_axis_clamp_x_mountpoint_offset()-bed_clamps_size()[1];
 
@@ -33,6 +34,8 @@ module yprofile() {
 
 module xclamps() {
     translate([lx/3,disty/2+bed_clamps_size()[1]/2,-bed_clamps_size()[2]/2]) bed_clamps();
+    internal = external - profilewidth*2;
+    translate([0,internal/2-nema17_size(nema_length)[0]/2,0]) bed_clamps(screw_nut=true);
 }
 
 module yclamps() {

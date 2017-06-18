@@ -6,11 +6,18 @@ use <z-axis-clamp.scad>
 include <lib/PRZutility.scad>
 use <lib/utl.NEMA.scad>
 use <bed.scad>
+use <XY-motor-mount.scad>
 
 include <general-values.scad>
 
 internal = external-profilewidth*2;
 
+
+half_nema = nema17_size(nema_length)[0]/2;
+translate([external/2-half_nema,half_nema+profilewidth,nema_length]) {
+    nema17();
+    translate([0,0,nema_shaft]) cylinder(d=leadscrew[0], h=leadscrew[2]);
+}
 
 translate([0,0,external/2]){
     //Z
@@ -70,7 +77,11 @@ translate([profilewidth,profilewidth,external-YClampOffset]){
 
 //translate([profilewidth*1.5+bigAngleFastenerThickness,internal+profilewidth/2-bigAngleFastenerThickness,internal+2*profilewidth/3]) rotate([0,180,0]) nema17(nema_length);
 
-translate([3*profilewidth/4,internal+profilewidth/2-bigAngleFastenerThickness,internal-y_axis_clamp_offset()-y_axis_clamp_size()[2]]) rotate([0,0,0]) nema17(nema_length);
+translate([3*profilewidth/4,internal+profilewidth/2-bigAngleFastenerThickness,internal-y_axis_clamp_offset()-y_axis_clamp_size()[2]]) rotate([0,0,0]) {
+        nema17(nema_length);
+        translate([0,0,8.5]) cylinder(d=12, h=10);
+        rotate(90) XY_motor_mount();
+    }
 
 //z axes
 zclamps();

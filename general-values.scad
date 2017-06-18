@@ -1,4 +1,5 @@
 external=522;
+externalZ = 500;
 profilewidth=40;
 bedprofile=20;
 
@@ -30,3 +31,15 @@ minimum_thickness = 7;
 
 tapered_angle_fastener_bolts = true;
 angle_fastener_bolts = 8;
+
+motor_shaft_hole = 24;
+nema_shaft = 21;
+
+leadscrew = [8,8,400];
+
+//globals
+y_clamps_angle_height = profilewidth/2;
+y_clamps_slab_height = profilewidth/2+acrylic_position+y_clamps_angle_height;
+
+lead_screw_bearing = "688";
+lead_screw_length = 400;

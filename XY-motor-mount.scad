@@ -1,10 +1,7 @@
 include <general-values.scad>
 use <angle-fastener.scad>
 use <lib/utl.NEMA.scad>
-
-
-size = [2.5,50,36];
-size2 = size + [5,2,2];
+use <y-axis-clamp.scad>
 
 //difference(){
 //    AngleFastener(size2,33,11, taper=5);
@@ -13,30 +10,73 @@ size2 = size + [5,2,2];
 
 taper=tapered_angle_fastener_bolts?4.5:0;
 hole=tapered_angle_fastener_bolts?11:angle_fastener_bolts+mtol*2;
+slab_height = y_clamps_slab_height;
 
-mx=nema17_size(nema_length)[0]/2+size[0]+mtol*2;
-mz=-nema17_size(nema_length)[2]+size[2];
+mx=-nema17_size(nema_length)[0]/2;
+my=nema17_size(nema_length)[0]/2;
+mz=nema17_size(nema_length)[2];
 
-print();
+//translate([-nema17_size(nema_length)[0]/2,-nema17_size(nema_length)[0]/2,0])
+
+left=false;
+
+mi = left?[0,0,0]:[1,0,0];
+    mirror(mi) print();
+
 
 module preview(){
-    XY_motor_mount();
-    translate([mx,mx,mz]) rotate([0,180,0]) nema17(nema_length);
+    XY_motor_mount(top=true);
+//    XY_motor_mount(top=false);
+    translate([mx,my,mz]) nema17(nema_length);
 }
 
-module print(){
-    rotate([0,-90,0]) XY_motor_mount();
-}
 
 module XY_motor_mount(){
-    difference(){
-        XY_motor_mount_angle();
-        translate([mx,mx,nema_length]) nema_holes( nema17_holes()[0], nema17_holes()[1],nema_length);
+    translate([-mx,-my,-mz]){
+        XY_motor_mount_internal(top=true);
+        XY_motor_mount_internal(top=false);
     }
 }
 
-module XY_motor_mount_angle(){
-    rotate(-90) AngleFastener(size,33,hole, taper=taper);
-    translate([0,0,size[2]]) cube([size[1],size[1],size[0]]);
+module print(){
+    rotate([0,0,0]) XY_motor_mount_internal();
+    rotate([0,180,0]) translate([0,nema17_size(nema_length)[0]+20,-nema_length]) XY_motor_mount_internal(true);
+}
+
+module XY_motor_mount_internal(top=false){
+    txx = nema17_size(nema_length)[0]/2;
+    tzz = top?(nema_length)/2:-minimum_thickness/2;
     
+    tz_hole = top?3*nema_length/4:nema_length/4;
+
+    difference(){
+        translate([0,0,tzz]) cube([profilewidth-acrylic_position,y_axis_slab_thickness(),(nema_length+minimum_thickness)/2]);
+        translate([profilewidth/2, 0, tz_hole]) rotate([-90,0,0]) cylinder(d=angle_fastener_bolts+mtol, h=15);
+        if (top) pin(0.1);
+    }
+    if (!top) pin();
+
+    //plates
+    translate([mx,my,0]) difference(){
+        XY_motor_mount_angle(top=top);
+        //holes
+        translate([0,0,nema_length*1.5]) nema_holes( nema17_holes()[0]+mtol, nema17_holes()[1]+mtol,nema_length*2);
+    }
+}
+
+module pin(tolerance=0){
+    d=y_axis_slab_thickness()/2+tolerance;
+    translate([3*profilewidth/4-d, d, nema_length/2]) cylinder(d=d, h=10);
+}
+
+module XY_motor_mount_angle(top=true){
+    xy = nema17_size(nema_length)[0];
+    h = minimum_thickness/2;
+    if (top)
+        translate([0,0,mz+h/2]) difference(){    
+            cube([xy,xy,h], center=true);
+            translate([0,0,-5]) cylinder(d=motor_shaft_hole, h=20);
+        }
+    else
+        translate([0,0,-h/2]) cube([xy,xy,h], center=true);
 }
