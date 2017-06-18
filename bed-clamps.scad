@@ -18,13 +18,13 @@ width = bedprofile*2;
 
 bolts = 5;
 
-//print();
+print();
 //print(screw_nut=true);
 //back();
 //front();
 //rotate([90,0,0]) thickener();
 
-bed_clamps(true);
+//bed_clamps(true);
 
 
 module print(screw_nut = false){
@@ -80,8 +80,8 @@ module back(screw_nut = false){
         union(){
             translate([-width/2,-thickness,0]) cube([width,thickness,height]);
             if (rigid){
-                translate([-width/2,-2*thickness,0]) cube([width,thickness,height/2]);
-                
+                //extra part
+                translate([-width/2,-thickness-bedprofile,0]) cube([width,bedprofile,height/2]);
             }
         }
         hole(screw_nut);
@@ -97,13 +97,16 @@ module screws(){
     mirror([1,0,0]) screw(l);
     screw(l);
     if (rigid) translate([0,0,height]){
+        //second pair of screws, with nutcatch
         mirror([1,0,0]) screw();
         screw();
         nutcatch();
         mirror([1,0,0]) nutcatch();
         
-        translate([0,-thickness+bolts/2,0]) rotate([90,0,0]) screw();
-        mirror([1,0,0]) translate([0,-thickness+bolts/2,0]) rotate([90,0,0]) screw();
+        //vertical screws
+        yoffset=-bedprofile+bolts/2;
+        translate([0,yoffset,0]) rotate([90,0,0]) screw();
+        mirror([1,0,0]) translate([0,yoffset,0]) rotate([90,0,0]) screw();
     }
 }
 
