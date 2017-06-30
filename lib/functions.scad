@@ -11,4 +11,9 @@ function typeof(a) = a==undef   ?"undefined":
                   a[0]+0==undef ?"string":
                   "vector";
 
+
+include <nutsnbolts/data-access.scad>;                
+include <nutsnbolts/data-metric_cyl_head_bolts.scad>; 
+function nut_height(key) = data_screw_fam[search([key],data_screw_fam)[0]][9];
+
 //thanks trygon (http://forum.openscad.org/Determining-what-data-type-a-variable-is-holding-td16111.html)

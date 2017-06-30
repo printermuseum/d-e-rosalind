@@ -22,12 +22,11 @@ left=false;
 
 mi = left?[0,0,0]:[1,0,0];
     mirror(mi) print();
-
+//preview();
 
 module preview(){
-    XY_motor_mount(top=true);
-//    XY_motor_mount(top=false);
-    translate([mx,my,mz]) nema17(nema_length);
+    XY_motor_mount();
+    nema17(nema_length);
 }
 
 

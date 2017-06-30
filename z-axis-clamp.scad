@@ -9,6 +9,8 @@ bolt = 8;
 
 mtol = 1;
 
+save_material = true;
+
 //z_axis_clamp();
 //translate([-40,0,0]) z_axis_screw_clamp();
 
@@ -92,6 +94,6 @@ module z_axis_screw_clamp(height=_height, pillow_thickness=3){
             cylinder(d=bod+pillow_thickness,h=height);
             translate([-bod/2,0,_height/2-height_diff]) cube([bod, bod+pillow_thickness, _height], center=true);
         }
-        cylinder(d=bod+0.5,h=bh);
+        cylinder(d=bod+0.5,h=save_material?height:bh);
     }
 }

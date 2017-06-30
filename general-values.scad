@@ -25,7 +25,9 @@ x_carriage_rod_distance = 66;
 
 acrylic_position = profilewidth/4;
 
-mtol=0.5;
+mtol=0.5; //bolt tolerance (big)
+ctol=0.2; //clamp tolerance (small)
+
 
 minimum_thickness = 7;
 
@@ -43,3 +45,14 @@ y_clamps_slab_height = profilewidth/2+acrylic_position+y_clamps_angle_height;
 
 lead_screw_bearing = "688";
 lead_screw_length = 400;
+
+extruder_bearing = "608";
+
+belt_width = 6;
+belt_thickness = 1.36;
+belt_pitch = 2;
+
+bushings_d = 11.95;
+bushings_h = 9.64;
+
+modular_x_bolt = 8;
