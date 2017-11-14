@@ -60,7 +60,14 @@ module bearing(id, od, h, hq=false, name=undef){
 function bearing_size(name) = value(name, bearings);
 
 bearings = [
+//    name   id od  h
     ["608", [8, 22, 7] ],
     ["627", [7, 19, 7] ],
-    ["688", [8, 16, 5] ]
+    ["688", [8, 16, 5] ],
+    ["623", [3, 10, 4] ],
+    ["LM10UU", [10, 20, 55] ],
 ];
+
+module coupler(from=5,to=8){
+    color("LightGrey") cylinder(h=25, d=18);
+}

@@ -1,6 +1,9 @@
 use <lib/ISOThreadUM2.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 include <general-values.scad>
+use <lib/utl.NEMA.scad>
+ 
+//The "with endstop" version cannot be printed without support. If you absolutely hate support, just print, print_endstop_holder() and screw it on the clamp.
  
 //2.15
 rod = 10;
@@ -19,7 +22,7 @@ angle_height = y_clamps_angle_height;
 slab_height = y_clamps_slab_height;
 
 bolt_min_dist = 22;
-
+nema = nema17_size(nema_length)[0];
 
 //calc
 
@@ -30,34 +33,74 @@ ifcenter = center ? slab_width/2 : 0;
 bolt_Z = angle_height+profilewidth/2; //bolt position on slab
 
 //print();
-
-y_axis_clamp_internal(false);
+print_endstop_holder();
+//translate([40,0,0]) mirror() y_axis_clamp_internal(false, with_idler=true);
+//y_axis_clamp_internal(false, with_idler=true);
 //y_axis_clamp();
+//y_axis_clamp_internal(false, with_endstop=true);
 
-module print(){
-    translate([thickness+rodt/2,0,0]) y_axis_clamp_internal(true);
+module print(with_idler=false, with_endstop){
+    translate([thickness+rodt/2,0,0]) y_axis_clamp_internal(true, with_idler, with_endstop);
 }
 
-module y_axis_clamp(){
-    translate([0,bolt_Z,0]) rotate([90,0,0]) y_axis_clamp_internal(false);
+module y_axis_clamp(idler=false, endstop=false){
+    translate([0,bolt_Z,0]) rotate([90,0,0]) y_axis_clamp_internal(false, idler, endstop);
 }
 
-module y_axis_clamp_internal(print){
-    
+module y_axis_clamp_internal(print, with_idler=false, with_endstop=false){
     rod_clamp();
-    
-    slab();
-        
+    if (with_idler) {
+        idler();
+        difference(){
+            slab();
+            #belt_slot();
+        }
+    } else {
+        slab(with_endstop = with_endstop);
+    }
+}
+
+module idler(){
+    module hole(){
+        cylinder(minimum_thickness,d=idler_inner_diameter);
+    }
+    module transform(){
+        rotate([90,0,0]) translate([0,profilewidth/4,-minimum_thickness]) children();
+    }
+    idler_center_offset = idler_flange_diameter+2*mtol; //needs tolerance so that flange doesn't touch the angled part
+    translate([-rod/2-slab_thickness-idler_center_offset,-slab_width+thickness,0]) {
+        difference(){
+            cube([idler_center_offset,minimum_thickness,profilewidth/2]);
+            transform() hole();
+            %transform() {
+                translate([0,0,minimum_thickness]) cylinder(h=idler_height,d=idler_diameter);
+                translate([0,0,-idler_height]) cylinder(h=idler_height,d=idler_diameter);
+            }
+        }
+        transform() {
+            difference () {
+                cylinder(minimum_thickness,profilewidth/4,profilewidth/4);
+                hole();
+            }
+        }
+    }
     
 }
 
-module slab(angle=true, slab_height=slab_height, slab_width=slab_width){
+module belt_slot(){
+    x = -slab_thickness-rod/2-profilewidth; //where profilewidth is just a sufficiently big number
+    y = -slab_width+minimum_thickness+belt_width*0.9+idler_flange_thickness;
+    z = profilewidth/4 + idler_diameter/2 - belt_thickness/2;
+    
+    translate([x,y,z]) cube([profilewidth*2, belt_width*1.2, belt_thickness*2]);
+}
+
+module slab(angle=true, slab_height=slab_height, slab_width=slab_width, with_endstop=false){
     //angle
     if (angle) translate([-profilewidth/3-rod/2-slab_thickness,-slab_width+thickness,0]) hull(){
         translate([profilewidth/3,0,0]) cube([0.01,slab_width,thickness]);
         translate([0,0,angle_height]) cube([profilewidth/3,slab_width,0.01]);
     }
-    
     
     translate([-slab_thickness-rod/2,center?-slab_width/2:-slab_width+thickness,0]) {
         difference(){
@@ -70,6 +113,21 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width){
             }
         }
         //if (print==false) translate([-7,0,0]) bolts();
+        if (with_endstop) endstop_holder();
+    }
+}
+
+module endstop_holder(){
+    translate([slab_thickness,0,-(nema-angle_height)]) rotate(90) cube([endstop_width,slab_thickness,nema-angle_height]);
+}
+
+module print_endstop_holder(){
+    difference(){
+        endstop_holder();
+        translate([slab_thickness/2,endstop_width/4,-(nema-angle_height)]) {
+            cylinder(d=3, h=nema-angle_height+e);
+            translate([0,endstop_width/2,0]) cylinder(d=3, h=nema-angle_height+e);
+        }
     }
 }
 
@@ -107,5 +165,7 @@ module bolts(){
 
 function y_axis_clamp_thickness() = thickness;
 function y_axis_slab_thickness() = slab_thickness;
-function y_axis_clamp_size() = [thickness*2+rodt+slab_thickness*2.5,slab_width,slab_height];
+function y_axis_clamp_size() = [thickness*2+rodt+slab_thickness*2.5,slab_height,slab_width+minimum_thickness];
 function y_axis_clamp_offset() = rod/2+slab_thickness;
+
+function y_min() = angle_height;

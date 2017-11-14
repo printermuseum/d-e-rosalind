@@ -1,10 +1,15 @@
 include <Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
 include <general-values.scad>
 use <bed-clamps.scad>
-use <z-axis-clamp.scad>
+use <leadscrew-nut-clamp.scad>
+use <z-axis-clamp-and-leadscrew-pillow-block.scad>
 use <lib/utl.NEMA.scad>
 
-autoy=external-2*profilewidth-2*z_axis_clamp_x_mountpoint_offset()-bed_clamps_size()[1];
+//This is the max Y dimension when the constraining factor are the Z rails, which probably never is
+//autoy=external-2*profilewidth-2*z_axis_clamp_x_mountpoint_offset()-bed_clamps_size()[1];
+
+//This is the max Y dimension when the constraining factor is the Z leadscrews
+autoy=external-2*profilewidth-nema17_size(nema_length)[0]-leadscrew_nut_d;
 
 lx=bed_platform_length=="auto"?external-2*(45+5):bed_platform_length;
 ly=bed_platform_width=="auto"?autoy:bed_platform_width;
@@ -18,26 +23,32 @@ bed();
 function bed_x_clamps_offset() = lx/3;
 
 module bed(){
-    xprofile(); mirror([0,1,0]) xprofile();
-    yprofile(); mirror() yprofile();
-    rotate([0,0,0]) cube([300,300,10], center=true);
+    translate([0,0,-bedprofile/2]){
+        xprofile(true); mirror([0,1,0]) xprofile();
+        yprofile(); mirror() yprofile();
+        color("peru") cube([bed_platform_length,disty-bedprofile*2,10], center=true);
+    }
 }
 
-module xprofile() { 
-    translate([0,-disty/2+bedprofile/2,0]) rotate([0,90,0]) 2020Profile(lx); 
-    xclamps(); mirror() xclamps();
+module xprofile(endstop_adjuster=false) { 
+    color("silver") translate([0,-disty/2+bedprofile/2,0]) rotate([0,90,0]) 2020Profile(lx); 
+    xclamps(); mirror() xclamps(endstop_adjuster);
 }
 module yprofile() {
-    translate([-lx/2-bedprofile/2,0,0]) rotate([0,90,90]) 2020Profile(ly); 
+    color("silver") translate([-lx/2-bedprofile/2,0,0]) rotate([0,90,90]) 2020Profile(ly); 
 //    yclamps(); mirror([0,1,0]) yclamps();
 }
 
-module xclamps() {
-    translate([lx/3,disty/2+bed_clamps_size()[1]/2,-bed_clamps_size()[2]/2]) bed_clamps();
+module xclamps(endstop_adjuster=false) {
+    inner_clamp = bed_clamps_size()[1]-bed_clamps_size_outer();
+    translate([lx/3,disty/2+inner_clamp,-bed_clamps_size()[2]/2]) bed_clamps(endstop_adjuster);
     internal = external - profilewidth*2;
-    translate([0,internal/2-nema17_size(nema_length)[0]/2,0]) bed_clamps(screw_nut=true);
+    translate([0,internal/2-nema17_size(nema_length)[0]/2,0]) leadscrew_nut_clamp();
 }
 
 module yclamps() {
-    translate([lx/2+bed_clamps_size()[1]/2+bedprofile,ly/3,-bed_clamps_size()[2]/2]) rotate([0,0,-90]) bed_clamps();
+    inner_clamp = bed_clamps_size()[1]-bed_clamps_size_outer();
+    translate([lx/2+inner_clamp+bedprofile,ly/3,-bed_clamps_size()[2]/2]) rotate([0,0,-90]) bed_clamps();
 }
+
+function bed_size() = [lx,disty,0];

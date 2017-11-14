@@ -8,32 +8,44 @@ use <lib/functions.scad>
 sthick = minimum_thickness;
 length = 60;
 
-width = Xrods+2*sthick;
+screws = 3;
+screwst = screws + mtol;
+
+width = ceil((Xrods+2*sthick-screws)/5)*5+screws; //round to nearest 5mm so that screws don't protrude
+echo(str("Width: ",width));
+
 height = x_carriage_rod_distance+width+2*sthick;
 
 _height = x_carriage_rod_distance;
 
-tensioner_thickness = 8;
-tensioner_screw = 3;
+tensioner_slot_thickness = belt_thickness*1.3;
+tensioner_slot_width = belt_width*1.3;
 
-screws = 4;
+
 
 if (tensioner_thickness>width/2) echo("<font color=red><b>ERROR:</b> x-carriage too thin</font>");
 
 e = 0.01;
 2e = 2*e;
 
-print();
+//x_carriage();
 
-module x_carriage(){
-    front();
-    back();    
-    %translate([120,0,0]) x_rails();
+print();
+//tensioner(nut = true);
+
+module x_carriage(rails=true){
+    rotate(180) translate([-length/2,0,0]){
+        front();
+        back();    
+        tensioner_block();
+        if (rails) %translate([120,0,0]) x_rails();
+    }
 }
 
 module print(){
     rotate([90,0,0]) front();
     translate([length+10,0,0]) rotate([-90,0,0]) back();
+    rotate([90,0,0]) translate([-length-10,width/2,0]) tensioner_block();
 }
 
 module back(){
@@ -56,24 +68,26 @@ module cut(){
 
 module whole(){
     difference() { 
-        union(){
-            translate([0,-width/2,-height/2]) cube([length,width,height]);
-            translate([0,0,-height/2]) cube([length,width/2,height]);
+        translate([0,-width/2,-height/2]) cube([length,width,height]);
+//        union(){
+//            translate([0,-width/2,-height/2]) cube([length,width,height]);
+            //translate([0,0,-height/2]) cube([length,width/2,height]);
 //            mirror([0,0,1]) roundness();
 //            roundness();
-        } 
-        translate([120,0,0]) x_rails(ctol);
+//        } 
+        //translate([120,0,0]) x_rails(mtol*2);
         
+        //Lower rail space is bigger so that the carriage moves freely even if 
+        //aluminium rods are not completely parallel
         
-        translate([0-e,0,-height/8]) tensioner();
-        translate([0-e,0,-height/4]) tensioner();
-        
-        translate([length,0,0]) mirror([1,0,0]){
-            translate([0-e,0,-height/8]) tensioner();
-            translate([0-e,0,-height/4]) tensioner();
+        //bushing tolerance is also bigger, see `bushings()`
+        translate([120,0,0]) {
+            mirror([0,0,1]) x_rail(mtol*2); 
+            x_rail(mtol*3);
         }
+        
         screws();
-        bushings(ctol);
+        bushings(mtol);
         
         //positioning spheres
         translate([0,0,2*height/5]) two_spheres();
@@ -82,60 +96,99 @@ module whole(){
         //single_bolt
         translate([length/2, width/2+e, 0]) rotate([90,0,0]) cylinder(d=modular_x_bolt+mtol, h=width+2e);
     }
+    
     module two_spheres(){
         translate([length/4,width/2,-height/5]) sphere(d=modular_x_bolt);
         translate([3*length/4,width/2,-height/5]) sphere(d=modular_x_bolt);
     }
 }
 
-module bushings(tolerance=0){
-    two_bushings(tolerance);
-    mirror([0,0,1]) two_bushings(tolerance);
-    
-    module two_bushings(tolerance=0){
-        translate([length/2,0,0]) {
-            bushing(tolerance);
-            mirror([1,0,0]) bushing(tolerance);
-        }    
-    }
-    module bushing(tolerance=0){
-        translate([length/2-bushings_h-sthick,0,-x_carriage_rod_distance/2]) rotate([0,90,0]) cylinder(d=bushings_d+tolerance, h=bushings_h+tolerance*2);
+module tensioner_block(){
+    difference(){
+        translate([0,-width,-height/2]) cube([length,width/2,height*.45]);
+        //tensioner 
+        translate([0,0,-tensioner_slot_width-x_axis_clamp_height()/2]){
+            translate([0-e,-width/2,0]) tensioner();
+            diff = belt_distance-1.5*(tensioner_slot_width-belt_width);
+            translate([0-e,-width/2,-belt_distance-diff]) tensioner();   
+            translate([length,-width/2,0]) mirror([1,0,0]){
+                translate([0-e,0,0]) tensioner();
+                translate([0-e,0,-belt_distance-diff]) tensioner();
+            }
+        }
+        screws();
+        nut_h = nut_height(str("M",screws));
+            
+       translate([length/2, -width-e, 0]) rotate([90,0,0]) rotate(30) nutcatch_parallel(str("M",modular_x_bolt), l=width/2+2*e);
     }
 }
 
-module tensioner(){
-    belt_thickness = belt_thickness*1.1;
-    belt_width = belt_width*1.1;
+module bushings(tolerance=0,tolerance_h=ctol){
+    two_bushings(tolerance,tolerance_h=ctol);
+    mirror([0,0,1]) two_bushings(tolerance*2,tolerance_h=ctol);
+    
+    module two_bushings(tolerance=0,tolerance_h=ctol){
+        translate([length/2,0,0]) {
+            bushing(tolerance,tolerance_h=ctol);
+            mirror([1,0,0]) bushing(tolerance,tolerance_h=ctol);
+        }    
+    }
+    module bushing(tolerance=0,tolerance_h=ctol){
+        translate([length/2-bushings_h-sthick,0,-x_carriage_rod_distance/2]) rotate([0,90,0]) cylinder(d=bushings_d+tolerance, h=bushings_h+tolerance_h);
+    }
+}
+
+module tensioner(nut=false){
+    module screw(){translate([0,-w/2,h/2]) rotate([0,90,0]) cylinder(d=tensioner_screw, h=2*(sthick+2e));}
+    module tensioner_space(lrect = lrect, tolerance = 0){
+        translate([sthick,-w,0]) cube([ lrect-sthick-tolerance, w-tolerance, h-tolerance]);
+        translate([lrect-tolerance,(-w-tolerance)/2,0]) cylinder(d=w-tolerance, h=h-tolerance); 
+    }
+    
+//    tolerance=nut?0.5:0;
+    
+
     l = 0.45*length;
     lrect = l - tensioner_thickness/2;
     w = tensioner_thickness;
-    h = belt_width;
-    //slot
-        translate([0,-w,0]) cube([ l, belt_thickness, h]);
-        //tensioner space
-        translate([sthick,-w,0]) cube([ lrect-sthick, w, h]);
-        translate([lrect,-w/2,0]) cylinder(d=w, h=h);
-        //belt clamp
-        translate([0,-belt_thickness/2,0]) cube([ l/2, belt_thickness/2, h]);
-        //screw hole (maybe add a nutrap)
-        translate([0,-w/2,h/2]) rotate([0,90,0]) cylinder(d=tensioner_screw, h=sthick+2e);
+    h = tensioner_slot_width;
+    
+        if (nut == false) {
+            //slot
+            translate([0,-w,0]) cube([ l, tensioner_slot_thickness, h]); 
+            //belt clamp
+            translate([0,-tensioner_slot_thickness/2,0]) cube([ l/2, tensioner_slot_thickness/2, h]);
+            //screw hole (maybe add a nutrap)
+            screw();
+            tensioner_space();
+        } else {
+            difference() {
+                tensioner_space(tensioner_screw*4, tolerance=0.5);           
+                screw();
+            }
+        }
+        
 }
 
 
 module screws(){
     two_screws();
     translate([0,0,height/2-sthick]) two_screws();
-    translate([0,0,-(height/2-sthick)]) two_screws();
+    //extra screws for belt tensioner
+    translate([0,0,-height/8]) two_screws(long=true);
+    translate([0,0,height/2-sthick]) two_screws();
+    translate([0,0,-(height/2-sthick)]) two_screws(long=true);
     
-    module two_screws(){
-        translate([length/2,0,0]) screw();
-        screw();
+    module two_screws(long){
+        translate([1*length/6,0,0]) screw(long);
+        translate([5*length/6,0,0]) screw(long);
     }
-    module screw(){
-        translate([length/4,width/2-e,0]) rotate([90,0,0]) {
-            cylinder(d=screws, h=width);
+    module screw(long=false){
+        translate([0,width/2-e,0]) rotate([90,0,0]) {
+            screw_length = long?width*1.5:width;
+            cylinder(d=screwst, h=screw_length);
             //head space
-            translate([0,0,width-screws]) cylinder(d=screws+3, h=screws);
+            translate([0,0,screw_length-screws]) cylinder(d=screws+3, h=screws);
             //nuts
             nut_h = nut_height(str("M",screws));
             translate([0,0,nut_h-2e]) nutcatch_parallel(str("M",screws), l=nut_h);
@@ -146,3 +199,5 @@ module screws(){
 module roundness(){
    translate([0,0,_height/2]) rotate([0,90,0]) cylinder(d=width, h=length);
 }
+
+function x_carriage_size() = [length,width,height];

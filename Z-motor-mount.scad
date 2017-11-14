@@ -56,7 +56,10 @@ module XY_motor_mount_internal(top=false){
             translate([-txx*2,0,tzz]) mirror([1,0,0]) mounting_plate(top);
         }
         
-        if (top) pin(0.1);
+        if (top) {
+            pin(0.1);
+            translate([-txx*2,0,0]) mirror([1,0,0]) pin(0.2);
+        }
     }
 
     //plates

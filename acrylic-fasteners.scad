@@ -10,7 +10,7 @@ module acrylic_angles(){
     AngleFastener([3,profilewidth-acrylic_position,20],profilewidth/4,8,profilewidth/2,4, stiffeners = 2);
 }
 
-rotate([0,90,0]) acrylic_angles_bottom();
+//rotate([0,90,0]) acrylic_angles_bottom();
 //rotate([0,90,0]) acrylic_clip();
 
 module profile(){
@@ -40,3 +40,23 @@ module acrylic_clip(){
 }
 
 //acrylic_clip();
+
+//translate([0,-profilewidth/2+0.5,-profilewidth-0.8]) rotate([90,0,0]) profile();
+rotate([0,90,0]) translate([0,-profile_slot_width/2,0]) slot_cover();
+
+module slot_cover(length=10){
+    tolerance=0.25;
+    psw = profile_slot_width-tolerance;
+    pst = profile_slot_thickness;
+    flange = 3;
+    tooth = 0.8;
+    2f = 2*flange;
+    translate([0,-flange,0]) cube([length, psw+2f, pst/2]);
+    translate([0,0,-pst]) cube([length, psw, pst]);
+    translate([0,0,-pst-tooth/2]) rotate([0,90,0]) hull(){
+        cylinder(d=tooth,h=length,$fn = 32);
+        translate([0,psw,0]) cylinder(d=tooth,h=length,$fn = 32);
+    }
+    
+    
+}

@@ -540,8 +540,8 @@ module compact_extruder()
 
 compact_extruder();
 
-translate([20, 0, 0])
-	idler_608_v1();
-
 //translate([20, 0, 0])
-//	idler_608_v2_splitted();
+//	idler_608_v1();
+
+translate([20, 0, 0])
+	idler_608_v2_splitted();
