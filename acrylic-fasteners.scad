@@ -42,21 +42,25 @@ module acrylic_clip(){
 //acrylic_clip();
 
 //translate([0,-profilewidth/2+0.5,-profilewidth-0.8]) rotate([90,0,0]) profile();
-rotate([0,90,0]) translate([0,-profile_slot_width/2,0]) slot_cover();
+rotate([0,90,0]) translate([0,-profile_slot_width/2,0]) slot_cover(15, 14, 1.9);
 
-module slot_cover(length=10){
-    tolerance=0.25;
-    psw = profile_slot_width-tolerance;
-    pst = profile_slot_thickness;
+module slot_cover(length=10, width=profile_slot_width, thickness=profile_slot_thickness){
+    tolerance=-0.25;
+    psw = width-tolerance;
+    pst = thickness;
     flange = 3;
     tooth = 0.8;
     2f = 2*flange;
     translate([0,-flange,0]) cube([length, psw+2f, pst/2]);
-    translate([0,0,-pst]) cube([length, psw, pst]);
-    translate([0,0,-pst-tooth/2]) rotate([0,90,0]) hull(){
-        cylinder(d=tooth,h=length,$fn = 32);
-        translate([0,psw,0]) cylinder(d=tooth,h=length,$fn = 32);
+    difference(){
+        union(){
+            translate([0,0,-pst]) cube([length, psw, pst]);
+            translate([0,0,-pst-tooth/2]) rotate([0,90,0]) hull(){
+                cylinder(d=tooth,h=length,$fn = 32);
+                translate([0,psw,0]) cylinder(d=tooth,h=length,$fn = 32);
+            }
+        }
+        translate([0,2,-pst-tooth]) cube([length, psw-4, pst+tooth/2]);
     }
-    
     
 }

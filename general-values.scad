@@ -2,7 +2,7 @@ external=522;
 externalZ = 500;
 profilewidth=40;
 bedprofile=20;
-profile_slot_width=8;
+profile_slot_width=8.4;
 
 bed_platform_length = 275; //length or "auto"
 bed_platform_width = 410; //length or "auto"

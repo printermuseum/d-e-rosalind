@@ -127,12 +127,12 @@ module nema17_mount()
 module frame_mount()
 {
 	// settings
-	width = base_width;
-	length = base_length;
+	width = profilewidth/2;
+	length = base_length+frame_bolts*2;
 	height = base_height;
 	hole_offsets = [
-		[0,  length / 2 - 6, 2.5],
-		[0, -length / 2 + 6, 2.5]
+		[base_width / 2-width/2,  length / 2 - frame_bolts, 2.5],
+		[base_width / 2-width/2, -length / 2 + frame_bolts, 2.5]
 	];
 	corner_radius = 3;
 
@@ -143,7 +143,7 @@ module frame_mount()
 		{
 			union()
 			{
-				translate([0, 0, height / 2])
+				translate([base_width / 2-width/2, 0, height / 2])
 					cube([width, length, height], center = true);
 				translate([base_width / 2 - base_height / 2 - corner_radius / 2, 0, height + corner_radius / 2])
 					cube([base_height + corner_radius, nema17_width, corner_radius], center = true);
@@ -151,7 +151,7 @@ module frame_mount()
 					cube([base_height, nema17_width, 12], center = true);
 			}
 
-			cylinder(r = base_length / 2, h = 100, $fn = 32);
+			//cylinder(r = base_length / 2, h = 100, $fn = 32);
 		}
 
 		// rounded corner
@@ -163,8 +163,8 @@ module frame_mount()
 		for (a = hole_offsets)
 			translate(a)
 			{
-				cylinder(r = m3_wide_radius, h = height * 2 + 2 * epsilon, center = true, $fn = 16);
-				cylinder(r = m3_head_radius, h = height + epsilon, $fn = 16);
+				cylinder(d = frame_bolts, h = height * 2 + 2 * epsilon, center = true, $fn = 16);
+				cylinder(d = frame_bolts, h = height + epsilon, $fn = 16);
 			}
 
 		// nema17 mounting holes

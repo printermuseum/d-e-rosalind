@@ -12,7 +12,9 @@ function LM8UUsize() = [14, 14, 24];
 
 //627ZZ(true);
 
-bearing(name="627", hq=true);
+bearing(name="627", hq=true, flanged=1);
+
+translate([30,30,0]) idler();
 
 module 627ZZ(hq=false){
     bearing(7,19,7,hq);
@@ -22,7 +24,7 @@ module 688Z(tolerance=0, hq=false){
     bearing(8-tolerance,16+tolerance,5+tolerance,hq);
 }
 
-module bearing(id, od, h, hq=false, name=undef){
+module bearing(id, od, h, hq=false, name=undef, flanged=false){
     
     if (value(name, bearings)==undef) echo(str("<font color='red'>ERROR: no such bearing ",name," </font>"));
     
@@ -30,7 +32,7 @@ module bearing(id, od, h, hq=false, name=undef){
     od=name!=undef?value(name, bearings)[1]:od;
     h=name!=undef?value(name, bearings)[2]:h;
     
-    if (hq){
+    if (hq&&!flanged){
         difference(){
             hull(){
                 translate([0,0,0]) cylinder(d=od-1,h=1);
@@ -51,10 +53,23 @@ module bearing(id, od, h, hq=false, name=undef){
         
     } else {
         difference(){
-            cylinder(d=od,h=h);
+            union(){
+                if (flanged) {
+                    if (flanged==1||flanged==3) cylinder(d=od+2, h=1);
+                    if (flanged==2||flanged==3) translate([0,0,h-1]) cylinder(d=od+2, h=1);
+                }
+                cylinder(d=od,h=h);
+            }
             cylinder(d=id,h=h);
         }
     }
+}
+
+
+module idler(idler_diameter = 12, idler_height=8.5, idler_flange_diameter = 16, idler_flange_thickness = 1){
+    cylinder(d=idler_flange_diameter, h=idler_flange_thickness);
+    cylinder(d=idler_diameter, h=idler_height);
+    translate([0,0,idler_height-idler_flange_thickness]) cylinder(d=idler_flange_diameter, h=idler_flange_thickness);
 }
 
 function bearing_size(name) = value(name, bearings);

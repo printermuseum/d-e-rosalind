@@ -2,6 +2,7 @@ use <mechanical.scad>
 include <general-values.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <x-carriage.scad>
+use <lib/functions.scad>
 
 mtol = 1; //bolt tolerance
 rail_tolerance = 0.2;
@@ -39,17 +40,15 @@ alurodY = lpl-alu_rod_d-sthick;
 
 bottom = alurodZ-alu_rod_d-alu_rod_dist;
 
-pulley_d = 12; //motor pulley diameter (controls how far apart should the bearings be)
-
 clamp_slot_height = 2;
 clamp_bolts = 3; //M3
 clamp_bolt_head = 5.5; //M3
 
 clamp_width = lpl-alurodY+alu_rod_d/2+sthick;
 
-print("right", clamp=true);
+//print("right", clamp=true);
 //translate([100,0,0]) print("right");
-//x_axis_clamp(false);
+x_axis_clamp(false);
 
 function x_axis_clamp_size() = [lpw,lpl,lph];
 
@@ -65,22 +64,13 @@ module x_axis_clamp(original_coords=false, side="left"){
         body(side);
         translate([-1,0,0]) clamp();
         x_rails_positioned();
-        
-        
-
-        //bearings
-//        translate([(lpw+pulley_d)/2,lpw/4,lph/2]) 627ZZ();
-//        translate([(lpw-pulley_d)/2,lpw/4,-lph/2-bearingHeight]) 627ZZ();
     }
 }
 
 module body(side="left"){
-    xone = (lpw-pulley_d)/2;
-    xtwo = (lpw+pulley_d)/2;
-    //x = side=="right"?xone:xtwo;
-    x = xtwo;
+    x = (lpw+idler_diameter)/2;
     sig = side=="right"?1:-1;
-    notchY = alurodY-bearingOD/2-x_carriage_size()[1]/2-tensioner_thickness;
+    notchY = alurodY-bearingOD/2-x_carriage_size()[1]/3-tensioner_thickness;
     difference(){
         whole();
         clamp_cut(tolerance=0.2);
@@ -91,31 +81,26 @@ module body(side="left"){
             cylinder(d=bearingID, h=bearingHeight);
         }
     }
-    %translate([x,notchY,-lph/2-0.1-bearingHeight]) { 
-        bearing(name="623");
-        translate([0,0,-bearingHeight]) bearing(name="623");
-        translate([0,0,-belt_distance - bearingHeight]) bearing(name="623");
-        translate([0,0,-belt_distance - 2*bearingHeight]) bearing(name="623");
+    %translate([x,notchY,-lph/2-0.1]) { 
+        if (side=="right"){
+            bearing(name="623");
+            translate([0,0,-bearingHeight-idler_height]) bearing(name="623");
+            translate([0,0,-belt_distance-idler_height]) cylinder(idler_diameter=idler_diameter, idler_height=idler_height);
+        } else {
+            translate([0,0,-idler_height]) idler(d=idler_diameter, h=idler_height);
+//            zz=(idler_height-belt_width)
+            translate([0,0,-bearingHeight-belt_width-belt_distance]) {
+                bearing(name="623", flanged=2);
+                translate([0,0,-bearingHeight]) bearing(name="623", flanged=1);
+            }
+        }
         //belt
         belt_length = (external-2*profilewidth)/2;
-        translate([-belt_length,bearingOD/2+belt_thickness,-(belt_width-bearingHeight+1)]) rotate([90,0,0]) cube([belt_length, belt_width, belt_thickness]);
-        translate([-belt_length,bearingOD/2+belt_thickness,-belt_distance-belt_width-1]) rotate([90,0,0]) cube([belt_length, belt_width, belt_thickness]);
+        translate([-belt_length,bearingOD/2+belt_thickness,-(belt_width+1)]){
+            rotate([90,0,0]) cube([belt_length, belt_width, belt_thickness]);
+            translate([0,0,-belt_width-belt_distance]) rotate([90,0,0]) cube([belt_length, belt_width, belt_thickness]);
+        }
     }
-        
-
-    //bearing shafts
-//    translate([side=="left"?xone:xtwo,lpw/4,lph/2]) { 
-//        difference(){
-//            cylinder(d=7, h=bearingHeight);
-//            cylinder(d=4, h=bearingHeight);
-//        }
-//    }
-//    translate([side=="right"?xone:xtwo,lpw/4,-lph/2-bearingHeight]) { 
-//        difference(){
-//            cylinder(d=7, h=bearingHeight);
-//            cylinder(d=4, h=bearingHeight);
-//        }
-//    }
 }
 
 module clamp(){
@@ -133,7 +118,9 @@ module whole(){
 module half(){
     difference() {
         nut_h=5;
+        top_of_clamp_screw = alurodZ+7;
         vch=alu_rod_d*2;
+        screw_l=alurodZ+7-vch;
         union(){
             cube([lpw,lpl,lph/2]);
             h=alurodZ-lph/2;
@@ -144,15 +131,17 @@ module half(){
                 translate([0,alurodY,lph/2+h]) rotate([0,90,0]) cylinder(d=d, h=lpw);
             }
             //vertical clamp screw support
-            translate([lpw/2,lpl-(clamp_bolts+sthick)/2,alurodZ+7-vch]) cylinder(d=clamp_bolts+sthick, h=vch);
+            translate([lpw/2,lpl-(clamp_bolts+sthick)/2,screw_l]) cylinder(d=clamp_bolts+sthick, h=vch);
         }
         
         //vertical clamp screw holes
-        translate([lpw/2,lpl-(clamp_bolts+sthick)/2,alurodZ-alu_rod_d*1.5]) {
+        translate([lpw/2,lpl-(clamp_bolts+sthick)/2,screw_l]) {
         //replace with         
         //translate([lpw/2,lpl-(clamp_bolts+sthick)/2,alurodZ+vch-25]) { //25mm screws
-            cylinder(d=clamp_bolts, h=alu_rod_d*2);
-            translate([0,0,vch]) cylinder(d=clamp_bolt_head, h=13);
+            //tightening screw hole
+            cylinder(d=clamp_bolts, h=ceil5(screw_l));
+            //space for tightening-screw head
+            translate([0,0,ceil5(screw_l)-2]) cylinder(d=clamp_bolt_head, h=13);
             
             //nut traps
             rotate([0,0,90]) nutcatch_sidecut("M3", l=10, clh=0.2, clsl=0.2);
