@@ -28,9 +28,9 @@ if (tensioner_thickness>width/2) echo("<font color=red><b>ERROR:</b> x-carriage 
 e = 0.01;
 2e = 2*e;
 
-//x_carriage();
+x_carriage();
 
-print();
+//print();
 //tensioner(nut = true);
 
 module x_carriage(rails=true){
@@ -109,7 +109,7 @@ module tensioner_block(){
         //tensioner 
         translate([0,0,-tensioner_slot_width-x_axis_clamp_height()/2]){
             translate([0-e,-width/2,0]) tensioner();
-            diff = belt_distance-1.5*(tensioner_slot_width-belt_width);
+            diff = belt_distance-0.5*(tensioner_slot_width-belt_width);
             translate([0-e,-width/2,-belt_distance-diff]) tensioner();   
             translate([length,-width/2,0]) mirror([1,0,0]){
                 translate([0-e,0,0]) tensioner();

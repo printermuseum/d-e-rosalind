@@ -2,6 +2,7 @@ use <lib/ISOThreadUM2.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 include <general-values.scad>
 use <lib/utl.NEMA.scad>
+use <x-axis-clamp.scad>
  
 //The "with endstop" version cannot be printed without support. If you absolutely hate support, just print, print_endstop_holder() and screw it on the clamp.
  
@@ -24,18 +25,20 @@ slab_height = y_clamps_slab_height;
 bolt_min_dist = 22;
 nema = nema17_size(nema_length)[0];
 
-//calc
 
-slab_width=max(bolt*4,bolt_min_dist*1.75);
+//calc
+slab_width=max(bolt*4,bolt_min_dist*1.75,x_axis_clamp_height()/2+Yrods/2+idler_height+minimum_thickness+idler_flange_thickness);
 rodt = rod + mtol;
 boltt = bolt+mtol;
 ifcenter = center ? slab_width/2 : 0;
 bolt_Z = angle_height+profilewidth/2; //bolt position on slab
+idler_hole_offset = idler_flange_diameter+2*mtol; //needs tolerance so that flange doesn't touch the angled part
+idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-slab_width+thickness,0];
 
 //print();
-print_endstop_holder();
+//print_endstop_holder();
 //translate([40,0,0]) mirror() y_axis_clamp_internal(false, with_idler=true);
-//y_axis_clamp_internal(false, with_idler=true);
+y_axis_clamp_internal(false, with_idler=true);
 //y_axis_clamp();
 //y_axis_clamp_internal(false, with_endstop=true);
 
@@ -53,7 +56,7 @@ module y_axis_clamp_internal(print, with_idler=false, with_endstop=false){
         idler();
         difference(){
             slab();
-            #belt_slot();
+            belt_slot();
         }
     } else {
         slab(with_endstop = with_endstop);
@@ -67,10 +70,10 @@ module idler(){
     module transform(){
         rotate([90,0,0]) translate([0,profilewidth/4,-minimum_thickness]) children();
     }
-    idler_center_offset = idler_flange_diameter+2*mtol; //needs tolerance so that flange doesn't touch the angled part
-    translate([-rod/2-slab_thickness-idler_center_offset,-slab_width+thickness,0]) {
+   
+    translate(idler_offset) {
         difference(){
-            cube([idler_center_offset,minimum_thickness,profilewidth/2]);
+            cube([idler_hole_offset,minimum_thickness,profilewidth/2]);
             transform() hole();
             %transform() {
                 translate([0,0,minimum_thickness]) cylinder(h=idler_height,d=idler_diameter);
@@ -169,3 +172,4 @@ function y_axis_clamp_size() = [thickness*2+rodt+slab_thickness*2.5,slab_height,
 function y_axis_clamp_offset() = rod/2+slab_thickness;
 
 function y_min() = angle_height;
+function y_axis_clamp_idler_offset() = idler_offset;

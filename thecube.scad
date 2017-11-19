@@ -13,6 +13,7 @@ use <mechanical.scad>
 include <calculated-values.scad>
 include <general-values.scad>
 use <compact_direct_drive_extruder.scad>
+use <belt.scad>
 
 internal = external-profilewidth*2;
 internalZ = externalZ-profilewidth*2;
@@ -22,31 +23,17 @@ positionX = 100;
 zposition = 0;
 
 echo (str("Z Home: ",z_home));
-
 half_nema = nema17_size(nema_length)[0]/2;
 
 // Z motor
-module Zmotor() {
-    
-        translate([0,0,nema_length]) nema17(height=nema_length);
-        translate([0,0,nema_length+nema_shaft/2]) coupler();
-        rotate(90) translate([0,0,externalZ-profilewidth/2-z_axis_clamp_size()[2]/2]) z_axis_screw_clamp();
-        color("Gainsboro") translate([0,0,nema_length+nema_shaft]) cylinder(d=leadscrew[0], h=leadscrew[2]);
-}
-
 translate([external/2,half_nema+profilewidth,0]) Zmotor();
 translate([external/2,-half_nema+profilewidth+internal,0]) mirror([0,1,0]) Zmotor();
 
-
-
-
-
-//2020Profile(100);
-//
-//translate([0,260,30]) rotate([0,-90,180]) cube([130,240,70]);
-//
+//powerbrick
+translate([profilewidth,profilewidth+FrameAngleFastenerLength,0]) cube([240,130,50]);
 
 frame();
+
 //Y axis clamps
 y_axis_clamps();
 
@@ -66,6 +53,14 @@ extruder_motor_z = external-profilewidth-nema17_size()[0];
 translate([extruder_motor_x, extruder_motor_y, extruder_motor_z]) rotate([-90,0,0]) rotate(90) compact_extruder(true, true);
 
 translate([external-extruder_motor_x, extruder_motor_y, extruder_motor_z]) mirror([1,0,0]) rotate([-90,0,0]) rotate(90)  compact_extruder(true, true);
+
+module Zmotor() {
+    
+        translate([0,0,nema_length]) nema17(height=nema_length);
+        translate([0,0,nema_length+nema_shaft/2]) coupler();
+        rotate(90) translate([0,0,externalZ-profilewidth/2-z_axis_clamp_size()[2]/2]) z_axis_screw_clamp();
+        color("Gainsboro") translate([0,0,nema_length+nema_shaft]) cylinder(d=leadscrew[0], h=leadscrew[2]);
+}
 
 module frame(){
     translate([0,0,externalZ/2]){
@@ -98,32 +93,24 @@ module y_axis_clamps(){
 
     translate([profilewidth,profilewidth,external-YClampOffset]){
         translate([y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=10, h=430);
-        translate([internal-y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=Yrods, h=430);
+        color("Gainsboro") translate([internal-y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=Yrods, h=430);
         //x-axis clamp    
         translate([y_axis_clamp_offset(), positionY+y_min(), 0]) {
-            x_axis_clamp(side="left");
+            x_axis_clamp(side="left", position=positionX);
             translate([0,-x_axis_clamp_y_offset(),0]) rotate([-90,0,0]) LM10LUU();
         }
         translate([internal-y_axis_clamp_offset(), positionY+y_min(), 0]) {
-            mirror([1,0,0]) x_axis_clamp(side="right");
+            mirror([1,0,0]) x_axis_clamp(side="right", position=positionX);
             translate([0,-x_axis_clamp_y_offset(),0]) rotate([-90,0,0]) LM10LUU();
         }
     }
 }
 
-//motors
-
 module motors(){ //translate([profilewidth*1.5+bigAngleFastenerThickness,internal+profilewidth/2-bigAngleFastenerThickness,internal+2*profilewidth/3]) rotate([0,180,0]) nema17(height=nema_length);
     translate([0,0,0]) XYmotor();
-    translate([external,0,-minimum_thickness-2]) mirror() XYmotor();
+    translate([external,0,-belt_distance-minimum_thickness]) mirror() XYmotor();
 }
 
-
-
-//LM8LUU
-
-
-//acrylic and angles
 module acrylic_and_angles(){
     translate([profilewidth,acrylic_position,internal]) rotate([0,0,0]) mirror() AngleFastener([3,profilewidth-acrylic_position,20],profilewidth/4,8,4, stiffeners = 2);
 }
@@ -133,23 +120,21 @@ module bed_positioned(){
     translate([external/2,external/2,z_home-zposition]) bed();
 }
 
-//translate([profilewidth+y_axis_clamp_offset(), profilewidth+positionY, external - profilewidth/2-YClampOffset]) x_axis_clamp();
-//translate([external-YClampOffset, profilewidth+positionY, external - profilewidth/2]) rotate([0,0,0]) x_axis_clamp();
-
-
 module x_carriage_positioned(){
     translate([profilewidth+y_axis_clamp_offset()+positionX, profilewidth+positionY+y_min(), external -YClampOffset]) x_carriage(rails=false);
 }
 
 module XYmotor(){
-    translate([3*profilewidth/4,internal+profilewidth/2-bigAngleFastenerThickness,external-smallAngleFastenerHeight-profilewidth-y_axis_clamp_size()[2]-minimum_thickness]) rotate([0,0,0]) {
+    nema_offset = [3*profilewidth/4,internal+profilewidth/2-bigAngleFastenerThickness,externalZ-profilewidth-y_axis_clamp_offset()-y_axis_clamp_size()[2]-minimum_thickness];
+    %translate([0,0,nema_offset[2]+teeth_offset]) belt([nema_offset[0]-idler_diameter/2,nema_offset[1]],[profilewidth+y_axis_clamp_offset()+y_axis_clamp_idler_offset()[0]-idler_diameter/2,profilewidth/2-y_axis_clamp_idler_offset()[0]]);
+    translate(nema_offset) rotate([0,0,0]) {
             nema17(height=nema_length);
             translate([0,0,teeth_offset-2]) cylinder(d=idler_diameter, h=10);
             rotate(90) XY_motor_mount();
-            %translate([idler_diameter/2,-positionY,teeth_offset]) cube([belt_thickness,positionY,belt_width]);
-            %translate([-idler_diameter/2,half_nema-internal,teeth_offset]) cube([belt_thickness,internal-half_nema,belt_width]);
+            %translate([0,0,teeth_offset]) {
+                belt([idler_diameter/2,0],[x_axis_clamp_y_offset()-belt_thickness,-positionY+y_min()]);
+            }
         %rotate(90) translate([half_nema-internal,half_nema-internal,teeth_offset]) cube([belt_thickness,internal-half_nema,belt_width]);
-//            cube(30);
         }
 }
 
@@ -211,4 +196,3 @@ module 2YaxisClamps(rotY, endstop=false){
     YAxisClampP(rotY, rotZ=0, idler = true, endstop);
     translate([0,external,0]) mirrory() YAxisClampP(rotY, rotZ=0, endstop = endstop);  
 }
-
