@@ -4,13 +4,14 @@ profilewidth=40;
 bedprofile=20;
 profile_slot_width=8.4;
 
-bed_platform_length = 275; //length or "auto"
-bed_platform_width = 410; //length or "auto"
+bed_platform_length = 280; //length or "auto"
+bed_platform_width = 401; //length or "auto"
 
 bed=300;
 
 smallAngleFastenerHeight = 40;
 bigAngleFastenerThickness = 2.5;
+FrameAngleFastenerLength = 50; 
 
 clamp_thickness = 6;
 
@@ -19,8 +20,10 @@ Xrods = 10;
 Zrods = 8;
 
 nema_length = 48;
+extruder_nema_length = nema_length;
 
 acrylic_position = profilewidth/4;
+acrylic_thickness = 3;
 
 mtol=0.5; //bolt tolerance (big)
 ctol=0.2; //clamp tolerance (small)
@@ -76,7 +79,7 @@ tensioner_screw = 3;
 
 profile_slot_thickness = 3.65;
 //how much does the extruder protrude below the x-carriage?
-extruder_offset = 20;
+extruder_offset = 25;
 
 //endstop stuff
 endstop_height = 16.2;
@@ -87,6 +90,12 @@ endstop_offset = 10;
 makerbot_endstop = true;
 //how much tolerance to leave for the z endstop adjuster screw
 endstop_tolerance = 10;
+
+//bed assembly thickness
+insulation_thickness = 3; //set to 0 if insulation does not protrude from the bed frame
+glass_thickness = 3; //set to 0 if no glass
+heated_bed_pcb_thickness = 2;
+bed_assembly_thickness = insulation_thickness + glass_thickness + heated_bed_pcb_thickness;
 
 //globals
 y_clamps_angle_height = profilewidth/2;

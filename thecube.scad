@@ -12,6 +12,7 @@ use <y-axis-clamp.scad>
 use <mechanical.scad>
 include <calculated-values.scad>
 include <general-values.scad>
+use <compact_direct_drive_extruder.scad>
 
 internal = external-profilewidth*2;
 internalZ = externalZ-profilewidth*2;
@@ -27,7 +28,7 @@ half_nema = nema17_size(nema_length)[0]/2;
 // Z motor
 module Zmotor() {
     
-        translate([0,0,nema_length]) nema17();
+        translate([0,0,nema_length]) nema17(height=nema_length);
         translate([0,0,nema_length+nema_shaft/2]) coupler();
         rotate(90) translate([0,0,externalZ-profilewidth/2-z_axis_clamp_size()[2]/2]) z_axis_screw_clamp();
         color("Gainsboro") translate([0,0,nema_length+nema_shaft]) cylinder(d=leadscrew[0], h=leadscrew[2]);
@@ -57,6 +58,14 @@ x_carriage_positioned();
 acrylic_and_angles();
 motors();
 bed_positioned();
+
+extruder_motor_x = profilewidth+compact_extruder_mount_plate_length()/2+FrameAngleFastenerLength;
+extruder_motor_y = profilewidth;
+extruder_motor_z = external-profilewidth-nema17_size()[0];
+
+translate([extruder_motor_x, extruder_motor_y, extruder_motor_z]) rotate([-90,0,0]) rotate(90) compact_extruder(true, true);
+
+translate([external-extruder_motor_x, extruder_motor_y, extruder_motor_z]) mirror([1,0,0]) rotate([-90,0,0]) rotate(90)  compact_extruder(true, true);
 
 module frame(){
     translate([0,0,externalZ/2]){
@@ -104,7 +113,7 @@ module y_axis_clamps(){
 
 //motors
 
-module motors(){ //translate([profilewidth*1.5+bigAngleFastenerThickness,internal+profilewidth/2-bigAngleFastenerThickness,internal+2*profilewidth/3]) rotate([0,180,0]) nema17(nema_length);
+module motors(){ //translate([profilewidth*1.5+bigAngleFastenerThickness,internal+profilewidth/2-bigAngleFastenerThickness,internal+2*profilewidth/3]) rotate([0,180,0]) nema17(height=nema_length);
     translate([0,0,0]) XYmotor();
     translate([external,0,-minimum_thickness-2]) mirror() XYmotor();
 }
@@ -134,7 +143,7 @@ module x_carriage_positioned(){
 
 module XYmotor(){
     translate([3*profilewidth/4,internal+profilewidth/2-bigAngleFastenerThickness,external-smallAngleFastenerHeight-profilewidth-y_axis_clamp_size()[2]-minimum_thickness]) rotate([0,0,0]) {
-            nema17(nema_length);
+            nema17(height=nema_length);
             translate([0,0,teeth_offset-2]) cylinder(d=idler_diameter, h=10);
             rotate(90) XY_motor_mount();
             %translate([idler_diameter/2,-positionY,teeth_offset]) cube([belt_thickness,positionY,belt_width]);
@@ -186,10 +195,11 @@ module XYframe(){
 
 
 module XYangles(){
-    rotate([0,0,-90]) translate([-profilewidth,profilewidth,0]) AngleFastener([2.5,50,36],33,8);
-    rotate([0,0,90]) translate([external-profilewidth,profilewidth-external,0]) AngleFastener([2.5,50,36],33,8);
-    rotate([0,0,180]) translate([-profilewidth,profilewidth-external,0]) AngleFastener([2.5,50,36],33,8);
-    rotate([0,0,0]) translate([external-profilewidth,profilewidth,0]) AngleFastener([2.5,50,36],33,8);
+    l = FrameAngleFastenerLength;
+    rotate([0,0,-90]) translate([-profilewidth,profilewidth,0]) AngleFastener([2.5,l,36],33,8);
+    rotate([0,0,90]) translate([external-profilewidth,profilewidth-external,0]) AngleFastener([2.5,l,36],33,8);
+    rotate([0,0,180]) translate([-profilewidth,profilewidth-external,0]) AngleFastener([2.5,l,36],33,8);
+    rotate([0,0,0]) translate([external-profilewidth,profilewidth,0]) AngleFastener([2.5,l,36],33,8);
 }
     
 

@@ -22,12 +22,17 @@ bed();
 
 function bed_x_clamps_offset() = lx/3;
 
-module bed(){
+module bed(assembly_on_top = true){
+    l = assembly_on_top ? lx+2*bedprofile     : bed_platform_length+bedprofile/4;
+    w = assembly_on_top ? disty : disty-bedprofile*2+bedprofile/4;
+    assy = assembly_on_top ? "on top" : "sandwiched" ;
+    echo(str("Bed wood size (",assy,"): ", l,"x",w));
+    
     translate([0,0,-bedprofile/2]){
         xprofile(true); mirror([0,1,0]) xprofile();
         yprofile(); mirror() yprofile();
-        color("peru") cube([bed_platform_length,disty-bedprofile*2,10], center=true);
     }
+    color("peru") translate([0,0,assembly_on_top?bed_assembly_thickness/2:-bedprofile/2]) cube([l,w,bed_assembly_thickness], center=true);
 }
 
 module xprofile(endstop_adjuster=false) { 

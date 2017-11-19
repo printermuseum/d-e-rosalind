@@ -23,7 +23,7 @@ thickness = 3;
 //profile();
 
 module acrylic_clip(){
-    scale([1,1.1,1]) difference() { translate([0,acrylic_position,0]){
+    scale([1,1.2,1]) difference() { translate([0,acrylic_position,0]){
             cube([width,thickness,height]);
             hull(){
                     translate([0,0,height-2]) cube([width,thickness,2]);
@@ -45,7 +45,7 @@ module acrylic_clip(){
 rotate([0,90,0]) translate([0,-profile_slot_width/2,0]) slot_cover(15, 14, 1.9);
 
 module slot_cover(length=10, width=profile_slot_width, thickness=profile_slot_thickness){
-    tolerance=-0.25;
+    tolerance=-0.15;
     psw = width-tolerance;
     pst = thickness;
     flange = 3;

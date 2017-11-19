@@ -12,6 +12,9 @@
 
 include <general-values.scad>
 use <mechanical.scad>
+use <bed.scad>
+use <z-axis-clamp-and-leadscrew-pillow-block.scad>
+use <lib/utl.NEMA.scad>
 
 /*
 	design goals:
@@ -68,7 +71,8 @@ filament_offset = [
 	base_height + drive_gear_length - drive_gear_hobbed_offset - 2.5
 ];
 
-
+//how much offset is needed in order for the motor to stay inside the chamber
+filler = (extruder_nema_length-(profilewidth-acrylic_position));
 
 
 
@@ -101,7 +105,7 @@ module nema17_mount()
 			intersection()
 			{
 				cube([width, width, height], center = true);
-				cylinder(r = edge_radius, h = height + 2 * epsilon, $fn = 128, center = true);
+//				cylinder(r = edge_radius, h = height + 2 * epsilon, $fn = 128, center = true);
 			}
 		
 		// center hole
@@ -127,12 +131,13 @@ module nema17_mount()
 module frame_mount()
 {
 	// settings
-	width = profilewidth/2;
-	length = base_length+frame_bolts*2;
-	height = base_height;
+	width = profilewidth;
+	length = compact_extruder_mount_plate_length();
+    //this filler makes sure that the motor stays inside the chamber;
+	height = base_height+filler;
 	hole_offsets = [
-		[base_width / 2-width/2,  length / 2 - frame_bolts, 2.5],
-		[base_width / 2-width/2, -length / 2 + frame_bolts, 2.5]
+		[-width/2,  length / 2 - frame_bolts, 2.5],
+		[-width/2, -length / 2 + frame_bolts, 2.5]
 	];
 	corner_radius = 3;
 
@@ -143,12 +148,12 @@ module frame_mount()
 		{
 			union()
 			{
-				translate([base_width / 2-width/2, 0, height / 2])
+				translate([-width/2, 0, height / 2- filler])
 					cube([width, length, height], center = true);
-				translate([base_width / 2 - base_height / 2 - corner_radius / 2, 0, height + corner_radius / 2])
-					cube([base_height + corner_radius, nema17_width, corner_radius], center = true);
-				translate([base_width / 2 - base_height / 2, 0, 6])
-					cube([base_height, nema17_width, 12], center = true);
+//				translate([base_width / 2 - base_height / 2 - corner_radius / 2, 0, height + corner_radius / 2])
+//					cube([base_height + corner_radius, nema17_width, corner_radius], center = true);
+//				translate([base_width / 2 - base_height / 2, 0, 6])
+//					cube([base_height, nema17_width, 12], center = true);
 			}
 
 			//cylinder(r = base_length / 2, h = 100, $fn = 32);
@@ -511,37 +516,54 @@ module idler_608_v2_splitted()
 
 
 // compose all parts
-module compact_extruder()
+module compact_extruder(with_nema=false, offset_filler = false)
 {
-	// motor plate
-	nema17_mount();
+    translate ([0,0,offset_filler?filler:0]){
+        // motor plate
+        rotate(90) nema17_mount();
+        
+        if (with_nema) nema17(height=extruder_nema_length);
 
-	// mounting plate
-	translate([-nema17_width / 2 - base_height, 0, base_width / 2])
-		rotate([0, 90, 0])
-			frame_mount();
+        // mounting plate
+        translate([-nema17_width / 2 , 0, 0])
+            rotate([0, 0, 0])
+                frame_mount();
 
-	// filament inlet/outlet
-	translate([filament_offset[0], 0, base_height - epsilon])
-		filament_tunnel();
+        // filament inlet/outlet
+        rotate(90) translate([filament_offset[0], 0, base_height - epsilon])
+            filament_tunnel();
 
-	// drive gear
-	color("grey")
-		%translate([0, 0, base_height - 2.5])
-			drive_gear();
+        // drive gear
+        color("grey")
+            %translate([0, 0, base_height - 2.5])
+                drive_gear();
 
-	// filament
-	color("red")
-		%translate(filament_offset - [0, 0, epsilon])
-			rotate([90, 0, 0])
-				cylinder(r = filament_diameter / 2, h = 100, $fn = 16, center = true);
+        // filament
+        rotate(90) color("red")
+            %translate(filament_offset - [0, 0, epsilon])
+                rotate([90, 0, 0])
+                    cylinder(r = filament_diameter / 2, h = 100, $fn = 16, center = true);
+    }
 }
 
+module print(plate=true, filler_block=true, idler=2){
+    if(plate) difference(){
+        compact_extruder(with_nema=false);
+        translate([-500,-500,-filler-500]) cube([1000,1000,filler+500]);
+    }
+    if(filler_block) translate([0,60,filler]) intersection(){
+        compact_extruder(with_nema=false);
+        translate([-500,-500,-filler-500-epsilon]) cube([1000,1000,filler+500]);
+    }
+    if(idler==1) translate([-20, 60, 0]) idler_608_v1();
+    if(idler==2) translate([-20, 60, 0]) idler_608_v2_splitted();
+}
 
-compact_extruder();
+function compact_extruder_mount_plate_length() = (external/2-profilewidth)-FrameAngleFastenerLength-bed_size()[0]/3-z_axis_clamp_size()[1]/2;
 
-//translate([20, 0, 0])
-//	idler_608_v1();
+//compact_extruder(with_nema=false);
+//mirror([0,1,0]) 
+    print(filler_block=false);
 
-translate([20, 0, 0])
-	idler_608_v2_splitted();
+
+
