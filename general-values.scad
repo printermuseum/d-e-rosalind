@@ -50,7 +50,7 @@ y_linear_bearing = "LM10UU";
 lead_screw_bearing = "688";
 lead_screw_length = 400;
 
-extruder_bearing = "608";
+
 y_carriage_bearing = "623";
 idler_bearing = "608"; //deprecated
 idler_diameter =  12;
@@ -97,12 +97,21 @@ glass_thickness = 3; //set to 0 if no glass
 heated_bed_pcb_thickness = 2;
 bed_assembly_thickness = insulation_thickness + glass_thickness + heated_bed_pcb_thickness;
 
+// drive gear
+extruder_bearing = "608";
+drive_gear_hobbed_radius = 6.35 / 2;
+drive_gear_hobbed_offset = 3.2;
+drive_gear_length = 13;
+drive_gear_tooth_depth = 0.2;
+
 //globals
 y_clamps_angle_height = profilewidth/2;
 y_clamps_slab_height = profilewidth/2+acrylic_position+y_clamps_angle_height;
 x_carriage_rod_distance = 2*Yrods+4*minimum_thickness+Xrods;
 echo(str("x_carriage_rod_distance = ", x_carriage_rod_distance ));
 belt_distance = minimum_thickness;
+
+extruder_drive_thickness = minimum_thickness + drive_gear_length - drive_gear_hobbed_offset - 0.5;
 
 e=0.01;
 2e=2*e;

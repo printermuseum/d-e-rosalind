@@ -51,6 +51,7 @@ clamp_width = lpl-alurodY+alu_rod_d/2+sthick;
 //print("right", clamp=true);
 //translate([100,0,0]) print("right");
 x_axis_clamp(false, side="right", position=80);
+translate ([0,100,0]) x_axis_clamp(false, side="left", position=80);
 
 function x_axis_clamp_size() = [lpw,lpl,lph];
 
@@ -70,18 +71,16 @@ module x_axis_clamp(original_coords=false, side="left", position = (external-2*p
 }
 
 module body(side="left", position = (external-2*profilewidth)/2){
-    x = (lpw+idler_diameter)/2;
+    x = x_axis_clamp_idler_center()[0];
+    notchY = x_axis_clamp_idler_center()[1];
     sig = side=="right"?1:-1;
-    notchY = lpl-clamp_width-idler_diameter;
     tensionerY= alurodY-(x_carriage_size()[1]/2+tensioner_thickness+idler_diameter);
     difference(){
         whole();
         clamp_cut(tolerance=0.2);
         //bearing screw notch
-        off = side=="right"?bearingHeight:0;
-        echo (off);
         notchH = idler_height+minimum_thickness*2;
-        transz = sig*(lph/2+0.1)-off-idler_height-minimum_thickness;
+        transz = -(lph/2+0.1+idler_height+minimum_thickness);
         translate([x,notchY,transz]) { 
             cylinder(d=bearingID, h=notchH);
             translate([0,0,notchH]) nutcatch_sidecut(str("M",bearingID),x);
@@ -89,7 +88,6 @@ module body(side="left", position = (external-2*profilewidth)/2){
     }
     %translate([x,notchY,-lph/2-0.1]) { 
         if (side=="left"){
-            bearing(name="623");
             translate([0,0,-bearingHeight]) {
                 bearing(name="623", flanged=2);
                 translate([0,0,-bearingHeight]) bearing(name="623", flanged=1);
@@ -107,7 +105,10 @@ module body(side="left", position = (external-2*profilewidth)/2){
         belt_length = position-x_carriage_size()[0]/2+lpw/2;
         translate([0,bearingOD/2+belt_thickness,-(belt_width+1)]){
             d = -tensionerY;
-            belt([0,0],[-belt_length,d]);
+            beltstart_up= side=="right"?[0,-idler_diameter]:[0,0];
+            beltstart_down= side=="left"?[0,-idler_diameter]:[0,0];
+            belt(beltstart_up,[-belt_length,d]);
+            translate([0,0,-belt_width-belt_distance]) belt(beltstart_down,[-belt_length,d]);
         }
     }
     shelves_h = belt_width+belt_distance;
@@ -135,7 +136,9 @@ module half(){
         nut_h=5;
         top_of_clamp_screw = alurodZ+7;
         vch=alu_rod_d*2;
-        screw_l=alurodZ+7-vch;
+        screw_l=max(alu_rod_d,10);
+        
+        fortification_height = 6;
         union(){
             cube([lpw,lpl,lph/2]);
             h=alurodZ-lph/2;
@@ -147,15 +150,16 @@ module half(){
                 translate([0,alurodY,lph/2+h]) rotate([0,90,0]) cylinder(d=d, h=lpw);
             }
             //vertical clamp screw support
-            translate([lpw/2,lpl-(clamp_bolts+sthick)/2,screw_l]) cylinder(d=clamp_bolts+sthick, h=vch);
+            translate([lpw/2,lpl-(clamp_bolts+sthick)/2,lph/2+alu_rod_d]) cylinder(d=clamp_bolts+sthick, h=fortification_height);
         }
-        
+        screw_l2 = min(ceil5(screw_l),12);
         //vertical clamp screw holes
-        translate([lpw/2,lpl-(clamp_bolts+sthick)/2,screw_l]) {
+        translate([lpw/2,lpl-(clamp_bolts+sthick)/2,lph/2+alu_rod_d+fortification_height-3-screw_l2]) {
         //replace with         
         //translate([lpw/2,lpl-(clamp_bolts+sthick)/2,alurodZ+vch-25]) { //25mm screws
             //tightening screw hole
             cylinder(d=clamp_bolts, h=ceil5(screw_l));
+            echo(str("Screw M3x",screw_l2));
             //space for tightening-screw head
             translate([0,0,ceil5(screw_l)-2]) cylinder(d=clamp_bolt_head, h=13);    
             //nut traps
@@ -205,4 +209,7 @@ module clamp_cut(tolerance=0){
 
 function x_axis_clamp_height() = lph;
 function x_axis_clamp_width() = lpw; 
+function x_axis_clamp_size() = [lpl,lpw,lph]; 
+function x_axis_clamp_only() = clamp_width;
+function x_axis_clamp_idler_center() = [lpw-idler_diameter/3,lpl-clamp_width-idler_diameter];
 function x_axis_clamp_y_offset() = lpl-alurodY;
