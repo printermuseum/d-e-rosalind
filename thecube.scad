@@ -19,7 +19,7 @@ internal = external-profilewidth*2;
 internalZ = externalZ-profilewidth*2;
 
 positionY = 100;
-positionX = 200;
+positionX = 0;
 zposition = 0;
 
 echo (str("Z Home: ",z_home));
@@ -84,6 +84,18 @@ module frame(){
     }
 }
 
+module y_carriage(flip=false){
+    offset = flip?internal-2*y_axis_clamp_offset():0;
+    translate([y_axis_clamp_offset()+offset, positionY+y_home, 0]) rotate(flip?180:0) {
+        x_axis_clamp(side="left", position=positionX+x_home);
+        translate([0,-x_axis_clamp_y_offset(),0]) rotate([-90,0,0]) LM10LUU();
+        translate([internal-2*y_axis_clamp_offset(), 0, 0]) {
+            mirror([1,0,0]) x_axis_clamp(side="right", position=positionX+x_home);
+            translate([0,-x_axis_clamp_y_offset(),0]) rotate([-90,0,0]) LM10LUU();
+        }
+    }
+}
+
 
 module y_axis_clamps(){
     2YaxisClamps(endstop=true);
@@ -94,15 +106,8 @@ module y_axis_clamps(){
     translate([profilewidth,profilewidth,external-YClampOffset]){
         translate([y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=10, h=430);
         color("Gainsboro") translate([internal-y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=Yrods, h=430);
-        //x-axis clamp    
-        translate([y_axis_clamp_offset(), positionY+y_home, 0]) {
-            x_axis_clamp(side="left", position=positionX);
-            translate([0,-x_axis_clamp_y_offset(),0]) rotate([-90,0,0]) LM10LUU();
-        }
-        translate([internal-y_axis_clamp_offset(), positionY+y_home, 0]) {
-            mirror([1,0,0]) x_axis_clamp(side="right", position=positionX);
-            translate([0,-x_axis_clamp_y_offset(),0]) rotate([-90,0,0]) LM10LUU();
-        }
+        //x-axis clamp  (y-carriage)
+        y_carriage();
     }
 }
 
@@ -121,7 +126,7 @@ module bed_positioned(){
 }
 
 module x_carriage_positioned(){
-    translate([profilewidth+y_axis_clamp_offset()+positionX, positionY+y_home+profilewidth, external -YClampOffset]) x_carriage(rails=false);
+    translate([profilewidth+y_axis_clamp_offset()+positionX+x_home, positionY+y_home+profilewidth, external -YClampOffset]) x_carriage(rails=false);
 }
 
 module XYmotor(side="up"){
@@ -129,34 +134,36 @@ module XYmotor(side="up"){
                     internal+profilewidth/2-bigAngleFastenerThickness,
                     externalZ-profilewidth-y_axis_clamp_offset()-y_axis_clamp_size()[2]-belt_distance-idler_height+belt_width ];
     
-    y_clamp_idler = [ profilewidth+y_axis_clamp_offset()+y_axis_clamp_idler_offset()[0],
-                      5*profilewidth/4 ];
-    
-    x_clamp_idler = [ profilewidth+y_axis_clamp_offset()-x_axis_clamp_width()/2-idler_diameter/3+belt_thickness, 
-                      positionY+y_home+profilewidth+x_axis_clamp_idler_center()[1] ];
-    
-    %translate([0,0,nema_offset[2]+teeth_offset]) {
-        belt([ nema_offset[0]-idler_diameter/2, nema_offset[1] ],  y_clamp_idler-[idler_diameter/2,0]);
-        
-        rad = (idler_diameter/2 + belt_thickness/2);
-        
-        belt(y_clamp_idler-[0, rad],
-             [external-y_clamp_idler[0], y_clamp_idler[1]-rad]);
-        
-        belt(nema_offset+[idler_diameter/2,0],x_clamp_idler);
-    }
-    sig = side=="down"?-1:1;
-    %translate([0,0,nema_offset[2]+teeth_offset+(-belt_distance-belt_width)*sig]) {
-        belt(x_clamp_idler,
-             [profilewidth+y_axis_clamp_offset()+y_axis_clamp_idler_offset()[0]-idler_diameter/2, profilewidth/2-y_axis_clamp_idler_offset()[0]]);
-    
-    }
     translate(nema_offset) rotate([0,0,0]) {
         nema17(height=nema_length);
         translate([0,0,teeth_offset-2]) cylinder(d=idler_diameter, h=10);
         rotate(90) XY_motor_mount();
     }
+    belts(side);
+    
+    module belts(){
+        y_clamp_idler = [ profilewidth+y_axis_clamp_offset()+y_axis_clamp_idler_offset()[0],
+                      5*profilewidth/4 ];
+    
+        x_clamp_idler = [ profilewidth+y_axis_clamp_offset()-x_axis_clamp_width()/2-idler_diameter/3+belt_thickness, 
+                          positionY+y_home+profilewidth+x_axis_clamp_idler_center()[1] ];
         
+        %translate([0,0,nema_offset[2]+teeth_offset]) {
+            belt([ nema_offset[0]-idler_diameter/2, nema_offset[1] ],  y_clamp_idler-[idler_diameter/2,0]);
+            
+            rad = (idler_diameter/2 + belt_thickness/2);
+            
+            belt(y_clamp_idler-[0, rad],
+                 [external-y_clamp_idler[0], y_clamp_idler[1]-rad]);
+            
+            belt(nema_offset+[idler_diameter/2,0],x_clamp_idler);
+        }
+        sig = side=="down"?-1:1;
+        %translate([0,0,nema_offset[2]+teeth_offset+(-belt_distance-belt_width)*sig]) {
+            belt(x_clamp_idler,
+                 [profilewidth+y_axis_clamp_offset()+y_axis_clamp_idler_offset()[0]-idler_diameter/2, profilewidth/2-y_axis_clamp_idler_offset()[0]]);
+        }
+    }
 }
 
 module zclamps(){

@@ -48,16 +48,19 @@ clamp_bolt_head = 5.5; //M3
 
 clamp_width = lpl-alurodY+alu_rod_d/2+sthick;
 
-//print("right", clamp=true);
+print(side="left", clamp=true);
 //translate([100,0,0]) print("right");
-x_axis_clamp(false, side="right", position=80);
-translate ([0,100,0]) x_axis_clamp(false, side="left", position=80);
+//x_axis_clamp(false, side="right", position=80);
+//translate ([0,100,0]) x_axis_clamp(false, side="left", position=80);
 
 function x_axis_clamp_size() = [lpw,lpl,lph];
 
 module print(side="left", clamp=true, body=true){
-    if (body) translate([0,0,lpw]) rotate([90,90,90]) body(side);
-    if (clamp) translate([20,60,lpw]) rotate([0,-90,90]) translate([-lpw,0,-screw_end2]) clamp();
+    mi = side=="left"?[0,0,0]:[0,1,0];
+    mirror(mi){
+        if (body) translate([0,0,lpw]) rotate([90,90,90]) body(side);
+        if (clamp) translate([20,60,lpw]) rotate([0,-90,90]) translate([-lpw,0,-screw_end2]) clamp();
+    }
 }
 //preview
 module x_axis_clamp(original_coords=false, side="left", position = (external-2*profilewidth)/2){
@@ -70,14 +73,26 @@ module x_axis_clamp(original_coords=false, side="left", position = (external-2*p
     }
 }
 
+module idler_shelves(){
+    shelves_h = belt_width+belt_distance;
+    shelves_w = idler_flange_diameter;
+    translate([lpw-shelves_w,0,-lph/2+0.5-shelves_h]) {
+        cube([shelves_w/2, 10, shelves_h]);
+        cube([shelves_w, lpl-clamp_width+clamp_thickness/2, shelves_h-idler_height-1]);
+    }
+}
+
 module body(side="left", position = (external-2*profilewidth)/2){
     x = x_axis_clamp_idler_center()[0];
     notchY = x_axis_clamp_idler_center()[1];
     sig = side=="right"?1:-1;
     tensionerY= alurodY-(x_carriage_size()[1]/2+tensioner_thickness+idler_diameter);
     difference(){
-        whole();
-        clamp_cut(tolerance=0.2);
+        union(){
+            whole();
+            idler_shelves();
+        }
+        clamp_cut(tolerance=0.2);        
         //bearing screw notch
         notchH = idler_height+minimum_thickness*2;
         transz = -(lph/2+0.1+idler_height+minimum_thickness);
@@ -111,12 +126,8 @@ module body(side="left", position = (external-2*profilewidth)/2){
             translate([0,0,-belt_width-belt_distance]) belt(beltstart_down,[-belt_length,d]);
         }
     }
-    shelves_h = belt_width+belt_distance;
-    shelves_w = idler_flange_diameter;
-    translate([lpw-shelves_w,0,-lph/2+0.5-shelves_h]) {
-        cube([shelves_w/2, 10, shelves_h]);
-        cube([shelves_w, lpl-clamp_width+clamp_thickness/2, shelves_h-idler_height-1]);
-    }
+    
+    % if(side=="left") translate([endstop_height,0,lph/2]) rotate(90) import("lib/MakerBot_Endstop.stl");
 }
 
 module clamp(){
