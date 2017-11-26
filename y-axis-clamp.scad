@@ -43,6 +43,9 @@ idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-slab_width+thickness,0]
 //y_axis_clamp();
 y_axis_clamp_internal(false, with_endstop=true);
 
+y_home =y_axis_clamp_y_min()+extruder_size()[1]+extruder_drive_thickness;
+y_total = y_home-angle_height;
+
 module print(with_idler=false, with_endstop){
     translate([thickness+rodt/2,0,0]) y_axis_clamp_internal(true, with_idler, with_endstop);
 }
@@ -52,7 +55,7 @@ module y_axis_clamp(idler=false, endstop=false){
 }
 
 module y_axis_clamp_internal(print, with_idler=false, with_endstop=false){
-    rod_clamp();
+    rod_clamp(with_endstop);
     if (with_idler) {
         idler();
         difference(){
@@ -123,11 +126,8 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, with_end
 }
 
 module endstop_holder(){
-    y_home =y_axis_clamp_y_min()+extruder_size()[1]+extruder_drive_thickness;
-    y_total = y_home-angle_height;
     translate([slab_thickness,0,-y_total]) rotate(90) 
-        cube([endstop_width,slab_thickness,y_total]);
-     % translate([slab_thickness,endstop_width,-y_total+endstop_height]) rotate([0,90,0]) rotate([0,0,-90]) import("lib/MakerBot_Endstop.stl");
+        cube([slab_width,slab_thickness,y_total]);
 }
 
 module print_endstop_holder(){
@@ -140,22 +140,30 @@ module print_endstop_holder(){
     }
 }
 
-module rod_clamp(){
+module rod_clamp(with_endstop=false){
+        endstop_modifier=with_endstop?y_total:0;
         difference(){
         //rod holder
-        union() {
+        translate([0,0,-endstop_modifier]) union() {
             //ears
-            translate([rodt/2,-3*thickness/2,0]) cube([thickness*2,thickness,height]);
-            translate([rodt/2,1*thickness/2,0]) cube([thickness*2,thickness,height]);
+            translate([rodt/2,-3*thickness/2]) cube([thickness*2,thickness,height+endstop_modifier]);
+            translate([rodt/2,1*thickness/2]) cube([thickness*2,thickness,height+endstop_modifier]);
             //circle
             difference(){
-                cylinder(d=rodt+thickness*2, h=height );
-                cylinder(d=rodt, h=height);
-                translate([0,-thickness/2,0]) cube([thickness*2,thickness,height]);
+                cylinder(d=rodt+thickness*2, h=height+endstop_modifier );
+                cylinder(d=rodt, h=height+endstop_modifier);
+                translate([0,-thickness/2,0]) cube([thickness*2,thickness,height+endstop_modifier]);
             }
-            
+            //endstop_holder
+            if(with_endstop) translate([-endstop_width/2,rodt/2,0]) {
+                difference(){
+                    cube([endstop_width,thickness,endstop_height]);
+                    translate([0,thickness,0]) endstop_holes();
+                }
+                %translate([0,endstop_thickness,endstop_height]) rotate([-90,0,0]) import("lib/MakerBot_Endstop.stl");
+            }
             //stiffness triangle
-            translate([-thickness/2,0-rodt,0])  cylinder(r=thickness, h=height, $fn=3);
+            translate([-thickness/2,0-rodt,0])  cylinder(r=thickness, h=height+endstop_modifier, $fn=3);
         }
         //screw
         h=(thickness*2+rodt)*2;
@@ -170,6 +178,16 @@ module rod_clamp(){
 module bolts(){
     translate([25,slab_width/4,slab_height/2]) rotate([0,90,0]) rotate([0,180,0]) hex_bolt(dia=boltt, hi=height);
     translate([25,3*slab_width/4,slab_height/2]) rotate([30,0,0]) rotate([0,90,0]) rotate([0,180,0]) hex_bolt(dia=boltt, hi=height);
+}
+
+module endstop_holes(depth=5, out=true){
+    diam=out?3.5:3;
+    translate([0,out?depth:0,0]) rotate([90,0,0]){
+        translate([3,2.5,out?depth-1:depth]) cylinder(d=diam,h=out?1:depth, $fn=12);
+        translate([3,13.5,out?depth-1:depth]) cylinder(d=diam,h=out?1:depth, $fn=12);
+        translate([17,2.5,0]) cylinder(d=diam,h=depth, $fn=12);
+        translate([36.5,2.5,0]) cylinder(d=diam,h=depth, $fn=12);
+    }
 }
 
 function y_axis_clamp_thickness() = thickness;

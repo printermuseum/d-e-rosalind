@@ -18,7 +18,7 @@ use <belt.scad>
 internal = external-profilewidth*2;
 internalZ = externalZ-profilewidth*2;
 
-positionY = 100;
+positionY = 250;
 positionX = 0;
 zposition = 0;
 
@@ -98,8 +98,8 @@ module y_carriage(flip=false){
 
 
 module y_axis_clamps(){
-    2YaxisClamps(endstop=true);
-    translate([external,0,0]) mirror([1,0,0]) 2YaxisClamps(0);
+    2YaxisClamps();
+    translate([external,0,0]) mirror([1,0,0]) 2YaxisClamps(endstop=true);
 
     //Y rods
 
@@ -221,6 +221,6 @@ module YAxisClampP(rotY=0,rotZ,idler = false, endstop = false){
 }
 
 module 2YaxisClamps(rotY, endstop=false){
-    YAxisClampP(rotY, rotZ=0, idler = true, endstop = endstop);
-    translate([0,external,0]) mirrory() YAxisClampP(rotY, rotZ=0, endstop = false);  
+    YAxisClampP(rotY, rotZ=0, idler = true, endstop = false);
+    translate([0,external,0]) mirrory() YAxisClampP(rotY, rotZ=0, endstop = endstop);  
 }
