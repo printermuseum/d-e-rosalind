@@ -34,7 +34,8 @@ x_carriage();
 //tensioner(nut = true);
 
 module x_carriage(rails=true){
-    rotate(180) translate([-length/2,0,0]){
+    mi = flip_secondary_axis?[0,1,0]:[0,0,0];
+    rotate(180) translate([-length/2,0,0]) mirror(mi){
         front();
         back();    
         tensioner_block();

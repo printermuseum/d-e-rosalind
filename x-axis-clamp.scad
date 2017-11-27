@@ -17,7 +17,7 @@ nuth = 5;
 
 lpw = 30; //left part width
 
-lpl = 55;
+lpl = 55-e;
 bearingRoom = 20;
 
 clamp_screws = 3;
@@ -48,10 +48,10 @@ clamp_bolt_head = 5.5; //M3
 
 clamp_width = lpl-alurodY+alu_rod_d/2+sthick;
 
-print(side="left", clamp=true);
+//print(side="left", clamp=true);
 //translate([100,0,0]) print("right");
-//x_axis_clamp(false, side="right", position=80);
-//translate ([0,100,0]) x_axis_clamp(false, side="left", position=80);
+x_axis_clamp(false, side="right", position=80);
+translate ([0,100,0]) x_axis_clamp(false, side="left", position=80);
 
 function x_axis_clamp_size() = [lpw,lpl,lph];
 
@@ -64,12 +64,16 @@ module print(side="left", clamp=true, body=true){
 }
 //preview
 module x_axis_clamp(original_coords=false, side="left", position = (external-2*profilewidth)/2){
+    mi = side=="left"?[1,0,0]:[0,0,0];
+    trans2 = side=="left"?[-lpw,0,0]:[0,0,0];
     trans = original_coords?[0,0,0]:[lpw/2,alurodY,0];
     rot = original_coords?[0,0,0]:[0,0,180];
     translate(trans) rotate(rot){
-        body(side, position = position);
-        translate([-1,0,0]) clamp();
-        x_rails_positioned();
+        mirror(mi) translate(trans2){
+            body(side, position = position);
+            translate([-1,0,0]) clamp();
+        }
+        x_rails_positioned(0,side=side);
     }
 }
 
@@ -178,6 +182,7 @@ module half(){
         }
         
         translate([lpw/2,0,lmuZ]) rotate([-90,0,0]) LM10LUU();
+        
         translate([0,0,lmuHeight/2+sthick]) clamp_screws();
         
         //upper rail clamp slot
@@ -187,10 +192,12 @@ module half(){
         x_rails_positioned(rail_tolerance);
         
     }
+    if (!print) translate([lpw/2,-e,lmuZ]) rotate([-90,0,0]) LM10LUU();
 }
 
-module x_rails_positioned(rail_tolerance=0){
-    color("Gainsboro") translate([0,alurodY,0]) x_rails(rail_tolerance);   
+module x_rails_positioned(rail_tolerance=0, side){
+    x = side=="left"?external/2+lpw/2-1-lpw:0;
+    color("Gainsboro") translate([x,alurodY,0]) x_rails(rail_tolerance);   
 }
 module x_rail(tolerance=0){
     length = external/2+lpw/2+1;
@@ -218,9 +225,11 @@ module clamp_cut(tolerance=0){
     translate([0,0,-lmuHeight/2-sthick*2-tolerance/2]) cube([lpw/2,lpl,lmuHeight+4*sthick+tolerance]); //other part
 }
 
+echo("alurodY",alurodY);
+
 function x_axis_clamp_height() = lph;
 function x_axis_clamp_width() = lpw; 
 function x_axis_clamp_size() = [lpl,lpw,lph]; 
 function x_axis_clamp_only() = clamp_width;
 function x_axis_clamp_idler_center() = [lpw-idler_diameter/3,lpl-clamp_width-idler_diameter];
-function x_axis_clamp_y_offset() = lpl-alurodY;
+function x_axis_clamp_y_offset() = flip_secondary_axis?lpl-alurodY:alurodY;

@@ -18,11 +18,13 @@ use <belt.scad>
 internal = external-profilewidth*2;
 internalZ = externalZ-profilewidth*2;
 
-positionY = 250;
-positionX = 0;
+positionY = 0;
+positionX = 50;
 zposition = 0;
 
-echo (str("Z Home: ",z_home));
+Y = reverse_secondary_axis?-positionY:positionY;
+
+//echo (str("Z Home: ",z_home));
 half_nema = nema17_size(nema_length)[0]/2;
 
 // Z motor
@@ -32,7 +34,7 @@ translate([external/2,-half_nema+profilewidth+internal,0]) mirror([0,1,0]) Zmoto
 //powerbrick
 translate([profilewidth,profilewidth+FrameAngleFastenerLength,0]) cube([240,130,50]);
 
-//frame();
+frame();
 
 //Y axis clamps
 y_axis_clamps();
@@ -85,15 +87,20 @@ module frame(){
 }
 
 module y_carriage(flip=false){
-    offset = flip?internal-2*y_axis_clamp_offset():0;
-    translate([y_axis_clamp_offset()+offset, positionY+y_home, 0]) rotate(flip?180:0) {
-        x_axis_clamp(side="left", position=positionX+x_home);
-        translate([0,-x_axis_clamp_y_offset(),0]) rotate([-90,0,0]) LM10LUU();
-        translate([internal-2*y_axis_clamp_offset(), 0, 0]) {
-            mirror([1,0,0]) x_axis_clamp(side="right", position=positionX+x_home);
-            translate([0,-x_axis_clamp_y_offset(),0]) rotate([-90,0,0]) LM10LUU();
+    x1 = flip?internal-y_axis_clamp_offset():y_axis_clamp_offset();
+    x2 = flip?y_axis_clamp_offset():internal-y_axis_clamp_offset();
+    pos = flip?positionX+x_home:x2-positionX+x_home;
+    alurodY = (x_axis_clamp_size()[0]-x_axis_clamp_y_offset());
+    translate([0,Y+y_home,0]){
+        translate([x2, 0, 0]) {
+            rotate(flip?180:0) x_axis_clamp(side="left", position=pos);
+        }
+        translate([x1, 0, 0]) {
+            rotate(flip?180:0) x_axis_clamp(side="right", position=pos);
+        
         }
     }
+    
 }
 
 
@@ -107,7 +114,7 @@ module y_axis_clamps(){
         translate([y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=10, h=430);
         color("Gainsboro") translate([internal-y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=Yrods, h=430);
         //x-axis clamp  (y-carriage)
-        y_carriage();
+        y_carriage(flip=flip_secondary_axis);
     }
 }
 
@@ -126,7 +133,7 @@ module bed_positioned(){
 }
 
 module x_carriage_positioned(){
-    translate([profilewidth+y_axis_clamp_offset()+positionX+x_home, positionY+y_home+profilewidth, external -YClampOffset]) x_carriage(rails=false);
+    translate([profilewidth+y_axis_clamp_offset()+positionX+x_home, Y+y_home+profilewidth, external -YClampOffset]) x_carriage(rails=false);
 }
 
 module XYmotor(side="up"){
@@ -221,6 +228,6 @@ module YAxisClampP(rotY=0,rotZ,idler = false, endstop = false){
 }
 
 module 2YaxisClamps(rotY, endstop=false){
-    YAxisClampP(rotY, rotZ=0, idler = true, endstop = false);
-    translate([0,external,0]) mirrory() YAxisClampP(rotY, rotZ=0, endstop = endstop);  
+    YAxisClampP(rotY, rotZ=0, idler = true, endstop = !flip_secondary_axis);
+    translate([0,external,0]) mirrory() YAxisClampP(rotY, rotZ=0, endstop = flip_secondary_axis);  
 }

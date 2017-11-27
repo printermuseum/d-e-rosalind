@@ -1,7 +1,8 @@
 use <lib/functions.scad>
+include <general-values.scad>
 
 module LM10LUU(tolerance=0){
-    color("grey") cylinder(d=19+tolerance, h=55);
+    color("grey") cylinder(d=19+tolerance, h=55+e);
 }
 
 module LM8UU(tolerance=0){

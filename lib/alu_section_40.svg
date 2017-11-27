@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="793.700787402"
+   height="1122.51968504"
+   version="1.1"
+   id="svg37"
+   sodipodi:docname="alu_section_40.svg"
+   inkscape:version="0.92.2 (unknown)">
+  <metadata
+     id="metadata41">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="640"
+     inkscape:window-height="480"
+     id="namedview39"
+     showgrid="false"
+     inkscape:zoom="5.239476"
+     inkscape:cx="47.36383"
+     inkscape:cy="90.673537"
+     inkscape:current-layer="g35" />
+  <desc
+     id="desc2">/home/qwazix/Documents/thecube/alu section 40.dxf - scale = 1.000000, origin = (0.000000, 0.000000), method = manual</desc>
+  <defs
+     id="defs29">
+    <marker
+       id="DistanceX"
+       orient="auto"
+       refX="0.0"
+       refY="0.0"
+       style="overflow:visible">
+      <path
+         d="M 3,-3 L -3,3 M 0,-5 L  0,5"
+         style="stroke:#000000; stroke-width:0.5"
+         id="path4" />
+    </marker>
+    <pattern
+       height="8"
+       id="Hatch"
+       patternUnits="userSpaceOnUse"
+       width="8"
+       x="0"
+       y="0">
+      <path
+         d="M8 4 l-4,4"
+         linecap="square"
+         stroke="#000000"
+         stroke-width="0.25"
+         id="path7" />
+      <path
+         d="M6 2 l-4,4"
+         linecap="square"
+         stroke="#000000"
+         stroke-width="0.25"
+         id="path9" />
+      <path
+         d="M4 0 l-4,4"
+         linecap="square"
+         stroke="#000000"
+         stroke-width="0.25"
+         id="path11" />
+    </pattern>
+    <symbol
+       id="*Model_Space" />
+    <symbol
+       id="*Paper_Space" />
+    <symbol
+       id="SKETCH001">
+      <path
+         d="M -66.822047,1056.793701 L -44.522835,1056.793701 L -44.522835,1080.982677 L -66.822047,1080.982677 L -66.822047,1056.793701 z"
+         style="stroke:#000000;fill:none"
+         id="path16" />
+      <path
+         d="M 66.822047,1056.793701 L 44.522835,1056.793701 L 44.522835,1080.982677 L 66.822047,1080.982677 L 66.822047,1056.793701 z"
+         style="stroke:#000000;fill:none"
+         id="path18" />
+      <path
+         d="M -37.303937,1122.519685 L -37.303937,1157.707087 L -63.382677,1157.707087 L -63.382677,1137.297638 L -76.988976,1137.297638 L -76.988976,1196.636220 L -31.634646,1196.636220 L -15.542845,1189.077165 L -26.692451,1189.077165 L -26.692451,1178.305512 L 0.000000,1178.305512 L 26.692451,1178.305512 L 26.692451,1189.077165 L 15.542845,1189.077165 L 31.634646,1196.636220 L 76.988976,1196.636220 L 76.988976,1137.297638 L 63.382677,1137.297638 L 63.382677,1157.707087 L 37.303937,1157.707087 L 37.303937,1122.519685 L 37.303937,1087.332283 L 63.382677,1087.332283 L 63.382677,1107.741732 L 76.988976,1107.741732 L 76.988976,1048.403150 L 31.634646,1048.403150 L 15.542845,1055.962205 L 26.692451,1055.962205 L 26.692451,1066.733858 L 0.000000,1066.733858 L -26.692451,1066.733858 L -26.692451,1055.962205 L -15.542845,1055.962205 L -31.634646,1048.403150 L -76.988976,1048.403150 L -76.988976,1107.741732 L -63.382677,1107.741732 L -63.382677,1087.332283 L -37.303937,1087.332283 L -37.303937,1122.519685 z"
+         style="stroke:#000000;fill:none"
+         id="path20" />
+      <path
+         d="M -66.822047,1188.245669 L -44.522835,1188.245669 L -44.522835,1164.056693 L -66.822047,1164.056693 L -66.822047,1188.245669 z"
+         style="stroke:#000000;fill:none"
+         id="path22" />
+      <path
+         d="M 66.822047,1188.245669 L 44.522835,1188.245669 L 44.522835,1164.056693 L 66.822047,1164.056693 L 66.822047,1188.245669 z"
+         style="stroke:#000000;fill:none"
+         id="path24" />
+      <path
+         d="M -30.500787,1073.537008 L -30.500787,1171.502362 L 30.500787,1171.502362 L 30.500787,1073.537008 L -30.500787,1073.537008 z"
+         style="stroke:#000000;fill:none;stroke-linecap: round"
+         id="path26" />
+    </symbol>
+  </defs>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="0"
+     id="g35">
+    <g
+       id="g8668"
+       transform="translate(77.489015,-74.616477)">
+      <path
+         id="path8604"
+         style="fill:none;stroke:#000000;stroke-width:0.99406022"
+         d="m -67.075359,1054.965 h 21.750221 v 24.5058 h -21.750221 z"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path8606"
+         style="fill:none;stroke:#000000;stroke-width:0.99406022"
+         d="M 63.27851,1054.965 H 41.528289 v 24.5058 H 63.27851 Z"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path8608"
+         style="fill:none;stroke:#000000;stroke-width:0.99406022"
+         d="m -38.283965,1121.5518 v 35.6483 h -25.436699 v -20.6768 h -13.271321 v 60.1158 h 44.237737 l 15.695632,-7.658 h -10.87511 v -10.9128 H -1.8984248 24.136876 v 10.9128 h -10.87511 l 15.695632,7.658 h 44.237738 v -60.1158 H 59.923814 v 20.6768 H 34.487115 v -35.6483 -35.6482 h 25.436699 v 20.6767 h 13.271322 v -60.1157 H 28.957398 l -15.695632,7.658 h 10.87511 v 10.9128 H -1.8984248 -27.933726 v -10.9128 h 10.87511 l -15.695632,-7.658 h -44.237737 v 60.1157 h 13.271321 v -20.6767 h 25.436699 z"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path8610"
+         style="fill:none;stroke:#000000;stroke-width:0.99406022"
+         d="m -67.075359,1188.1387 h 21.750221 v -24.5058 h -21.750221 z"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path8612"
+         style="fill:none;stroke:#000000;stroke-width:0.99406022"
+         d="M 63.27851,1188.1387 H 41.528289 v -24.5058 H 63.27851 Z"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path8614"
+         style="fill:none;stroke:#000000;stroke-width:0.99406022;stroke-linecap:round"
+         d="m -31.648303,1071.9276 v 99.2485 h 59.499757 v -99.2485 z"
+         inkscape:connector-curvature="0" />
+    </g>
+  </g>
+</svg>

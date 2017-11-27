@@ -4,22 +4,24 @@ include <general-values.scad>
 use <lib/utl.NEMA.scad>
 use <x-axis-clamp.scad>
 use <extruder.scad>
+use <mechanical.scad>
+use <lib/electrical.scad>
+use <x-carriage.scad>
  
-//The "with endstop" version cannot be printed without support. If you absolutely hate support, just print, print_endstop_holder() and screw it on the clamp.
- 
+//The "with endstop" version cannot be printed without support if `flip_secondary_axis` is false. Either enable supports on your slicer, or set one of the two options below to true.
+support = false; //set this to true to make this part easier to print
+two_parts = true; //another way to make easier to print
+
 //2.15
 rod = 10;
 bolt = 8;
 mtol = 1; //hole tolerance
 height = 30;
-
 center = false;
-
-
 thickness = clamp_thickness;
-
 slab_thickness = 10;
 
+support2 = two_parts?false:support;
 angle_height = y_clamps_angle_height;
 slab_height = y_clamps_slab_height;
 
@@ -36,18 +38,29 @@ bolt_Z = angle_height+profilewidth/2; //bolt position on slab
 idler_hole_offset = idler_flange_diameter+2*mtol; //needs tolerance so that flange doesn't touch the angled part
 idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-slab_width+thickness,0];
 
-//print();
+//print(with_endstop=true);
 //print_endstop_holder();
 //translate([40,0,0]) mirror() y_axis_clamp_internal(false, with_idler=true);
 //y_axis_clamp_internal(false, with_idler=true);
 //y_axis_clamp();
-y_axis_clamp_internal(false, with_endstop=true);
+intersection(){
+    y_axis_clamp_internal(false, with_endstop=true);
+    translate([-500,-500,-500]) cube([1000,1000,500]);
+}
 
 y_home =y_axis_clamp_y_min()+extruder_size()[1]+extruder_drive_thickness;
-y_total = y_home-angle_height;
+y_total = reverse_secondary_axis?
+    max(angle_height, endstop_height):
+    y_home-angle_height;
 
 module print(with_idler=false, with_endstop){
-    translate([thickness+rodt/2,0,0]) y_axis_clamp_internal(true, with_idler, with_endstop);
+    difference(){
+        y_axis_clamp_internal(true, with_idler, with_endstop);
+        if (two_parts&&!flip_secondary_axis)  translate([-rod/2-slab_thickness,-slab_width+thickness,0]){
+            print_endstop_holder(prongs=true);
+        }
+    }
+    if (two_parts&&!flip_secondary_axis) translate([30,-slab_width+rod,0]) rotate([0,-90,0]) print_endstop_holder();
 }
 
 module y_axis_clamp(idler=false, endstop=false){
@@ -126,22 +139,31 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, with_end
 }
 
 module endstop_holder(){
-    translate([slab_thickness,0,-y_total]) rotate(90) 
-        cube([slab_width,slab_thickness,y_total]);
+    clearance=flip_secondary_axis?0:rod;
+    translate([slab_thickness,-clearance,-y_total]) rotate(90) 
+        cube([slab_width+clearance,slab_thickness+2e,y_total]);
+    if (!flip_secondary_axis) translate([slab_thickness,endstop_width-clearance,-y_total+endstop_height]) rotate([0,90,0]) rotate([0,0,-90]){
+        %import("lib/MakerBot_Endstop.stl");
+        endstop_holes();
+    }
 }
 
-module print_endstop_holder(){
+module print_endstop_holder(prongs){
     difference(){
         endstop_holder();
-        translate([slab_thickness/2,endstop_width/4,-(nema-angle_height)]) {
-            cylinder(d=3, h=nema-angle_height+e);
-            translate([0,endstop_width/2,0]) cylinder(d=3, h=nema-angle_height+e);
+        if (!prongs) holes(4);
+    }
+    if (prongs) holes();
+    module holes(diameter=3){
+        translate([slab_thickness/2,endstop_width/4,-y_total-e]) {
+            cylinder(d=diameter, h=nema-angle_height+e+angle_height/2);
+            translate([0,endstop_width/2,0]) cylinder(d=diameter, h=nema-angle_height+e+angle_height/2);
         }
     }
 }
 
 module rod_clamp(with_endstop=false){
-        endstop_modifier=with_endstop?y_total:0;
+        endstop_modifier=with_endstop&&(flip_secondary_axis||support2)?y_total:0;
         difference(){
         //rod holder
         translate([0,0,-endstop_modifier]) union() {
@@ -155,13 +177,17 @@ module rod_clamp(with_endstop=false){
                 translate([0,-thickness/2,0]) cube([thickness*2,thickness,height+endstop_modifier]);
             }
             //endstop_holder
-            if(with_endstop) translate([-endstop_width/2,rodt/2,0]) {
+            if(with_endstop&&flip_secondary_axis) translate([-endstop_width/2,rodt/2,0]) {
                 difference(){
                     cube([endstop_width,thickness,endstop_height]);
-                    translate([0,thickness,0]) endstop_holes();
                 }
-                %translate([0,endstop_thickness,endstop_height]) rotate([-90,0,0]) import("lib/MakerBot_Endstop.stl");
+                
+                translate([0,endstop_thickness-1,endstop_height]) rotate([-90,0,0]){
+                    %import("lib/MakerBot_Endstop.stl");
+                    endstop_holes();
+                }
             }
+            
             //stiffness triangle
             translate([-thickness/2,0-rodt,0])  cylinder(r=thickness, h=height+endstop_modifier, $fn=3);
         }
@@ -172,6 +198,7 @@ module rod_clamp(with_endstop=false){
         //nut & head traps
         translate([rodt/2+thickness,thickness,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
         translate([rodt/2+thickness,-thickness,height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
+        if (!flip_secondary_axis) translate([-rodt/2,-slab_width+rodt/2,-y_total]) cube([endstop_thickness*2,endstop_width+10,endstop_height]);
     }
 }
 
@@ -180,15 +207,6 @@ module bolts(){
     translate([25,3*slab_width/4,slab_height/2]) rotate([30,0,0]) rotate([0,90,0]) rotate([0,180,0]) hex_bolt(dia=boltt, hi=height);
 }
 
-module endstop_holes(depth=5, out=true){
-    diam=out?3.5:3;
-    translate([0,out?depth:0,0]) rotate([90,0,0]){
-        translate([3,2.5,out?depth-1:depth]) cylinder(d=diam,h=out?1:depth, $fn=12);
-        translate([3,13.5,out?depth-1:depth]) cylinder(d=diam,h=out?1:depth, $fn=12);
-        translate([17,2.5,0]) cylinder(d=diam,h=depth, $fn=12);
-        translate([36.5,2.5,0]) cylinder(d=diam,h=depth, $fn=12);
-    }
-}
 
 function y_axis_clamp_thickness() = thickness;
 function y_axis_slab_thickness() = slab_thickness;

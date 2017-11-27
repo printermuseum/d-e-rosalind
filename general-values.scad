@@ -9,6 +9,10 @@ bed_platform_width = 401; //length or "auto"
 
 bed=300;
 
+flip_secondary_axis=true;
+
+reverse_secondary_axis=flip_secondary_axis;
+
 smallAngleFastenerHeight = 40;
 bigAngleFastenerThickness = 2.5;
 FrameAngleFastenerLength = 50; 
