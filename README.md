@@ -15,3 +15,7 @@ The prototype Rosalind looks like this ![rosalind](rosalind.jpg) and here it is,
 ## Documentation
 
 You'll have to read the comments for now. I'll maybe work on it. No promises.
+
+## Credits
+
+A special shout out to *schlotzz* for the [extruder drive](https://www.thingiverse.com/thing:275593) and *nophead* for [Mendel 90](https://github.com/nophead/Mendel90) from which I got various models.
