@@ -42,7 +42,10 @@ module acrylic_clip(){
 //acrylic_clip();
 
 //translate([0,-profilewidth/2+0.5,-profilewidth-0.8]) rotate([90,0,0]) profile();
-rotate([0,90,0]) translate([0,-profile_slot_width/2,0]) slot_cover(15, 14, 1.9);
+//rotate([0,90,0]) translate([0,-profile_slot_width/2,0]) slot_cover(15, 14, 1.9);
+
+//rotate([0,90,0]) slot_cover_ribbon();
+aluminium_cap();
 
 module slot_cover(length=10, width=profile_slot_width, thickness=profile_slot_thickness){
     tolerance=-0.15;
@@ -63,4 +66,24 @@ module slot_cover(length=10, width=profile_slot_width, thickness=profile_slot_th
         translate([0,2,-pst-tooth]) cube([length, psw-4, pst+tooth/2]);
     }
     
+}
+
+module slot_cover_ribbon(){
+    slot_cover();
+    difference(){
+        translate([0,-3,0]) cube([10,14.60,4]);
+        translate([0,-2,1]) cube([10,12.60,2]);
+        translate([0,2.5,1]) cube([10,3,4]);
+    }
+}
+
+module aluminium_cap(){
+    cube([40,40,1], true);
+    translate([0,0,3]) difference(){
+        minkowski(){
+            cube([23.9,13.60,7], true); \\[25.9,15.60,7]
+            cylinder(d=2, h=0.1);
+        }
+        cube([23,13,8], true);
+    }
 }

@@ -1,15 +1,12 @@
-include <general-values.scad>
-
-module belt(start, end){
-    color("DarkSlateGray"){
-        fac = belt_thickness/(sqrt(pow(start[1]-end[1],2)+pow(end[0]-start[0],2)));
-        diff=[fac*(start[1]-end[1]),fac*(end[0]-start[0])];
-        startp=start+diff;
-        endp=end+diff;
-//        echo(start,startp);
-//        echo(end,endp);
-        linear_extrude(height = belt_width) polygon([start,startp,endp,end]);
-    }
+module belt(points, height=6, thickness=1){
+        for (i = [0:1:len(points)-2]){
+            hull(){
+//                translate([point[0],point[1],0]) cylinder(d=thickness,h=height);
+                translate([points[i][0],points[i][1],0]) cylinder(d=thickness,h=height);
+                translate([points[i+1][0],points[i+1][1],0]) cylinder(d=thickness,h=height);
+            }
+        }
 }
 
-belt([30,50],[100,30]);
+//belt([[300,100],[10,17],[20,20],[23,30]],10,1);
+//belt([[3,10],[5,20]],10,1);

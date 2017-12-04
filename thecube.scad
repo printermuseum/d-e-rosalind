@@ -13,13 +13,14 @@ use <mechanical.scad>
 include <calculated-values.scad>
 include <general-values.scad>
 use <extruder-drive.scad>
-use <belt.scad>
+use <bowden-extruder.scad>
+include <belt.scad>
 
 internal = external-profilewidth*2;
 internalZ = externalZ-profilewidth*2;
 
-positionY = 0;
-positionX = 50;
+positionY = 100;
+positionX = 100;
 zposition = 0;
 
 Y = reverse_secondary_axis?-positionY:positionY;
@@ -44,7 +45,7 @@ zclamps();
 
 //x-carriage
 x_carriage_positioned();
-acrylic_and_angles();
+//acrylic_and_angles();
 motors();
 bed_positioned();
 
@@ -133,7 +134,12 @@ module bed_positioned(){
 }
 
 module x_carriage_positioned(){
-    translate([profilewidth+y_axis_clamp_offset()+positionX+x_home, Y+y_home+profilewidth, external -YClampOffset]) x_carriage(rails=false);
+    translate([profilewidth+y_axis_clamp_offset()+positionX+x_home, Y+y_home+profilewidth, external -YClampOffset]) {
+        x_carriage(rails=false);
+        if (flip_secondary_axis) translate([0,x_carriage_size()[1]/2,0]) bowden_extruder();
+        else translate([0,-x_carriage_size()[1]/2,0]) mirror([0,1,0]) bowden_extruder();
+
+    }
 }
 
 module XYmotor(side="up"){
@@ -156,19 +162,19 @@ module XYmotor(side="up"){
                           positionY+y_home+profilewidth+x_axis_clamp_idler_center()[1] ];
         
         %translate([0,0,nema_offset[2]+teeth_offset]) {
-            belt([ nema_offset[0]-idler_diameter/2, nema_offset[1] ],  y_clamp_idler-[idler_diameter/2,0]);
+            belt([[ nema_offset[0]-idler_diameter/2, nema_offset[1] ],  y_clamp_idler-[idler_diameter/2,0]]);
             
             rad = (idler_diameter/2 + belt_thickness/2);
             
-            belt(y_clamp_idler-[0, rad],
-                 [external-y_clamp_idler[0], y_clamp_idler[1]-rad]);
+            belt([y_clamp_idler-[0, rad],
+                 [external-y_clamp_idler[0], y_clamp_idler[1]-rad]]);
             
-            belt(nema_offset+[idler_diameter/2,0],x_clamp_idler);
+            belt([nema_offset+[idler_diameter/2,0],x_clamp_idler]);
         }
         sig = side=="down"?-1:1;
         %translate([0,0,nema_offset[2]+teeth_offset+(-belt_distance-belt_width)*sig]) {
-            belt(x_clamp_idler,
-                 [profilewidth+y_axis_clamp_offset()+y_axis_clamp_idler_offset()[0]-idler_diameter/2, profilewidth/2-y_axis_clamp_idler_offset()[0]]);
+            belt([x_clamp_idler,
+                 [profilewidth+y_axis_clamp_offset()+y_axis_clamp_idler_offset()[0]-idler_diameter/2, profilewidth/2-y_axis_clamp_idler_offset()[0]]]);
         }
     }
 }
@@ -228,6 +234,6 @@ module YAxisClampP(rotY=0,rotZ,idler = false, endstop = false){
 }
 
 module 2YaxisClamps(rotY, endstop=false){
-    YAxisClampP(rotY, rotZ=0, idler = true, endstop = !flip_secondary_axis);
-    translate([0,external,0]) mirrory() YAxisClampP(rotY, rotZ=0, endstop = flip_secondary_axis);  
+    YAxisClampP(rotY, rotZ=0, idler = true, endstop = endstop?flip_secondary_axis:false);
+    translate([0,external,0]) mirrory() YAxisClampP(rotY, rotZ=0, endstop = endstop?!flip_secondary_axis:false);  
 }

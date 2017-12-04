@@ -126,8 +126,8 @@ module body(side="left", position = (external-2*profilewidth)/2){
             d = -tensionerY;
             beltstart_up= side=="right"?[0,-idler_diameter]:[0,0];
             beltstart_down= side=="left"?[0,-idler_diameter]:[0,0];
-            belt(beltstart_up,[-belt_length,d]);
-            translate([0,0,-belt_width-belt_distance]) belt(beltstart_down,[-belt_length,d]);
+            belt([beltstart_up,[-belt_length,d]]);
+            translate([0,0,-belt_width-belt_distance]) belt([beltstart_down,[-belt_length,d]]);
         }
     }
     
@@ -146,7 +146,7 @@ module whole(){
     half();
 }
 
-module half(){
+module half(print = false){
     difference() {
         nut_h=5;
         top_of_clamp_screw = alurodZ+7;

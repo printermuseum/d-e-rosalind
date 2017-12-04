@@ -7,9 +7,14 @@ profile_slot_width=8.4;
 bed_platform_length = 280; //length or "auto"
 bed_platform_width = 401; //length or "auto"
 
+heated_bed_width = 213;
+heated_bed_length = 214;
+heated_bed_thickness = 3;
+
 bed=300;
 
-flip_secondary_axis=true;
+//FIXME: when true the belts are not visualized correctly on
+flip_secondary_axis=false; 
 
 reverse_secondary_axis=flip_secondary_axis;
 
@@ -35,6 +40,7 @@ ctol=0.2; //clamp tolerance (small)
 minimum_thickness = 7;
 
 frame_bolts = 8;
+bed_screws = 3;
 
 tapered_angle_fastener_bolts = true;
 angle_fastener_bolts = frame_bolts;

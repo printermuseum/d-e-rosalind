@@ -91,16 +91,23 @@ module whole(){
         bushings(mtol);
         
         //positioning spheres
-        translate([0,0,2*height/5]) two_spheres();
-        two_spheres();
+        positioning_spheres(false);
         
         //single_bolt
         translate([length/2, width/2+e, 0]) rotate([90,0,0]) cylinder(d=modular_x_bolt+mtol, h=width+2e);
     }
-    
-    module two_spheres(){
-        translate([length/4,width/2,-height/5]) sphere(d=modular_x_bolt);
-        translate([3*length/4,width/2,-height/5]) sphere(d=modular_x_bolt);
+        
+}
+//positioning_spheres(true);
+module positioning_spheres(centered=true, tolerance=0){
+    trans=centered?[-length/2, -width/2+e, 0]:0;
+    translate(trans){
+        translate([0,0,2*height/5]) two_spheres(tolerance=tolerance);
+        two_spheres(tolerance=tolerance);
+    }
+    module two_spheres(tolerance=0){
+        translate([length/4,width/2,-height/5]) sphere(d=modular_x_bolt+tolerance);
+        translate([3*length/4,width/2,-height/5]) sphere(d=modular_x_bolt+tolerance);
     }
 }
 
@@ -119,8 +126,9 @@ module tensioner_block(){
         }
         screws();
         nut_h = nut_height(str("M",screws));
-            
-       translate([length/2, -width-e, 0]) rotate([90,0,0]) rotate(30) nutcatch_parallel(str("M",modular_x_bolt), l=width/2+2*e);
+       
+        translate([length/2, -width/2-e, 0]) rotate([90,0,0]) cylinder(d=modular_x_bolt*3, h=width/2+2e);    
+//       translate([length/2, -width-e, 0]) rotate([90,0,0]) rotate(30) nutcatch_parallel(str("M",modular_x_bolt), l=width/2+2*e);
     }
 }
 

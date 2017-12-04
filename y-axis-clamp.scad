@@ -43,10 +43,13 @@ idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-slab_width+thickness,0]
 //translate([40,0,0]) mirror() y_axis_clamp_internal(false, with_idler=true);
 //y_axis_clamp_internal(false, with_idler=true);
 //y_axis_clamp();
-intersection(){
-    y_axis_clamp_internal(false, with_endstop=true);
-    translate([-500,-500,-500]) cube([1000,1000,500]);
-}
+//intersection(){
+//    y_axis_clamp_internal(false, with_endstop=true);
+//    translate([-500,-500,-500]) cube([1000,1000,500]);
+//}
+//translate([6,-3,-20]) cube([10,6,30]);
+
+y_axis_clamp_internal(with_idler=true, with_endstop=false);
 
 y_home =y_axis_clamp_y_min()+extruder_size()[1]+extruder_drive_thickness;
 y_total = reverse_secondary_axis?
@@ -64,10 +67,10 @@ module print(with_idler=false, with_endstop){
 }
 
 module y_axis_clamp(idler=false, endstop=false){
-    translate([0,bolt_Z,0]) rotate([90,0,0]) y_axis_clamp_internal(false, idler, endstop);
+    translate([0,bolt_Z,0]) rotate([90,0,0]) y_axis_clamp_internal(idler, endstop);
 }
 
-module y_axis_clamp_internal(print, with_idler=false, with_endstop=false){
+module y_axis_clamp_internal(with_idler=false, with_endstop=false){
     rod_clamp(with_endstop);
     if (with_idler) {
         idler();

@@ -19,3 +19,6 @@ function ceil5(number) = ceil(number/5)*5;
 
 //thanks trygon (http://forum.openscad.org/Determining-what-data-type-a-variable-is-holding-td16111.html)
 
+module rotate_about(v,a) {
+translate(v) rotate(a) translate(-v) child(0);
+}
