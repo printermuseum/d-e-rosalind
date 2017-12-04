@@ -111,7 +111,7 @@ module support_beam() {
         }
     }
     module screw_hole() {
-        cylinder(d=bed_screws, h=bedprofile);
+        cylinder(d=bed_screws+1, h=bedprofile);
         translate([0, 0, bedprofile/2-bed_screws]) cylinder(d=bed_screws+4, h=bedprofile);
     }
     //Linear equation angled 45° 
