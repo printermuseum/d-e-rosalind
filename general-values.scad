@@ -60,6 +60,8 @@ y_linear_bearing = "LM10UU";
 lead_screw_bearing = "688";
 lead_screw_length = 400;
 
+x_carriage_pcb_width = 60;
+x_carriage_pcb_height = 40;
 
 y_carriage_bearing = "623";
 idler_bearing = "608"; //deprecated

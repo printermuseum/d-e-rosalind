@@ -11,26 +11,32 @@ length = 60;
 screws = 3;
 screwst = screws + mtol;
 
-width = ceil((Xrods+2*sthick-screws)/5)*5+screws; //round to nearest 5mm so that screws don't protrude
+onepiece = true;
+
+_wwide = Xrods+2*sthick-screws;
+_w = onepiece?Xrods+sthick-screws:_wwide;
+
+width = ceil(_w/5)*5+screws; //round to nearest 5mm so that screws don't protrude
 echo(str("Width: ",width));
 
-height = x_carriage_rod_distance+width+2*sthick;
+
+echo(str("Height: ",height));
 
 _height = x_carriage_rod_distance;
 
 tensioner_slot_thickness = belt_thickness*1.3;
 tensioner_slot_width = belt_width*1.3;
 
-
+height = max(x_carriage_rod_distance+_wwide+2*sthick, 2*(tensioner_slot_width+x_axis_clamp_height()/2+belt_distance+belt_distance-0.5*(tensioner_slot_width-belt_width)+tensioner_slot_width)+sthick);
 
 if (tensioner_thickness>width/2) echo("<font color=red><b>ERROR:</b> x-carriage too thin</font>");
 
 e = 0.01;
 2e = 2*e;
 
-x_carriage();
+//x_carriage();
 
-//print();
+print();
 //tensioner(nut = true);
 
 module x_carriage(rails=true){
@@ -40,13 +46,19 @@ module x_carriage(rails=true){
         back();    
         tensioner_block();
         if (rails) %translate([120,0,0]) x_rails();
+        if (!onepiece) mirror([0,1,0]) pcb_slot();
     }
 }
 
 module print(){
-    rotate([90,0,0]) front();
-    translate([length+10,0,0]) rotate([-90,0,0]) back();
-    rotate([90,0,0]) translate([-length-10,width/2,0]) tensioner_block();
+    if (onepiece){
+        rotate([0,90,0]) whole();
+    } else {
+        rotate([90,0,0]) front();
+        translate([length+10,0,0]) rotate([-90,0,0]) back();
+        translate([-length-20, 0, -width]) rotate([90,0,0]) pcb_slot();
+    }
+//    rotate([90,0,0]) translate([-length-10,width/2,0]) tensioner_block();
 }
 
 module back(){
@@ -83,12 +95,12 @@ module whole(){
         
         //bushing tolerance is also bigger, see `bushings()`
         translate([120,0,0]) {
-            mirror([0,0,1]) x_rail(mtol*2); 
-            x_rail(mtol*3);
+            mirror([0,0,1]) x_rail(onepiece?0.1:mtol*2); 
+            x_rail(onepiece?0.1:mtol*3);
         }
         
         screws();
-        bushings(mtol);
+        if (!onepiece) bushings(mtol);
         
         //positioning spheres
         positioning_spheres(false);
@@ -96,7 +108,7 @@ module whole(){
         //single_bolt
         translate([length/2, width/2+e, 0]) rotate([90,0,0]) cylinder(d=modular_x_bolt+mtol, h=width+2e);
     }
-        
+    if(onepiece) mirror([0,1,0]) pcb_slot();
 }
 //positioning_spheres(true);
 module positioning_spheres(centered=true, tolerance=0){
@@ -113,7 +125,7 @@ module positioning_spheres(centered=true, tolerance=0){
 
 module tensioner_block(){
     difference(){
-        translate([0,-width,-height/2]) cube([length,width/2,height*.45]);
+        translate([0,-_wwide/2-width/2,-height/2]) cube([length,_wwide/2,height*.45]);
         //tensioner 
         translate([0,0,-tensioner_slot_width-x_axis_clamp_height()/2]){
             translate([0-e,-width/2,0]) tensioner();
@@ -127,7 +139,7 @@ module tensioner_block(){
         screws();
         nut_h = nut_height(str("M",screws));
        
-        translate([length/2, -width/2-e, 0]) rotate([90,0,0]) cylinder(d=modular_x_bolt*3, h=width/2+2e);    
+        translate([length/2, -width/2-e, 0]) rotate([90,0,0]) cylinder(d=modular_x_bolt*3, h=_wwide/2+2e);    
 //       translate([length/2, -width-e, 0]) rotate([90,0,0]) rotate(30) nutcatch_parallel(str("M",modular_x_bolt), l=width/2+2*e);
     }
 }
@@ -181,11 +193,11 @@ module tensioner(nut=false){
 
 
 module screws(){
-    two_screws();
-    translate([0,0,height/2-sthick]) two_screws();
+    if (!onepiece) two_screws();
+    if (!onepiece) translate([0,0,height/2-sthick]) two_screws();
     //extra screws for belt tensioner
     translate([0,0,-height/8]) two_screws(long=true);
-    translate([0,0,height/2-sthick]) two_screws();
+    if (!onepiece) translate([0,0,height/2-sthick]) two_screws();
     translate([0,0,-(height/2-sthick)]) two_screws(long=true);
     
     module two_screws(long){
@@ -194,13 +206,23 @@ module screws(){
     }
     module screw(long=false){
         translate([0,width/2-e,0]) rotate([90,0,0]) {
-            screw_length = long?width*1.5:width;
+            screw_length = long?width+_wwide/2:width;
             cylinder(d=screwst, h=screw_length);
             //head space
             translate([0,0,screw_length-screws]) cylinder(d=screws+3, h=screws);
             //nuts
             nut_h = nut_height(str("M",screws));
             translate([0,0,nut_h-2e]) nutcatch_parallel(str("M",screws), l=nut_h);
+        }
+    }
+}
+
+module pcb_slot(){
+    translate([0,width/2,modular_x_bolt*1.5]) {
+        difference(){
+            cube([length,6,x_carriage_pcb_height+6]);
+            translate([-1,2,3]) cube([length+2,3,x_carriage_pcb_height]);
+            translate([-1,4,6]) cube([length+2,5,x_carriage_pcb_height-6]);
         }
     }
 }

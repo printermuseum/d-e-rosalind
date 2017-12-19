@@ -201,7 +201,7 @@ module x_rails_positioned(rail_tolerance=0, side){
 }
 module x_rail(tolerance=0){
     length = external/2+lpw/2+1;
-    translate([lpw+1-length,0,alurodZ]) rotate([0,90,0]) cylinder(d=alu_rod_d+tolerance, h=length); 
+    translate([lpw+1-length,0,alurodZ]) rotate([0,90,0]) cylinder(d=alu_rod_d+tolerance, h=length, $fn = 64); 
 }
 
 module x_rails(tolerance=0){
