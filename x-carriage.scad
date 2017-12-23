@@ -11,7 +11,8 @@ length = 60;
 screws = 3;
 screwst = screws + mtol;
 
-onepiece = true;
+onepiece = false;
+lmu = true;
 tensioner_block_cap_thickness = 3;
 
 _wwide = Xrods+2*sthick-screws;
@@ -60,9 +61,10 @@ module print(){
         }
     } else {
         rotate([90,0,0]) front();
-        translate([length+10,0,0]) rotate([-90,0,0]) back();
-        translate([-length-20, 0, -width]) rotate([90,0,0]) pcb_slot();
+        translate([length+20,0,0]) rotate([-90,0,0]) back();
+        translate([-length-10, 10, -width]) rotate([90,0,0]) pcb_slot();
         rotate([90,0,0]) translate([-length-10,width/2,0]) tensioner_block();
+        translate([0,55,_wwide/2]) rotate([90,0,0]) tensioner_block_cap();
     }
     
 }
@@ -106,7 +108,12 @@ module whole(){
         }
         
         screws();
-        if (!onepiece) bushings(mtol);
+        if (!onepiece) 
+            if (lmu){
+                translate([0,0,_height/2]) rotate([0,90,0]) LM10LUU(1,length=100);
+                translate([0,0,-_height/2]) rotate([0,90,0]) LM10LUU(1,length=100);
+            }else
+                bushings(mtol);
         
         //positioning spheres
         positioning_spheres(false);
@@ -275,7 +282,9 @@ module endstop_extension(){
     w=20;
     t=5;
     h=10;
-    translate([length,0-width/2-2,_height/2-h]) cube([15,t,h]);
+    
+    y=onepiece?-_wwide/2:-width/2;
+    translate([length,y,_height/2-h]) cube([15,t,h]);
 }
 
 module roundness(){

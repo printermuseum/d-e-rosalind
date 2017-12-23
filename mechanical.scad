@@ -1,8 +1,8 @@
 use <lib/functions.scad>
 include <general-values.scad>
 
-module LM10LUU(tolerance=0){
-    color("grey") cylinder(d=19+tolerance, h=55+e);
+module LM10LUU(tolerance=0, length=55){
+    color("grey") cylinder(d=19+tolerance, h=length+e);
 }
 
 module LM8UU(tolerance=0){
@@ -81,7 +81,8 @@ bearings = [
     ["627", [7, 19, 7] ],
     ["688", [8, 16, 5] ],
     ["623", [3, 10, 4] ],
-    ["LM10UU", [10, 20, 55] ],
+    ["LM10UU", [10, 20, 22.5] ],
+    ["LM10LUU", [10, 20, 55] ],
 ];
 
 module coupler(from=5,to=8){
