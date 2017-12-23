@@ -12,6 +12,7 @@ screws = 3;
 screwst = screws + mtol;
 
 onepiece = true;
+tensioner_block_cap_thickness = 3;
 
 _wwide = Xrods+2*sthick-screws;
 _w = onepiece?Xrods+sthick-screws:_wwide;
@@ -52,13 +53,18 @@ module x_carriage(rails=true){
 
 module print(){
     if (onepiece){
-        rotate([0,90,0]) whole();
+        rotate([0,270,0]) whole();
+        rotate([90,0,0]) translate([-length-10,(_wwide+width)/2,-20]) {
+            tensioner_block();
+            translate([100,0,0]) tensioner_block_cap();
+        }
     } else {
         rotate([90,0,0]) front();
         translate([length+10,0,0]) rotate([-90,0,0]) back();
         translate([-length-20, 0, -width]) rotate([90,0,0]) pcb_slot();
+        rotate([90,0,0]) translate([-length-10,width/2,0]) tensioner_block();
     }
-//    rotate([90,0,0]) translate([-length-10,width/2,0]) tensioner_block();
+    
 }
 
 module back(){
@@ -95,8 +101,8 @@ module whole(){
         
         //bushing tolerance is also bigger, see `bushings()`
         translate([120,0,0]) {
-            mirror([0,0,1]) x_rail(onepiece?0.1:mtol*2); 
-            x_rail(onepiece?0.1:mtol*3);
+            x_rail(onepiece?0.2:mtol*3);
+            mirror([0,0,1]) x_rail(onepiece?0.25:mtol*2); 
         }
         
         screws();
@@ -107,8 +113,11 @@ module whole(){
         
         //single_bolt
         translate([length/2, width/2+e, 0]) rotate([90,0,0]) cylinder(d=modular_x_bolt+mtol, h=width+2e);
+        translate([0,-tensioner_block_cap_thickness,0]) cap_screws();
     }
     if(onepiece) mirror([0,1,0]) pcb_slot();
+    endstop_extension();
+    
 }
 //positioning_spheres(true);
 module positioning_spheres(centered=true, tolerance=0){
@@ -124,8 +133,15 @@ module positioning_spheres(centered=true, tolerance=0){
 }
 
 module tensioner_block(){
-    difference(){
+    intersection(){
         translate([0,-_wwide/2-width/2,-height/2]) cube([length,_wwide/2,height*.45]);
+        _tensioner_block();
+    }
+}
+
+module _tensioner_block(){
+    difference(){
+        translate([0,-_wwide/2-width/2,-height/2]) cube([length,_wwide/2+tensioner_block_cap_thickness,height*.45]);
         //tensioner 
         translate([0,0,-tensioner_slot_width-x_axis_clamp_height()/2]){
             translate([0-e,-width/2,0]) tensioner();
@@ -138,9 +154,35 @@ module tensioner_block(){
         }
         screws();
         nut_h = nut_height(str("M",screws));
-       
+        //cap screws
+        cap_screws();
+        
         translate([length/2, -width/2-e, 0]) rotate([90,0,0]) cylinder(d=modular_x_bolt*3, h=_wwide/2+2e);    
 //       translate([length/2, -width-e, 0]) rotate([90,0,0]) rotate(30) nutcatch_parallel(str("M",modular_x_bolt), l=width/2+2*e);
+    }
+}
+
+module cap_screws(){
+    t = tensioner_block_cap_thickness;
+    translate([2.5*length/8, -width/2+t+e, -height/8]) screw();
+    translate([5.5*length/8, -width/2+t+e, -height/8]) screw();
+    translate([2.5*length/8, -width/2+t+e, -3.5*height/8]) screw();
+    translate([5.5*length/8, -width/2+t+e, -3.5*height/8]) screw();
+
+    module screw(){
+        rotate([90,0,0]){
+            translate([0,0,-t]) cylinder(d=6, h=4);
+            cylinder(d=3.5, h=20); 
+            translate([0,0,_wwide/2+3+2*e]) nutcatch_parallel("M3",l=3,clk=0.1);
+        }
+    }
+        
+}
+
+module tensioner_block_cap(){
+    translate([0,-_wwide/2,0]) intersection(){
+        translate([0,-width/2,-height/2]) cube([length,tensioner_block_cap_thickness,height*.45]);
+        _tensioner_block();
     }
 }
 
@@ -218,13 +260,22 @@ module screws(){
 }
 
 module pcb_slot(){
+    p = x_carriage_pcb_thickness;
+    w = 2;
     translate([0,width/2,modular_x_bolt*1.5]) {
         difference(){
-            cube([length,6,x_carriage_pcb_height+6]);
-            translate([-1,2,3]) cube([length+2,3,x_carriage_pcb_height]);
-            translate([-1,4,6]) cube([length+2,5,x_carriage_pcb_height-6]);
+            cube([length,p+2*w,x_carriage_pcb_height+6]);
+            translate([-1,w,3]) cube([length+2,p,x_carriage_pcb_height]);
+            translate([-1,p,w+p]) cube([length+2,p+w,x_carriage_pcb_height-w-p]);
         }
     }
+}
+
+module endstop_extension(){
+    w=20;
+    t=5;
+    h=10;
+    translate([length,0-width/2-2,_height/2-h]) cube([15,t,h]);
 }
 
 module roundness(){
