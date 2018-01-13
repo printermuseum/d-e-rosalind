@@ -3,6 +3,7 @@ use <angle-fastener.scad>
 use <lib/utl.NEMA.scad>
 use <y-axis-clamp.scad>
 
+
 //difference(){
 //    AngleFastener(size2,33,11, taper=5);
 //    translate([0,0,1]) AngleFastener(size,33,10.9);
@@ -56,8 +57,12 @@ module XY_motor_mount_internal(top=false){
     if (!top) pin();
 
     //plates
-    translate([mx,my,0]) difference(){
-        XY_motor_mount_angle(top=top);
+    translate([mx,my,0]) plate(top=top);
+}
+
+module plate(top=true, zeroz=false, thickness=minimum_thickness/2){
+    difference(){
+        XY_motor_mount_angle(top=top, zeroz=zeroz, thickness=thickness);
         //holes
         translate([0,0,nema_length*1.5]) nema_holes( nema17_holes()[0]+mtol, nema17_holes()[1]+mtol,nema_length*2);
     }
@@ -68,11 +73,13 @@ module pin(tolerance=0){
     translate([3*profilewidth/4-d, d, nema_length/2]) cylinder(d=d, h=10);
 }
 
-module XY_motor_mount_angle(top=true){
+module XY_motor_mount_angle(top=true, zeroz=false, thickness=minimum_thickness/2){
     xy = nema17_size(nema_length)[0];
-    h = minimum_thickness/2;
+    h = thickness;
+    tz = zeroz?0:mz+h/2;
+    echo ("tz",tz);
     if (top)
-        translate([0,0,mz+h/2]) difference(){    
+        translate([0,0,tz]) difference(){    
             cube([xy,xy,h], center=true);
             translate([0,0,-5]) cylinder(d=motor_shaft_hole, h=20);
         }

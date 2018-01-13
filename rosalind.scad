@@ -34,7 +34,8 @@ use <y-axis-clamp.scad>
 use <mechanical.scad>
 include <calculated-values.scad>
 include <general-values.scad>
-use <extruder-drive.scad>
+use <extruder-drive-geared.scad>
+use <extruder-drive-direct.scad>
 use <bowden-extruder.scad>
 include <belt.scad>
 
@@ -75,12 +76,18 @@ extruder_motor_x = profilewidth+extruder_drive_size()[0]/2+FrameAngleFastenerLen
 extruder_motor_y = profilewidth;
 extruder_motor_z = external-profilewidth-nema17_size()[0];
 
-translate([extruder_motor_x, extruder_motor_y, extruder_motor_z]) rotate([-90,0,0]) rotate(90) compact_extruder(true, true);
+translate([extruder_motor_x, extruder_motor_y, extruder_motor_z]) rotate(90) extruder_drive(true, true);
 
-translate([external-extruder_motor_x, extruder_motor_y, extruder_motor_z]) mirror([1,0,0]) rotate([-90,0,0]) rotate(90)  compact_extruder(true, true);
+translate([external-extruder_motor_x, extruder_motor_y, extruder_motor_z]) mirror([1,0,0]) rotate(90)  extruder_drive(true, true);
+
+module extruder_drive() {
+    if (extruder_drive == "geared")
+        extruder_drive_geared();
+    else if (extruder_drive == "direct")
+        extruder_drive_direct();
+}
 
 module Zmotor() {
-    
         translate([0,0,nema_length]) nema17(height=nema_length);
         translate([0,0,nema_length+nema_shaft/2]) coupler();
         rotate(90) translate([0,0,externalZ-profilewidth/2-z_axis_clamp_size()[2]/2]) z_axis_screw_clamp();
@@ -120,19 +127,16 @@ module y_carriage(flip=false){
         }
         translate([x1, 0, 0]) {
             rotate(flip?180:0) x_axis_clamp(side="right", position=pos);
-        
         }
     }
     
 }
-
 
 module y_axis_clamps(){
     2YaxisClamps();
     translate([external,0,0]) mirror([1,0,0]) 2YaxisClamps(endstop=true);
 
     //Y rods
-
     translate([profilewidth,profilewidth,external-YClampOffset]){
         translate([y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=10, h=430);
         color("Gainsboro") translate([internal-y_axis_clamp_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=Yrods, h=430);
@@ -160,7 +164,6 @@ module x_carriage_positioned(){
         x_carriage(rails=false);
         if (flip_secondary_axis) translate([0,x_carriage_size()[1]/2,0]) bowden_extruder();
         else translate([0,-x_carriage_size()[1]/2,0]) mirror([0,1,0]) bowden_extruder();
-
     }
 }
 
@@ -237,10 +240,7 @@ module XYframe(){
     
     //angles
     // rotate([0,90,0]) translate([external/2-profilewidth,profilewidth,0]) AngleFastener([2.5,50,36],33,8);
-    
 }
-
-
 
 module XYangles(){
     l = FrameAngleFastenerLength;
@@ -249,7 +249,6 @@ module XYangles(){
     rotate([0,0,180]) translate([-profilewidth,profilewidth-external,0]) AngleFastener([2.5,l,36],33,8);
     rotate([0,0,0]) translate([external-profilewidth,profilewidth,0]) AngleFastener([2.5,l,36],33,8);
 }
-    
 
 module YAxisClampP(rotY=0,rotZ,idler = false, endstop = false){
     translate([profilewidth+y_axis_clamp_offset(),profilewidth/2,external-YClampOffset]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp(idler, endstop=endstop);

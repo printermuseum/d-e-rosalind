@@ -15,6 +15,7 @@ bed=300;
 
 //FIXME: when true the belts are not visualized correctly on
 flip_secondary_axis=false; 
+extruder_drive = "geared"; //geared or direct
 
 reverse_secondary_axis=flip_secondary_axis;
 

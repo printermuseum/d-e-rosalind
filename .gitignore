@@ -1,3 +1,5 @@
 desktop.ini
 temp/
 *.blend1
+.DS_Store
+._.DS_Store

@@ -1,0 +1,5 @@
+Sources for Greg's B'Wadestruder - geared B'struder - bowden extruder for MK7 / MK8 and similar gears - v2
+
+B'Struder: Universal Bowden 1.75mm Extruder (https://www.thingiverse.com/thing:711401)
+High Resolution Herringbone gears for Greg's Wade Reloaded extruder. (https://www.thingiverse.com/thing:97377)
+Misumi aluminum extrusion 2020 profile (https://www.thingiverse.com/thing:280318)
