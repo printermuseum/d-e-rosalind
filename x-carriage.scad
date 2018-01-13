@@ -36,12 +36,12 @@ if (tensioner_thickness>width/2) echo("<font color=red><b>ERROR:</b> x-carriage 
 e = 0.01;
 2e = 2*e;
 
-//x_carriage();
+//x_carriage(false,true);
 
 print();
 //tensioner(nut = true);
 
-module x_carriage(rails=true){
+module x_carriage(rails=true, bearings=false){
     mi = flip_secondary_axis?[0,1,0]:[0,0,0];
     rotate(180) translate([-length/2,0,0]) mirror(mi){
         front();
@@ -49,6 +49,10 @@ module x_carriage(rails=true){
         tensioner_block();
         if (rails) %translate([120,0,0]) x_rails();
         if (!onepiece) mirror([0,1,0]) pcb_slot();
+        if (bearings) {
+            translate([0,0,_height/2]) rotate([0,90,0]) LM10LUU();
+            translate([0,0,-_height/2]) rotate([0,90,0]) LM10LUU();
+        }
     }
 }
 
