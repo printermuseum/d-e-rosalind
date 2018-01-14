@@ -1,1 +1,411 @@
 EESchema Schematic File Version 2
+LIBS:power
+LIBS:device
+LIBS:transistors
+LIBS:conn
+LIBS:linear
+LIBS:regul
+LIBS:74xx
+LIBS:cmos4000
+LIBS:adc-dac
+LIBS:memory
+LIBS:xilinx
+LIBS:microcontrollers
+LIBS:dsp
+LIBS:microchip
+LIBS:analog_switches
+LIBS:motorola
+LIBS:texas
+LIBS:intel
+LIBS:audio
+LIBS:interface
+LIBS:digital-audio
+LIBS:philips
+LIBS:display
+LIBS:cypress
+LIBS:siliconi
+LIBS:opto
+LIBS:atmel
+LIBS:contrib
+LIBS:valves
+LIBS:x-carriage-cache
+EELAYER 25 0
+EELAYER END
+$Descr A4 11693 8268
+encoding utf-8
+Sheet 1 1
+Title ""
+Date ""
+Rev ""
+Comp ""
+Comment1 ""
+Comment2 ""
+Comment3 ""
+Comment4 ""
+$EndDescr
+$Comp
+L Conn_01x02 LASER/SPINDLE0
+U 1 1 5A5BAB77
+P 5750 1900
+F 0 "LASER/SPINDLE0" H 5750 2000 50  0000 C CNN
+F 1 "Conn_01x02" H 5750 1700 50  0000 C CNN
+F 2 "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight" H 5750 1900 50  0001 C CNN
+F 3 "" H 5750 1900 50  0001 C CNN
+	1    5750 1900
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 ENDSTOP0
+U 1 1 5A5BAD4E
+P 5750 2400
+F 0 "ENDSTOP0" H 5750 2500 50  0000 C CNN
+F 1 "Conn_01x02" H 5750 2200 50  0000 C CNN
+F 2 "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight" H 5750 2400 50  0001 C CNN
+F 3 "" H 5750 2400 50  0001 C CNN
+	1    5750 2400
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 AUX0
+U 1 1 5A5BADD0
+P 5750 3300
+F 0 "AUX0" H 5750 3400 50  0000 C CNN
+F 1 "Conn_01x02" H 5750 3100 50  0000 C CNN
+F 2 "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight" H 5750 3300 50  0001 C CNN
+F 3 "" H 5750 3300 50  0001 C CNN
+	1    5750 3300
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 AUX1
+U 1 1 5A5BAE27
+P 5750 3750
+F 0 "AUX1" H 5750 3850 50  0000 C CNN
+F 1 "Conn_01x02" H 5750 3550 50  0000 C CNN
+F 2 "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight" H 5750 3750 50  0001 C CNN
+F 3 "" H 5750 3750 50  0001 C CNN
+	1    5750 3750
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 SERVO0
+U 1 1 5A5BAEB2
+P 5750 4200
+F 0 "SERVO0" H 5750 4300 50  0000 C CNN
+F 1 "Conn_01x02" H 5750 4000 50  0000 C CNN
+F 2 "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight" H 5750 4200 50  0001 C CNN
+F 3 "" H 5750 4200 50  0001 C CNN
+	1    5750 4200
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 TEMP0
+U 1 1 5A5BAF91
+P 5750 4650
+F 0 "TEMP0" H 5750 4750 50  0000 C CNN
+F 1 "Conn_01x02" H 5750 4450 50  0000 C CNN
+F 2 "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight" H 5750 4650 50  0001 C CNN
+F 3 "" H 5750 4650 50  0001 C CNN
+	1    5750 4650
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 TEMP1
+U 1 1 5A5BAFF5
+P 5750 5150
+F 0 "TEMP1" H 5750 5250 50  0000 C CNN
+F 1 "Conn_01x02" H 5750 4950 50  0000 C CNN
+F 2 "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight" H 5750 5150 50  0001 C CNN
+F 3 "" H 5750 5150 50  0001 C CNN
+	1    5750 5150
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 FAN0
+U 1 1 5A5BB079
+P 5750 5600
+F 0 "FAN0" H 5750 5700 50  0000 C CNN
+F 1 "Conn_01x02" H 5750 5400 50  0000 C CNN
+F 2 "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight" H 5750 5600 50  0001 C CNN
+F 3 "" H 5750 5600 50  0001 C CNN
+	1    5750 5600
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 FAN1
+U 1 1 5A5BB0E5
+P 5750 6000
+F 0 "FAN1" H 5750 6100 50  0000 C CNN
+F 1 "Conn_01x02" H 5750 5800 50  0000 C CNN
+F 2 "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight" H 5750 6000 50  0001 C CNN
+F 3 "" H 5750 6000 50  0001 C CNN
+	1    5750 6000
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 24V_0
+U 1 1 5A5BB166
+P 3400 2950
+F 0 "24V_0" H 3400 3050 50  0000 C CNN
+F 1 "Conn_01x02" H 3400 2750 50  0000 C CNN
+F 2 "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight" H 3400 2950 50  0001 C CNN
+F 3 "" H 3400 2950 50  0001 C CNN
+	1    3400 2950
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 24V_1
+U 1 1 5A5BB1DB
+P 3400 3450
+F 0 "24V_1" H 3400 3550 50  0000 C CNN
+F 1 "Conn_01x02" H 3400 3250 50  0000 C CNN
+F 2 "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight" H 3400 3450 50  0001 C CNN
+F 3 "" H 3400 3450 50  0001 C CNN
+	1    3400 3450
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 HEATER0
+U 1 1 5A5BB268
+P 3400 4050
+F 0 "HEATER0" H 3400 4150 50  0000 C CNN
+F 1 "Conn_01x02" H 3400 3850 50  0000 C CNN
+F 2 "TerminalBlocks_Phoenix:TerminalBlock_Phoenix_MKDS1.5-2pol" H 3400 4050 50  0001 C CNN
+F 3 "" H 3400 4050 50  0001 C CNN
+	1    3400 4050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 HEATER1
+U 1 1 5A5BB2F8
+P 3400 4550
+F 0 "HEATER1" H 3400 4650 50  0000 C CNN
+F 1 "Conn_01x02" H 3400 4350 50  0000 C CNN
+F 2 "TerminalBlocks_Phoenix:TerminalBlock_Phoenix_MKDS1.5-2pol" H 3400 4550 50  0001 C CNN
+F 3 "" H 3400 4550 50  0001 C CNN
+	1    3400 4550
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 LASER_0
+U 1 1 5A5BB871
+P 4400 1900
+F 0 "LASER_0" H 4400 2000 50  0000 C CNN
+F 1 "Conn_01x02" H 4400 1700 50  0000 C CNN
+F 2 "Pin_Headers:Pin_Header_Angled_1x02_Pitch2.54mm" H 4400 1900 50  0001 C CNN
+F 3 "" H 4400 1900 50  0001 C CNN
+	1    4400 1900
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 ENDSTOP_0
+U 1 1 5A5BB877
+P 4400 2400
+F 0 "ENDSTOP_0" H 4400 2500 50  0000 C CNN
+F 1 "Conn_01x02" H 4400 2200 50  0000 C CNN
+F 2 "Pin_Headers:Pin_Header_Angled_1x02_Pitch2.54mm" H 4400 2400 50  0001 C CNN
+F 3 "" H 4400 2400 50  0001 C CNN
+	1    4400 2400
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 AUX_0
+U 1 1 5A5BB883
+P 4400 3300
+F 0 "AUX_0" H 4400 3400 50  0000 C CNN
+F 1 "Conn_01x02" H 4400 3100 50  0000 C CNN
+F 2 "Pin_Headers:Pin_Header_Angled_1x02_Pitch2.54mm" H 4400 3300 50  0001 C CNN
+F 3 "" H 4400 3300 50  0001 C CNN
+	1    4400 3300
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 AUX_1
+U 1 1 5A5BB889
+P 4400 3750
+F 0 "AUX_1" H 4400 3850 50  0000 C CNN
+F 1 "Conn_01x02" H 4400 3550 50  0000 C CNN
+F 2 "Pin_Headers:Pin_Header_Angled_1x02_Pitch2.54mm" H 4400 3750 50  0001 C CNN
+F 3 "" H 4400 3750 50  0001 C CNN
+	1    4400 3750
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 SERVO_0
+U 1 1 5A5BB88F
+P 4400 4200
+F 0 "SERVO_0" H 4400 4300 50  0000 C CNN
+F 1 "Conn_01x02" H 4400 4000 50  0000 C CNN
+F 2 "Pin_Headers:Pin_Header_Angled_1x02_Pitch2.54mm" H 4400 4200 50  0001 C CNN
+F 3 "" H 4400 4200 50  0001 C CNN
+	1    4400 4200
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 TEMP_0
+U 1 1 5A5BB895
+P 4400 4650
+F 0 "TEMP_0" H 4400 4750 50  0000 C CNN
+F 1 "Conn_01x02" H 4400 4450 50  0000 C CNN
+F 2 "Pin_Headers:Pin_Header_Angled_1x02_Pitch2.54mm" H 4400 4650 50  0001 C CNN
+F 3 "" H 4400 4650 50  0001 C CNN
+	1    4400 4650
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 TEMP_1
+U 1 1 5A5BB89B
+P 4400 5150
+F 0 "TEMP_1" H 4400 5250 50  0000 C CNN
+F 1 "Conn_01x02" H 4400 4950 50  0000 C CNN
+F 2 "Pin_Headers:Pin_Header_Angled_1x02_Pitch2.54mm" H 4400 5150 50  0001 C CNN
+F 3 "" H 4400 5150 50  0001 C CNN
+	1    4400 5150
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 FAN_0
+U 1 1 5A5BB8A1
+P 4400 5600
+F 0 "FAN_0" H 4400 5700 50  0000 C CNN
+F 1 "Conn_01x02" H 4400 5400 50  0000 C CNN
+F 2 "Pin_Headers:Pin_Header_Angled_1x02_Pitch2.54mm" H 4400 5600 50  0001 C CNN
+F 3 "" H 4400 5600 50  0001 C CNN
+	1    4400 5600
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 FAN_1
+U 1 1 5A5BB8A7
+P 4400 6000
+F 0 "FAN_1" H 4400 6100 50  0000 C CNN
+F 1 "Conn_01x02" H 4400 5800 50  0000 C CNN
+F 2 "Pin_Headers:Pin_Header_Angled_1x02_Pitch2.54mm" H 4400 6000 50  0001 C CNN
+F 3 "" H 4400 6000 50  0001 C CNN
+	1    4400 6000
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 24V__0
+U 1 1 5A5BB8AD
+P 1450 2950
+F 0 "24V__0" H 1450 3050 50  0000 C CNN
+F 1 "Conn_01x02" H 1450 2750 50  0000 C CNN
+F 2 "Pin_Headers:Pin_Header_Angled_1x02_Pitch2.54mm" H 1450 2950 50  0001 C CNN
+F 3 "" H 1450 2950 50  0001 C CNN
+	1    1450 2950
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 HEATER_0
+U 1 1 5A5BB8B9
+P 1450 4050
+F 0 "HEATER_0" H 1450 4150 50  0000 C CNN
+F 1 "Conn_01x02" H 1450 3850 50  0000 C CNN
+F 2 "TerminalBlocks_Phoenix:TerminalBlock_Phoenix_MKDS1.5-2pol" H 1450 4050 50  0001 C CNN
+F 3 "" H 1450 4050 50  0001 C CNN
+	1    1450 4050
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x02 HEATER_1
+U 1 1 5A5BB8BF
+P 1450 4550
+F 0 "HEATER_1" H 1450 4650 50  0000 C CNN
+F 1 "Conn_01x02" H 1450 4350 50  0000 C CNN
+F 2 "TerminalBlocks_Phoenix:TerminalBlock_Phoenix_MKDS1.5-2pol" H 1450 4550 50  0001 C CNN
+F 3 "" H 1450 4550 50  0001 C CNN
+	1    1450 4550
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Conn_01x04 E0
+U 1 1 5A5BBB7C
+P 3400 5200
+F 0 "E0" H 3400 5400 50  0000 C CNN
+F 1 "Conn_01x04" H 3400 4900 50  0000 C CNN
+F 2 "Socket_Strips:Socket_Strip_Straight_1x04_Pitch2.54mm" H 3400 5200 50  0001 C CNN
+F 3 "" H 3400 5200 50  0001 C CNN
+	1    3400 5200
+	1    0    0    -1  
+$EndComp
+$Comp
+L Conn_01x04 E_0
+U 1 1 5A5BBCD6
+P 1450 5200
+F 0 "E_0" H 1450 5400 50  0000 C CNN
+F 1 "Conn_01x04" H 1450 4900 50  0000 C CNN
+F 2 "Pin_Headers:Pin_Header_Angled_1x04_Pitch2.54mm" H 1450 5200 50  0001 C CNN
+F 3 "" H 1450 5200 50  0001 C CNN
+	1    1450 5200
+	-1   0    0    -1  
+$EndComp
+Wire Wire Line
+	2800 3450 3200 3450
+Wire Wire Line
+	2800 2950 2800 3450
+Wire Wire Line
+	1600 2950 2800 2950
+Wire Wire Line
+	2500 3550 3200 3550
+Wire Wire Line
+	2500 3050 2500 3550
+Wire Wire Line
+	1600 3050 2500 3050
+Wire Wire Line
+	1650 3050 3200 3050
+Wire Wire Line
+	1650 2950 3200 2950
+Wire Wire Line
+	4600 1900 5550 1900
+Wire Wire Line
+	4600 2000 5550 2000
+Wire Wire Line
+	4600 2400 5550 2400
+Wire Wire Line
+	4600 2500 5550 2500
+Wire Wire Line
+	4600 3300 5550 3300
+Wire Wire Line
+	4600 3400 5550 3400
+Wire Wire Line
+	4600 3750 5550 3750
+Wire Wire Line
+	4600 3850 5550 3850
+Wire Wire Line
+	4600 4200 5550 4200
+Wire Wire Line
+	4600 4300 5550 4300
+Wire Wire Line
+	4600 4650 5550 4650
+Wire Wire Line
+	4600 4750 5550 4750
+Wire Wire Line
+	4600 5150 5550 5150
+Wire Wire Line
+	4600 5250 5550 5250
+Wire Wire Line
+	4600 5600 5550 5600
+Wire Wire Line
+	4600 5700 5550 5700
+Wire Wire Line
+	4600 6000 5550 6000
+Wire Wire Line
+	4600 6100 5550 6100
+Wire Wire Line
+	1650 4050 3200 4050
+Wire Wire Line
+	1650 4150 3200 4150
+Wire Wire Line
+	1650 4550 3200 4550
+Wire Wire Line
+	1650 4650 3200 4650
+Wire Wire Line
+	1650 5100 3200 5100
+Wire Wire Line
+	1650 5200 3200 5200
+Wire Wire Line
+	1650 5300 3200 5300
+Wire Wire Line
+	1650 5400 3200 5400
+$EndSCHEMATC
