@@ -18,6 +18,7 @@ fan70x15 = [70, 15, 66, 30.75, M4_cap_screw, 29,   3.8, 70];
 fan60x25 = [60, 25, 57, 25,    M4_cap_screw, 31.5, 3.6, 64];
 fan60x15 = [60, 15, 57, 25,    M4_cap_screw, 29,   2.4, 60];
 fan40x11 = [40, 11, 37, 16,    M3_cap_screw, 25,   10, 100];
+fan50x14 = [50, 14, 48, 20,    M3_cap_screw, 25,   10, 100];
 fan30x10 = [30, 10, 27, 12,    M3_cap_screw, 17,   10, 100];
 
 function fan_width(type)          = type[0];

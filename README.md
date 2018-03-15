@@ -16,6 +16,12 @@ The prototype Rosalind looks like this ![rosalind](rosalind.jpg) and here it is,
 
 You'll have to read the comments for now. I'll maybe work on it. No promises.
 
+## Chimera/cyclops support
+
+Mount and cooling funnels for chimera/cyclops are included as separate files [bowden-cyclops-mount.scad](bowden-cyclops-mount.scad) and [lib/nozzle_cooling_cyclops.stl](lib/nozzle_cooling_cyclops.stl) but there's no option to show them on the printer yet.
+
 ## Credits
 
 A special shout out to *schlotzz* for the [extruder drive](https://www.thingiverse.com/thing:275593) and *nophead* for [Mendel 90](https://github.com/nophead/Mendel90) from which I got various models.
+
+Geared extruder drive [Greg's B'Wadestruder](https://www.thingiverse.com/thing:1831961/)

@@ -35,7 +35,7 @@ cap_w = 31;
 cap_h = 5.5;
 
 z_position = 39;
-z_offset = 3;
+z_offset = 0;
 
 module print(cyclops=true){
     rotate([-90,0,0]) slab(cyclops);
@@ -55,8 +55,8 @@ module single(){
     connector();
     translate([0,w+6,z_offset]) rotate([0,0,180]) print_part();;
 
-    color("DarkGrey") translate([0,w+19/2+cap_w*1.5,z_offset+15]) rotate([90,0,0]) fan(fan50x14);
-    translate([-27.5,18.5+w,z_offset-12.5]) import("lib/50to30.STL");
+//    color("DarkGrey") translate([0,w+19/2+cap_w*1.5,z_offset+15]) rotate([90,0,0]) fan(fan50x14);
+//    translate([-27.5,18.5+w,z_offset-12.5]) import("lib/50to30.STL");
 }
 
 module cyclops_mount_screws(){
@@ -73,13 +73,18 @@ module cyclops_mount_screws(){
 }
 
 module nozzle_cooling(){
+    csize = [20,18,4];
     difference() {
-        cube([l/2+10,18,minimum_thickness]);
+        cube(csize);
         translate([0,3,0]) cylinder(d=3+mtol, h=10);
         translate([8.5,15,0]) cylinder(d=3+mtol, h=10);
     }
-    translate([l/2+5,-40/6,-3.5]) cube([5,40,10.5]);
-    translate([l+2.4,40/3,-10]) rotate([0,210,0]) rotate(90) nozzle_cooling_fan_duct();
+    csize2 = [2,40,50];
+    translate(csize - csize2 - [0,-20,0]) cube(csize2);
+    translate(csize - csize2 + [5,20,0]) cube(csize2+[0,0,10]);
+    translate([0,20,14]) rotate([180,0,0]) base();
+//    translate([l/2+5,-40/6,-3.5]) cube([5,40,10.5]);
+//    translate([l+2.4,40/3,-10]) rotate([0,210,0]) rotate(90) nozzle_cooling_fan_duct();
 
 }
 

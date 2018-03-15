@@ -36,9 +36,9 @@ if (tensioner_thickness>width/2) echo("<font color=red><b>ERROR:</b> x-carriage 
 e = 0.01;
 2e = 2*e;
 
-//x_carriage(false,true);
+x_carriage(false,true);
 
-print();
+//print();
 //tensioner(nut = true);
 
 module x_carriage(rails=true, bearings=false){
@@ -48,7 +48,7 @@ module x_carriage(rails=true, bearings=false){
         back();    
         tensioner_block();
         if (rails) %translate([120,0,0]) x_rails();
-        if (!onepiece) mirror([0,1,0]) pcb_slot();
+//        if (!onepiece) mirror([0,1,0]) pcb_slot();
         if (bearings) {
             translate([0,0,_height/2]) rotate([0,90,0]) LM10LUU();
             translate([0,0,-_height/2]) rotate([0,90,0]) LM10LUU();
@@ -66,7 +66,7 @@ module print(){
     } else {
         rotate([90,0,0]) front();
         translate([length+20,0,0]) rotate([-90,0,0]) back();
-        translate([-length-10, 10, -width]) rotate([90,0,0]) pcb_slot();
+//        translate([-length-10, 10, -width]) rotate([90,0,0]) pcb_slot();
         rotate([90,0,0]) translate([-length-10,width/2,0]) tensioner_block();
         translate([0,55,_wwide/2]) rotate([90,0,0]) tensioner_block_cap();
     }
@@ -107,15 +107,15 @@ module whole(){
         
         //bushing tolerance is also bigger, see `bushings()`
         translate([120,0,0]) {
-            x_rail(onepiece?0.2:mtol*3);
-            mirror([0,0,1]) x_rail(onepiece?0.25:mtol*2); 
+            x_rail(onepiece?0.3:mtol*3);
+            mirror([0,0,1]) x_rail(onepiece?0.35:mtol*2); 
         }
         
         screws();
         if (!onepiece) 
             if (lmu){
-                translate([0,0,_height/2]) rotate([0,90,0]) LM10LUU(1,length=100);
-                translate([0,0,-_height/2]) rotate([0,90,0]) LM10LUU(1,length=100);
+                translate([0,0,_height/2]) rotate([0,90,0]) LM10LUU(0.5,length=100);
+                translate([0,0,-_height/2]) rotate([0,90,0]) LM10LUU(0.5,length=100);
             }else
                 bushings(mtol);
         
