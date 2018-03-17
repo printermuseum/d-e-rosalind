@@ -156,7 +156,7 @@ difference()
 
     // ORIGINAL PRUSA text
     translate([-67,50,0.6]) rotate([180,0,0]) linear_extrude(height = 2) 
-    { text("rosalind",font = "helvetica:style=Bold", size=7, center=true); }
+    { text("rosalind",font = "OpenGost Type A TT:style=Regular", size=9, center=true); }
 //    translate( [ -66 , 49 , -0.4 ] )  cube( [ 45 , 1.6 , 1 ] );  
 
     // front cleanup
