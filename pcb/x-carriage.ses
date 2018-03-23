@@ -1,0 +1,400 @@
+
+(session "x-carriage.ses"
+  (base_design "x-carriage.dsn")
+  (placement
+    (resolution um 10)
+    (component "TerminalBlocks_Phoenix:TerminalBlock_Phoenix_MKDS1.5-2pol"
+      (place HEATER1 1210000 -640000 front 0)
+      (place HEATER0 1090000 -640000 front 0)
+      (place HEATER_0 1090000 -830000 front 0)
+      (place HEATER_1 1210000 -830000 front 0)
+    )
+    (component "Connectors_JST:JST_XH_B02B-XH-A_02x2.50mm_Straight"
+      (place 24V_0 1100000 -530000 front 0)
+      (place FAN0 1100000 -450000 front 0)
+      (place TEMP0 1100000 -370000 front 0)
+      (place 24V_1 1210000 -530000 front 0)
+      (place FAN1 1210000 -450000 front 0)
+      (place TEMP1 1210000 -370000 front 0)
+      (place AUX0 815000 -450000 front 0)
+      (place AUX1 925000 -450000 front 0)
+      (place ENDSTOP0 815000 -370000 front 0)
+      (place LASER/SPINDLE0 925000 -370000 front 0)
+      (place SERVO0 925000 -540000 front 0)
+    )
+    (component Socket_Strips:Socket_Strip_Straight_1x04_Pitch2.54mm
+      (place E0 1030000 -360000 front 0)
+    )
+    (component Socket_Strips:Socket_Strip_Angled_1x02_Pitch2.54mm
+      (place 24V__0 530000 -450000 front 0)
+      (place AUX_0 530000 -510000 front 0)
+      (place AUX_1 530000 -570000 front 0)
+      (place ENDSTOP_0 530000 -710000 front 0)
+      (place FAN_0 530000 -784600 front 0)
+      (place FAN_1 530000 -844600 front 0)
+      (place LASER_0 530000 -920000 front 0)
+      (place SERVO_0 530000 -994600 front 0)
+      (place TEMP_0 530000 -630000 front 0)
+      (place TEMP_1 530000 -1064600 front 0)
+    )
+    (component Socket_Strips:Socket_Strip_Angled_1x04_Pitch2.54mm
+      (place E_0 530000 -339200 front 0)
+    )
+  )
+  (was_is
+  )
+  (routes 
+    (resolution um 10)
+    (parser
+      (host_cad "KiCad's Pcbnew")
+      (host_version 4.0.7)
+    )
+    (library_out 
+      (padstack "Via[0-1]_600:400_um"
+        (shape
+          (circle F.Cu 6000 0 0)
+        )
+        (shape
+          (circle B.Cu 6000 0 0)
+        )
+        (attach off)
+      )
+    )
+    (network_out 
+      (net "Net-(24V_0-Pad1)"
+        (wire
+          (path F.Cu 2500
+            1100000 -530000
+            1100000 -510000
+            1040000 -510000
+            1040000 -620000
+            610000 -620000
+          )
+          (type protect)
+        )
+        (wire
+          (path F.Cu 2500
+            1100000 -530000
+            1100000 -518250
+          )
+          (type protect)
+        )
+      )
+      (net "Net-(24V_0-Pad2)"
+        (wire
+          (path F.Cu 2500
+            1125000 -530000
+            1125000 -550000
+            1050000 -550000
+            1050000 -650000
+            610000 -650000
+          )
+          (type protect)
+        )
+      )
+      (net "Net-(E0-Pad1)"
+        (wire
+          (path F.Cu 2500
+            579204 -379204
+            570000 -370000
+          )
+          (type protect)
+        )
+        (wire
+          (path F.Cu 2500
+            1030000 -360000
+            880000 -360000
+            840000 -400000
+            650000 -400000
+            640000 -390000
+            590000 -390000
+            579204 -379204
+          )
+          (type protect)
+        )
+        (wire
+          (path F.Cu 2500
+            579204 -379204
+            530000 -339200
+          )
+        )
+      )
+      (net "Net-(E0-Pad2)"
+        (wire
+          (path B.Cu 2500
+            530000 -364600
+            551738 -365504
+            804072 -381947
+            805790 -382003
+            948341 -382003
+            1030000 -385400
+          )
+        )
+      )
+      (net "Net-(FAN0-Pad1)"
+        (wire
+          (path F.Cu 2500
+            1100000 -450000
+            1008030 -450000
+            948983 -509050
+            610000 -509050
+          )
+          (type protect)
+        )
+      )
+      (net "Net-(FAN0-Pad2)"
+        (wire
+          (path F.Cu 2500
+            1125000 -450000
+            1125000 -435000
+            1120000 -430000
+            1010000 -430000
+            960950 -479050
+            610000 -479050
+          )
+          (type protect)
+        )
+      )
+      (net "Net-(FAN1-Pad1)"
+        (wire
+          (path F.Cu 2500
+            610000 -536550
+            610000 -549050
+            624018 -563068
+            946932 -563068
+            1020000 -490000
+            1181750 -490000
+            1210000 -461750
+            1210000 -450000
+          )
+          (type protect)
+        )
+      )
+      (net "Net-(FAN1-Pad2)"
+        (wire
+          (path F.Cu 2500
+            610000 -566550
+            610000 -579050
+            619380 -569670
+            950330 -569670
+            1023740 -496263
+            1188740 -496263
+            1235000 -450000
+          )
+          (type protect)
+        )
+      )
+      (net "Net-(HEATER0-Pad1)"
+        (wire
+          (path B.Cu 10000
+            1090000 -640000
+            1072350 -622353
+            559475 -622353
+            559475 -599475
+            540000 -580000
+          )
+          (type protect)
+        )
+      )
+      (net "Net-(HEATER0-Pad2)"
+        (wire
+          (path B.Cu 2500
+            1140000 -640000
+            1122320 -640000
+          )
+          (type protect)
+        )
+        (wire
+          (path B.Cu 10000
+            1140000 -640000
+            1140000 -623647
+            1121690 -605341
+            585941 -605341
+            580000 -599400
+            580000 -550000
+            550000 -550000
+            541900 -541900
+            540000 -541900
+          )
+          (type protect)
+        )
+      )
+      (net "Net-(TEMP0-Pad1)"
+        (wire
+          (path B.Cu 2500
+            522586 -428528
+            522578 -428549
+            519863 -435867
+            518298 -440550
+            518247 -440860
+            518248 -500151
+            518247 -500152
+            518247 -547880
+            518244 -560113
+            518247 -560116
+            518247 -599602
+            518325 -599995
+            521097 -606753
+            530000 -630000
+          )
+        )
+        (via "Via[0-1]_600:400_um" 522586 -428528
+        )
+        (wire
+          (path F.Cu 2500
+            630829 -410000
+            610000 -410000
+          )
+          (type protect)
+        )
+        (wire
+          (path F.Cu 2500
+            1100000 -370000
+            1012750 -370000
+            972749 -410000
+            630829 -410000
+          )
+          (type protect)
+        )
+        (wire
+          (path F.Cu 2500
+            630829 -410000
+            615262 -412665
+            534833 -427050
+            533986 -427175
+            532307 -427370
+            530260 -427545
+            522586 -428528
+          )
+        )
+      )
+      (net "Net-(TEMP0-Pad2)"
+        (wire
+          (path B.Cu 2500
+            510800 -509663
+            510738 -545822
+            513789 -629281
+            513790 -629282
+            515721 -633843
+            518415 -639799
+            518669 -640268
+            529074 -654072
+            530000 -655400
+          )
+        )
+        (via "Via[0-1]_600:400_um" 510800 -509663
+        )
+        (wire
+          (path F.Cu 2500
+            660000 -440000
+            610000 -440000
+          )
+          (type protect)
+        )
+        (wire
+          (path F.Cu 2500
+            1125000 -370000
+            1125000 -395000
+            1120000 -400000
+            1007320 -400000
+            987320 -420000
+            730000 -420000
+            710000 -440000
+            660000 -440000
+          )
+          (type protect)
+        )
+        (wire
+          (path F.Cu 2500
+            660000 -440000
+            596761 -467447
+            526733 -495602
+            519959 -498524
+            519711 -498688
+            518758 -499641
+            518722 -499686
+            518241 -500334
+            510800 -509663
+          )
+        )
+      )
+      (net "Net-(TEMP1-Pad1)"
+        (wire
+          (path F.Cu 2500
+            1210000 -370000
+            1210000 -358250
+            1191750 -340000
+            680000 -340000
+            650000 -370000
+            610000 -370000
+          )
+          (type protect)
+        )
+      )
+      (net "Net-(TEMP1-Pad2)"
+        (wire
+          (path F.Cu 2500
+            1235000 -370000
+            1190000 -325000
+            675000 -325000
+            660000 -340000
+            610000 -340000
+          )
+          (type protect)
+        )
+      )
+      (net "Net-(HEATER1-Pad1)"
+        (wire
+          (path B.Cu 2500
+            1200000 -632500
+            1200000 -625000
+          )
+          (type protect)
+        )
+        (wire
+          (path B.Cu 2500
+            1200000 -640000
+            1200000 -632500
+          )
+          (type protect)
+        )
+        (wire
+          (path B.Cu 2500
+            1200000 -632500
+            1210000 -640000
+          )
+        )
+        (wire
+          (path B.Cu 10000
+            1200000 -625000
+            1150000 -575000
+            637216 -575000
+            570000 -507784
+            540000 -507784
+            540000 -430000
+          )
+          (type protect)
+        )
+      )
+      (net "Net-(HEATER1-Pad2)"
+        (wire
+          (path B.Cu 2500
+            1250000 -640000
+            1260000 -640000
+          )
+        )
+        (wire
+          (path B.Cu 10000
+            1250000 -640000
+            1243040 -640000
+            1161450 -558409
+            693504 -558409
+            540000 -404905
+            540000 -390000
+          )
+          (type protect)
+        )
+      )
+    )
+  )
+)
