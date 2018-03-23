@@ -4,19 +4,19 @@ use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <mechanical.scad>
 use <lib/utl.NEMA.scad>
 
-thickness = 6;
-rod = 8;
-bolt = 8;
+thickness = minimum_thickness-1;
+rod = z_rod_d;
+bolt = frame_bolts;
 
 mtol = 1;
 
 save_material = true;
 
-//z_axis_clamp();
+z_axis_clamp();
 //translate([-40,0,0]) z_axis_screw_clamp();
 
 
-print(true, thickener = false);
+//print(true, thickener = false);
 //z_axis_clamp_internal(endstop = true);
 
 //rotate([0,90,0]) endstop_thickener();
@@ -26,9 +26,9 @@ fastener_width=_height*3+bolt*2;
 rodt = rod + mtol/2;
 boltt = bolt+mtol;
 
-fins = thickness*2;
+fins = rod*1.5;
 
-lead_screw_clamp_height = externalZ - nema_length - nema_shaft - lead_screw_length - (profilewidth-_height)/2;
+lead_screw_clamp_height = externalZ - nema_length - nema_shaft - leadscrew_length - (profile_width-_height)/2;
 
 //nema17();
 
@@ -60,7 +60,7 @@ module z_axis_clamp_internal(endstop = false, print = true){
             translate([rodt/2,-3*thickness/2,0]) cube([fins,thickness,_height]);
             translate([rodt/2,1*thickness/2,0]) cube([fins,thickness,_height]);
             //pocket
-            cylinder_height = endstop?externalZ-z_home-profilewidth/2+_height/2-endstop_tolerance:_height;
+            cylinder_height = endstop?externalZ-z_home-profile_width/2+_height/2-endstop_tolerance:_height;
             difference(){
                 hull(){
                     cylinder(d=ext_d, h=cylinder_height );
@@ -81,11 +81,11 @@ module z_axis_clamp_internal(endstop = false, print = true){
         }
         //screw
         h=(thickness*2+rodt)*2;
-        translate([rodt/2+thickness,h/2,_height/2]) rotate([90,0,0]) cylinder(d=3+mtol, h=h);
+        translate([rodt/2+fins/2,h/2,_height/2]) rotate([90,0,0]) cylinder(d=3+mtol, h=h);
         
         //nut & head traps
-        translate([rodt/2+thickness,thickness,_height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
-        translate([rodt/2+thickness,-thickness,_height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
+        translate([rodt/2+fins/2,thickness,_height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3, clk=0.1);
+        translate([rodt/2+fins/2,-thickness,_height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
     }
     plate();
 }
@@ -102,7 +102,7 @@ translate([-offset-e,fastener_width/4+thickness/2+bolt/3,_height/2]) rotate([0,9
 
 module z_axis_screw_clamp(height=_height, pillow_thickness=3){
     plate(nema17_size(nema_length)[0]/2);
-    bearing = bearing_size(lead_screw_bearing);
+    bearing = bearing_size(leadscrew_bearing);
     bod = bearing[1];
     bh = bearing[2];
     height_diff = _height-height;

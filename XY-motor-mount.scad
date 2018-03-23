@@ -50,8 +50,8 @@ module XY_motor_mount_internal(top=false){
     tz_hole = top?3*nema_length/4:nema_length/4;
 
     difference(){
-        translate([0,0,tzz]) cube([profilewidth-acrylic_position,y_axis_slab_thickness(),(nema_length+minimum_thickness)/2]);
-        translate([profilewidth/2, 0, tz_hole]) rotate([-90,0,0]) cylinder(d=angle_fastener_bolts+mtol, h=15);
+        translate([0,0,tzz]) cube([profile_width-acrylic_position,y_axis_slab_thickness(),(nema_length+minimum_thickness)/2]);
+        translate([profile_width/2, 0, tz_hole]) rotate([-90,0,0]) cylinder(d=angle_fastener_bolts+mtol, h=15);
         if (top) pin(0.1);
     }
     if (!top) pin();
@@ -70,7 +70,7 @@ module plate(top=true, zeroz=false, thickness=minimum_thickness/2){
 
 module pin(tolerance=0){
     d=y_axis_slab_thickness()/2+tolerance;
-    translate([3*profilewidth/4-d, d, nema_length/2]) cylinder(d=d, h=10);
+    translate([3*profile_width/4-d, d, nema_length/2]) cylinder(d=d, h=10);
 }
 
 module XY_motor_mount_angle(top=true, zeroz=false, thickness=minimum_thickness/2){

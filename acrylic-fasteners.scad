@@ -1,29 +1,39 @@
 use <angle-fastener.scad>
 include <general-values.scad>
-use <alu-profile-40.scad>
+use <aluminium-profile.scad>
 
-module acrylic_angles_bottom(){
-    AngleFastener([3,35,20],profilewidth/2,8,profilewidth/2,4, stiffeners = 2);
-}
-
-module acrylic_angles(){
-    AngleFastener([3,profilewidth-acrylic_position,20],profilewidth/4,8,profilewidth/2,4, stiffeners = 2);
-}
-
-//rotate([0,90,0]) acrylic_angles_bottom();
-//rotate([0,90,0]) acrylic_clip();
-
-module profile(){
-    translate([0,0,-profilewidth+1]) rotate([0,90,0]) rotate(90) AluProfile40(80);
-}
 height = 30;
 width = 12;
 thickness = 3;
 
+preview();
+
+module preview(){
+    if (profile_width-acrylic_position > 15) acrylic_clip();
+    translate([50,50,0]) aluminium_cap(true);
+}
+
+module print(){
+    translate([30,0,0]) rotate([0,90,0]) acrylic_angles_bottom();
+    translate([-60,0,0]) rotate([0,90,0]) acrylic_clip();
+}
+
+module acrylic_angles_bottom(){
+    AngleFastener([3,35,20],profile_width/2,8,profile_width/2,4, stiffeners = 2);
+}
+
+module acrylic_angles(){
+    AngleFastener([3,profile_width-acrylic_position,20],profile_width/4,8,profile_width/2,4, stiffeners = 2);
+}
+
+module profile(){
+   # translate([0,0,0]) rotate([0,270,0]) rotate(90) aluminium_profile();
+}
+
 //profile();
 
 module acrylic_clip(){
-    scale([1,1.2,1]) difference() { translate([0,acrylic_position,0]){
+    scale([1,1.2,1]) difference() { translate([0,acrylic_position,0]) {
             cube([width,thickness,height]);
             hull(){
                     translate([0,0,height-2]) cube([width,thickness,2]);
@@ -41,13 +51,13 @@ module acrylic_clip(){
 
 //acrylic_clip();
 
-//translate([0,-profilewidth/2+0.5,-profilewidth-0.8]) rotate([90,0,0]) profile();
-//rotate([0,90,0]) translate([0,-profile_slot_width/2,0]) slot_cover(15, 14, 1.9);
+//translate([0,-profile_width/2+0.5,-profile_width-0.8]) rotate([90,0,0]) profile();
+//rotate([0,90,0]) translate([0,-custom_profile_slot_width/2,0]) slot_cover(15, 14, 1.9);
 
 //rotate([0,90,0]) slot_cover_ribbon();
-aluminium_cap(true);
 
-module slot_cover(length=10, width=profile_slot_width, thickness=profile_slot_thickness){
+
+module slot_cover(length=10, width=custom_profile_slot_width, thickness=custom_profile_slot_thickness){
     tolerance=-0.15;
     psw = width-tolerance;
     pst = thickness;

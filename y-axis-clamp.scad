@@ -30,11 +30,11 @@ nema = nema17_size(nema_length)[0];
 idler_shelf_t = belt_distance-idler_height+belt_width;
 
 //calc
-slab_width=max(bolt*4,bolt_min_dist*1.75,x_axis_clamp_height()/2+Yrods/2+idler_height+idler_shelf_t+idler_flange_thickness);
+slab_width=max(bolt*4,bolt_min_dist*1.75,x_axis_clamp_height()/2+y_rod_d/2+idler_height+idler_shelf_t+idler_flange_thickness);
 rodt = rod + mtol;
 boltt = bolt+mtol;
 ifcenter = center ? slab_width/2 : 0;
-bolt_Z = angle_height+profilewidth/2; //bolt position on slab
+bolt_Z = angle_height+profile_width/2; //bolt position on slab
 idler_hole_offset = idler_flange_diameter+2*mtol; //needs tolerance so that flange doesn't touch the angled part
 idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-slab_width+thickness,0];
 
@@ -52,7 +52,7 @@ idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-slab_width+thickness,0]
 y_axis_clamp_internal(with_idler=true, with_endstop=false);
 
 y_home =y_axis_clamp_y_min()+extruder_size()[1]+extruder_drive_thickness;
-y_total = reverse_secondary_axis?
+y_total = flip_secondary_axis?
     max(angle_height, endstop_height):
     y_home-angle_height;
 
@@ -88,13 +88,13 @@ module idler(){
         cylinder(minimum_thickness,d=idler_inner_diameter);
     }
     module transform(){
-        rotate([90,0,0]) translate([0,profilewidth/4,-idler_shelf_t]) children();
+        rotate([90,0,0]) translate([0,profile_width/4,-idler_shelf_t]) children();
     }
     
     
     translate(idler_offset) {
         difference(){
-            cube([idler_hole_offset,idler_shelf_t,profilewidth/2]);
+            cube([idler_hole_offset,idler_shelf_t,profile_width/2]);
             transform() hole();
             %transform() {
                 translate([0,0,idler_shelf_t]) cylinder(h=idler_height,d=idler_diameter);
@@ -103,7 +103,7 @@ module idler(){
         }
         transform() {
             difference () {
-                cylinder(idler_shelf_t,profilewidth/4,profilewidth/4);
+                cylinder(idler_shelf_t,profile_width/4,profile_width/4);
                 hole();
             }
         }
@@ -112,18 +112,18 @@ module idler(){
 }
 
 module belt_slot(){
-    x = -slab_thickness-rod/2-profilewidth; //where profilewidth is just a sufficiently big number
+    x = -slab_thickness-rod/2-profile_width; //where profile_width is just a sufficiently big number
     y = -slab_width+idler_shelf_t+belt_width*0.9+idler_flange_thickness;
-    z = profilewidth/4 + idler_diameter/2 - belt_thickness/2;
+    z = profile_width/4 + idler_diameter/2 - belt_thickness/2;
     
-    translate([x,y,z]) cube([profilewidth*2, belt_width*1.2, belt_thickness*2]);
+    translate([x,y,z]) cube([profile_width*2, belt_width*1.2, belt_thickness*2]);
 }
 
 module slab(angle=true, slab_height=slab_height, slab_width=slab_width, with_endstop=false){
     //angle
-    if (angle) translate([-profilewidth/3-rod/2-slab_thickness,-slab_width+thickness,0]) hull(){
-        translate([profilewidth/3,0,0]) cube([0.01,slab_width,thickness]);
-        translate([0,0,angle_height]) cube([profilewidth/3,slab_width,0.01]);
+    if (angle) translate([-profile_width/3-rod/2-slab_thickness,-slab_width+thickness,0]) hull(){
+        translate([profile_width/3,0,0]) cube([0.01,slab_width,thickness]);
+        translate([0,0,angle_height]) cube([profile_width/3,slab_width,0.01]);
     }
     
     translate([-slab_thickness-rod/2,center?-slab_width/2:-slab_width+thickness,0]) {

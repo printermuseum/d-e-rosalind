@@ -11,7 +11,7 @@ use <y-axis-clamp.scad>
 taper=tapered_angle_fastener_bolts?4.5:0;
 hole=tapered_angle_fastener_bolts?11:angle_fastener_bolts+mtol*2;
 slab_height = y_clamps_slab_height;
-mounting_plate_width=profilewidth-acrylic_position;
+mounting_plate_width=profile_width-acrylic_position;
 
 mx=-nema17_size(nema_length)[0]/2;
 my=nema17_size(nema_length)[0]/2;
@@ -74,15 +74,15 @@ module mounting_plate(top){
     difference(){
         cube([mounting_plate_width,y_axis_slab_thickness(),(nema_length+minimum_thickness)/2]);
         //hole
-        tz_hole = profilewidth/2;
-        if (!top) translate([profilewidth/2, 0, tz_hole]) rotate([-90,0,0]) cylinder(d=angle_fastener_bolts+mtol, h=15);
+        tz_hole = profile_width/2;
+        if (!top) translate([profile_width/2, 0, tz_hole]) rotate([-90,0,0]) cylinder(d=angle_fastener_bolts+mtol, h=15);
     }
     if (!top) pin();
 }
 
 module pin(tolerance=0){
     d=y_axis_slab_thickness()/2+tolerance;
-    translate([3*profilewidth/4-d, d, nema_length/2]) cylinder(d=d, h=15);
+    translate([3*profile_width/4-d, d, nema_length/2]) cylinder(d=d, h=15);
 }
 
 module XY_motor_mount_angle(top=true){

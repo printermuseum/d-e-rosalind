@@ -13,13 +13,13 @@ rigid = external>400?true:false;
 sthick = 6;
 thicker = 3;
 
-length = (external - profilewidth*2 - z_axis_clamp_x_mountpoint_offset()*2 - bed_size()[1])/2;
+length = (external - profile_width*2 - z_axis_clamp_x_mountpoint_offset()*2 - bed_size()[1])/2;
 
 echo(str("length: ",length));
 echo(str("Padding: ",length-_length));
 
-height = bedprofile;
-width = bedprofile*2;
+height = bed_profile;
+width = bed_profile*2;
 
 bolts = 5;
 
@@ -30,12 +30,12 @@ module print(screw_nut = false, endstop_adjuster = false){
 }
 
 module leadscrew_nut_clamp(){
-    translate([0,0,-bedprofile/2]) leadscrew_nut_clamp_internal();
+    translate([0,0,-bed_profile/2]) leadscrew_nut_clamp_internal();
 }
 
 module leadscrew_nut_clamp_internal(){
     half_nema = nema17_size(nema_length)[0]/2;
-    mv = [0,-(external-2*profilewidth-bed_size()[1]-nema17_size(nema_length)[0])/2,0];
+    mv = [0,-(external-2*profile_width-bed_size()[1]-nema17_size(nema_length)[0])/2,0];
     difference(){
         translate(mv) union() {
             rounded_corner(length);

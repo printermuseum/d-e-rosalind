@@ -13,17 +13,17 @@ rigid = external>400?true:false;
 sthick = 6;
 thicker = 3;
 
-_length = LM8UUsize()[1]/2+sthick+thicker;
+_length = bearing_size(z_linear_bearing)[1]/2+sthick+thicker;
 
-minimum_length = (external - profilewidth*2 - z_axis_clamp_x_mountpoint_offset()*2 - bed_size()[1])/2;
+minimum_length = (external - profile_width*2 - z_axis_clamp_x_mountpoint_offset()*2 - bed_size()[1])/2;
 
 length = _length < minimum_length ? minimum_length : _length;
 
 echo(str("length: ",length));
 echo(str("Padding: ",length-_length));
 
-height = bedprofile;
-width = bedprofile*2;
+height = bed_profile;
+width = bed_profile*2;
 
 bolts = 5;
 
@@ -100,7 +100,7 @@ module back(){
             translate([-width/2,-length,0]) cube([width,length,height]);
             if (rigid){
                 //extra part
-                translate([-width/2,-length-bedprofile,0]) cube([width,bedprofile,height/2]);
+                translate([-width/2,-length-bed_profile,0]) cube([width,bed_profile,height/2]);
             }
         }
         hole();

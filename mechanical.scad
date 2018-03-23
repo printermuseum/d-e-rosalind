@@ -9,7 +9,7 @@ module LM8UU(tolerance=0){
     cylinder(d=14+tolerance, h=24);
 }
 
-function LM8UUsize() = [14, 14, 24];
+// function LM8UUsize() = [14, 14, 24];
 
 //627ZZ(true);
 
@@ -83,6 +83,7 @@ bearings = [
     ["623", [3, 10, 4] ],
     ["LM10UU", [10, 20, 22.5] ],
     ["LM10LUU", [10, 20, 55] ],
+    ["LM8UU", [14, 14, 24] ],
 ];
 
 module coupler(from=5,to=8){

@@ -17,7 +17,7 @@ translate() frame_mount();
 module frame_mount()
 {
     epsilon = 0.01;
-    filler = (extruder_nema_length-(profilewidth-acrylic_position));
+    filler = (extruder_nema_length-(profile_width-acrylic_position));
     nema17_width = nema17_size(nema_length)[0];
     nema17_hole_offsets = [
         [-15.5, -15.5, 1.5],
@@ -41,7 +41,7 @@ module frame_mount()
     
     
 	// settings
-	width = profilewidth;
+	width = profile_width;
 	length = extruder_drive_mount_plate_length;
     //this filler makes sure that the motor stays inside the chamber;
 	height = plate_thickness+filler;
@@ -70,4 +70,4 @@ module frame_mount()
 }
 function extruder_drive_size() = [nema17_size(nema_length)[0],extruder_drive_mount_plate_length(), 151.006];
 
-function extruder_drive_mount_plate_length() = (external/2-profilewidth)-FrameAngleFastenerLength-bed_size()[0]/3-z_axis_clamp_size()[1]/2;
+function extruder_drive_mount_plate_length() = (external/2-profile_width)-frame_angle_fastener_side-bed_size()[0]/3-z_axis_clamp_size()[1]/2;

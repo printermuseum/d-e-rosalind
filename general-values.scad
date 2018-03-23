@@ -1,70 +1,119 @@
-external=522;
-externalZ = 500;
-profilewidth=40;
-bedprofile=20;
-profile_slot_width=8.4;
+// all length measurements in millimeters
 
-bed_platform_length = 280; //length or "auto"
-bed_platform_width = 401; //length or "auto"
+// external X and Y dimensions
+external=400;
+// external Z dimensions
+externalZ = 400;
 
-heated_bed_width = 213;
+// size of aluminum profile section
+profile_width=20;
+
+// choose frame aluminum profile section
+// leave empty for classic T-Slot or provide
+// dxf file of section.
+// 
+// custom_profile="lib/alu_section_40.dxf"; 
+
+// T-Slots available 20x20, 40x40
+custom_profile=""; 
+custom_profile_slot_width=8.4;
+custom_profile_slot_thickness = 3.65;
+
+// size of T-Slot for the bed platform
+bed_profile=20;
+
+// size of the bed platform
+bed_platform_length = "200"; //length or "auto"
+bed_platform_width = "250"; //length or "auto"
+
+// size of the heated bed
+heated_bed_width = 214;
 heated_bed_length = 214;
 heated_bed_thickness = 3;
 
-bed=300;
-
-//FIXME: when true the belts are not visualized correctly on
+// Turn the x-carriage around. Unsupported
+// FIXME: when true the belts are not visualized correctly on
 flip_secondary_axis=false; 
-extruder_drive = "geared"; //geared or direct
 
-reverse_secondary_axis=flip_secondary_axis;
+// extruder drive type, geared or direct. 
+// not to be confused with bowden or direct feed
+extruder_drive = "direct"; //geared or direct
 
-smallAngleFastenerHeight = 40;
-bigAngleFastenerThickness = 2.5;
-FrameAngleFastenerLength = 50; 
+// frame angle fastener properties
+small_angle_fastener_height = 40;
+angle_fastener_thickness = 2.5;
+frame_angle_fastener_side = 30; 
 
-clamp_thickness = 6;
+// DELETE: clamp_thickness = 6;
 
-Yrods = 10;
-Xrods = 10;
-Zrods = 8;
+// smooth rod diameter
+y_rod_d = 8;
+x_rod_d = 8;
+z_rod_d = 8;
 
+// Length of nema motors used
 nema_length = 48;
 extruder_nema_length = nema_length;
 
-acrylic_position = profilewidth/4;
+// thickness of acrylic sheet enclosure
 acrylic_thickness = 3;
+
+// distance of acrylic sheet enclosure from
+// the outer face of the aluminum
+// towards the center of the cube.
+
+// for example if you intend to fix the
+// acrylic inside the slot, this should be
+// equal to profile_width/2+acrylic_thickness/2
+acrylic_position = profile_width/2+acrylic_thickness/2;
 
 mtol=0.5; //bolt tolerance (big)
 ctol=0.2; //clamp tolerance (small)
 
-minimum_thickness = 7;
+// minimum thickness of any part. 
+// 6 makes for a very solid printed machine
+minimum_thickness = 4;
 
-frame_bolts = 8;
+// diameter of bolts used to fasten parts on the frame
+frame_bolts = 5;
+
+// diameter of bolts used to fasten parts on the bed platform
 bed_screws = 3;
 
+// countersunk bolts for the frame angle fasteners
 tapered_angle_fastener_bolts = true;
+
+// frame angle bolt diameter. Defaults to frame bolt diameter
 angle_fastener_bolts = frame_bolts;
 
+// diameter of protruding part of
+// motor (around the shaft)
 motor_shaft_hole = 24;
+
+// motor shaft length
 nema_shaft = 21; //22
 
+// leadscrew sizes
 leadscrew = [8,8,400];
 leadscrew_nut_d = 22;
 leadscrew_nut_h = 15;
 leadscrew_nut_flange_thickness = 4;
 leadscrew_nut_shaft_depth = 9;
 leadscrew_nut_shaft_d = 10.2;
+leadscrew_bearing = "688";
+leadscrew_length = 350; //FIXME auto
 
-y_linear_bearing = "LM10UU";
+// linear bearings 
+// FIXME bronze bushings
+y_linear_bearing = "LM8UU";
+z_linear_bearing = "LM8UU";
 
-lead_screw_bearing = "688";
-lead_screw_length = 400;
-
+// modular x_carriage pcb slot
 x_carriage_pcb_width = 60;
 x_carriage_pcb_height = 40;
 x_carriage_pcb_thickness = 6;
 
+// belt idlers and bearings
 y_carriage_bearing = "623";
 idler_bearing = "608"; //deprecated
 idler_diameter =  12;
@@ -73,25 +122,28 @@ idler_inner_diameter = 3;
 idler_flange_diameter = 16;
 idler_flange_thickness = 1;
 
-//motor_cogged_wheel_solid_part_thickness 
+// motor cogged wheel solid part thickness 
 mcwspt = 5;
 
-//motor cogged wheel teeth offset
+// motor cogged wheel teeth offset
 teeth_offset = 14;
 
+// belt sizes
 belt_width = 6;
 belt_thickness = 1.36;
 belt_pitch = 2;
 
+// bronze bushings 
 bushings_d = 11.95;
 bushings_h = 9.64;
 
+// bolt size for modular x carriage
 modular_x_bolt = 8;
 
+// tensioner thickness and tightening bolt size
 tensioner_thickness = 8;
 tensioner_screw = 3;
 
-profile_slot_thickness = 3.65;
 //how much does the extruder protrude below the x-carriage?
 extruder_offset = 25;
 
@@ -99,16 +151,18 @@ extruder_offset = 25;
 endstop_height = 16.2;
 endstop_width = 40;
 endstop_thickness = 7.5;
+
 //how much is the switch off center?
 endstop_offset = 10;
 makerbot_endstop = true;
+
 //how much tolerance to leave for the z endstop adjuster screw
 endstop_tolerance = 10;
 
 //bed assembly thickness
 insulation_thickness = 3; //set to 0 if insulation does not protrude from the bed frame
-glass_thickness = 3; //set to 0 if no glass
-heated_bed_pcb_thickness = 2;
+glass_thickness = 2; //set to 0 if no glass
+heated_bed_pcb_thickness = 3;
 bed_assembly_thickness = insulation_thickness + glass_thickness + heated_bed_pcb_thickness;
 
 // drive gear
@@ -118,14 +172,15 @@ drive_gear_hobbed_offset = 3.2;
 drive_gear_length = 13;
 drive_gear_tooth_depth = 0.2;
 
-//globals
-y_clamps_angle_height = profilewidth/2;
-y_clamps_slab_height = profilewidth/2+acrylic_position+y_clamps_angle_height;
-x_carriage_rod_distance = 2*Yrods+4*minimum_thickness+Xrods;
+//globals - do not edit
+y_clamps_angle_height = profile_width/2;
+y_clamps_slab_height = profile_width/2+acrylic_position+y_clamps_angle_height;
+x_carriage_rod_distance = 2*y_rod_d+4*minimum_thickness+x_rod_d;
 echo(str("x_carriage_rod_distance = ", x_carriage_rod_distance ));
 belt_distance = minimum_thickness;
 
 extruder_drive_thickness = minimum_thickness + drive_gear_length - drive_gear_hobbed_offset - 0.5;
 
+//openscad tolerances
 e=0.01;
 2e=2*e;

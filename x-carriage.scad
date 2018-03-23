@@ -15,8 +15,8 @@ onepiece = false;
 lmu = true;
 tensioner_block_cap_thickness = 3;
 
-_wwide = Xrods+2*sthick-screws;
-_w = onepiece?Xrods+sthick-screws:_wwide;
+_wwide = x_rod_d+2*sthick-screws;
+_w = onepiece?x_rod_d+sthick-screws:_wwide;
 
 width = ceil(_w/5)*5+screws; //round to nearest 5mm so that screws don't protrude
 echo(str("Width: ",width));

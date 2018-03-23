@@ -68,9 +68,9 @@ filament_offset = [
 ];
 
 //how much offset is needed in order for the motor to stay inside the chamber
-filler = (extruder_nema_length-(profilewidth-acrylic_position));
+filler = (extruder_nema_length-(profile_width-acrylic_position));
 
-extruder_drive_mount_plate_length = (external/2-profilewidth)-FrameAngleFastenerLength-bed_size()[0]/3-z_axis_clamp_size()[1]/2;
+extruder_drive_mount_plate_length = (external/2-profile_width)-frame_angle_fastener_side-bed_size()[0]/3-z_axis_clamp_size()[1]/2;
 
 // helper function to render a rounded slot
 module rounded_slot(r = 1, h = 1, l = 0, center = false)
@@ -127,7 +127,7 @@ module nema17_mount()
 module frame_mount()
 {
 	// settings
-	width = profilewidth;
+	width = profile_width;
 	length = extruder_drive_mount_plate_length;
     //this filler makes sure that the motor stays inside the chamber;
 	height = base_height+filler;

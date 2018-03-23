@@ -6,10 +6,11 @@ use <extruder.scad>
 
 //y_carriage_block_height = bearing_size(y_linear_bearing)[1] + 5 * ceil(minimum_thickness/2);
 
-YClampOffset = (max(nema_length+1/3*profilewidth+x_axis_clamp_height()/2+10,profilewidth+smallAngleFastenerHeight));
+//FIXME: refactor small_angle_fastener_height out.
+YClampOffset = (max(nema_length+1/3*profile_width+x_axis_clamp_height()/2+10,profile_width+small_angle_fastener_height));
 
 y_min = y_axis_clamp_y_min()+x_carriage_size()[1]/2+extruder_size()[1]+extruder_drive_thickness;
-y_max = external - 2*profilewidth - y_axis_clamp_y_min() - max(y_axis_clamp_y_min(), endstop_height) - x_axis_clamp_y_offset();
+y_max = external - 2*profile_width - y_axis_clamp_y_min() - max(y_axis_clamp_y_min(), endstop_height) - x_axis_clamp_y_offset();
 
 echo("aaa",-y_axis_clamp_y_min() - max(y_axis_clamp_y_min(), endstop_height));
 
@@ -18,7 +19,7 @@ y_home = flip_secondary_axis?y_max:y_min;
 x_home = x_axis_clamp_size()[1]/2+x_carriage_size()[0]/2; //this starts from the center of the Y rods
 
 
-//y_max = external - profilewidth - y_min;
+//y_max = external - profile_width - y_min;
 
 //echo(extruder_drive_size());
 
@@ -27,4 +28,4 @@ echo(str("Y home = ", y_home));
 
 
 //unused
-//bottom_Y_rail_Z = external-YClampOffset-x_carriage_rod_distance/2-bedprofile/2;
+//bottom_Y_rail_Z = external-YClampOffset-x_carriage_rod_distance/2-bed_profile/2;

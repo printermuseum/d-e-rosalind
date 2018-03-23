@@ -63,7 +63,7 @@ module print(side="left", clamp=true, body=true){
     }
 }
 //preview
-module x_axis_clamp(original_coords=false, side="left", position = (external-2*profilewidth)/2){
+module x_axis_clamp(original_coords=false, side="left", position = (external-2*profile_width)/2){
     mi = side=="left"?[1,0,0]:[0,0,0];
     trans2 = side=="left"?[-lpw,0,0]:[0,0,0];
     trans = original_coords?[0,0,0]:[lpw/2,alurodY,0];
@@ -86,7 +86,7 @@ module idler_shelves(){
     }
 }
 
-module body(side="left", position = (external-2*profilewidth)/2){
+module body(side="left", position = (external-2*profile_width)/2){
     x = x_axis_clamp_idler_center()[0];
     notchY = x_axis_clamp_idler_center()[1];
     sig = side=="right"?1:-1;
@@ -119,7 +119,7 @@ module body(side="left", position = (external-2*profilewidth)/2){
                 translate([0,0,-bearingHeight]) bearing(name="623", flanged=1);
             }
         }
-        position=side=="left"?position:external-2*profilewidth-position;
+        position=side=="left"?position:external-2*profile_width-position;
         //belt
         belt_length = position-x_carriage_size()[0]/2+lpw/2;
         translate([0,bearingOD/2+belt_thickness,-(belt_width+1)]){
