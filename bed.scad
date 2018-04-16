@@ -2,7 +2,7 @@ include <lib/Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
 include <general-values.scad>
 use <bed-clamps.scad>
 use <leadscrew-nut-clamp.scad>
-use <z-axis-clamp-and-leadscrew-pillow-block.scad>
+use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 
@@ -22,8 +22,6 @@ if (bed_platform_width<autoy) echo("Warning: build platform too small");
 bed_level_slack = 12;
 screw3_angle_center = 10; //the distance from the center of the hole to the edge of the aluminum extrusion for the angle that holds the bed on the right.
 
-
-
 //print_support_beams();
  bed();
 
@@ -41,13 +39,12 @@ module bed(assembly_on_top = true){
     echo(str("Bed wood size (",assy,"): ", l,"x",w));
     
     translate([0,0,-bed_profile/2]){
-        xprofile(true); mirror([0,1,0]) xprofile();
+        xprofile(true); 
+        if (bed_platform_supports==2) mirror([0,1,0]) xprofile();
         yprofile(); mirror() yprofile();
     }
     
-    
     x_offset = (l - heated_bed_length)/2 - bed_profile - screw3_angle_center;
-    
     
     color("LightGrey") translate([x_offset,0,heated_bed_thickness/2+bed_level_slack]) cube([heated_bed_length,heated_bed_width,heated_bed_thickness], center=true);
     
@@ -69,9 +66,9 @@ module yprofile() {
 
 module xclamps(endstop_adjuster=false) {
     inner_clamp = bed_clamps_size()[1]-bed_clamps_size_outer();
-    translate([lx/3,disty/2+inner_clamp,-bed_clamps_size()[2]/2]) bed_clamps(endstop_adjuster);
+    translate([lx/3,-disty/2-inner_clamp,-bed_clamps_size()[2]/2]) mirror([0,1,0]) bed_clamps(endstop_adjuster);
     internal = external - profile_width*2;
-    translate([0,internal/2-nema17_size(nema_length)[0]/2,0]) leadscrew_nut_clamp();
+    translate([0,-internal/2+nema17_size(nema_length)[0]/2,0]) mirror([0,1,0]) leadscrew_nut_clamp();
 }
 
 module yclamps() {

@@ -13,7 +13,7 @@
 include <general-values.scad>
 use <mechanical.scad>
 use <bed.scad>
-use <z-axis-clamp-and-leadscrew-pillow-block.scad>
+use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
 
 /*

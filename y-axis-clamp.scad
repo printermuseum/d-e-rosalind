@@ -18,7 +18,7 @@ bolt = 8;
 mtol = 1; //hole tolerance
 height = 30;
 center = false;
-thickness = clamp_thickness;
+thickness = minimum_thickness;
 slab_thickness = 10;
 
 support2 = two_parts?false:support;

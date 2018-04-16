@@ -23,8 +23,12 @@ custom_profile_slot_thickness = 3.65;
 bed_profile=20;
 
 // size of the bed platform
-bed_platform_length = "200"; //length or "auto"
-bed_platform_width = "250"; //length or "auto"
+bed_platform_length = 200; //length or "auto"
+bed_platform_width = 250; //length or "auto"
+
+// cantilever or supported at both ends?
+// (also controls number of z motors)
+bed_platform_supports = 1; //one or two supported
 
 // size of the heated bed
 heated_bed_width = 214;
@@ -43,8 +47,6 @@ extruder_drive = "direct"; //geared or direct
 small_angle_fastener_height = 40;
 angle_fastener_thickness = 2.5;
 frame_angle_fastener_side = 30; 
-
-// DELETE: clamp_thickness = 6;
 
 // smooth rod diameter
 y_rod_d = 8;

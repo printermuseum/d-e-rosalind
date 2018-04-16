@@ -23,7 +23,7 @@
 use <aluminium-profile.scad>
 use <angle-fastener.scad>
 use <x-axis-clamp.scad>
-use <z-axis-clamp-and-leadscrew-pillow-block.scad>
+use <z-axis-clamp.scad>
 include <lib/PRZutility.scad>
 use <lib/utl.NEMA.scad>
 use <bed.scad>
@@ -52,7 +52,7 @@ half_nema = nema17_size(nema_length)[0]/2;
 
 // Z motor
 translate([external/2,half_nema+profile_width,0]) Zmotor();
-translate([external/2,-half_nema+profile_width+internal,0]) mirror([0,1,0]) Zmotor();
+if (bed_platform_supports==2) translate([external/2,-half_nema+profile_width+internal,0]) mirror([0,1,0]) Zmotor();
 
 //powerbrick
 translate([profile_width,profile_width+nema_length,0]) cube([240,130,50]);
@@ -211,9 +211,9 @@ module zclamps(){
 
 module zclampslevel(rods=false, endstop=false){
     translate([external/2,0,0]){
-        zclampsaxis(rods);
-        translate([0,external,0]) mirror([0,1,0]){
-           zclampsaxis(rods,endstop); 
+        zclampsaxis(rods, endstop);
+        if (bed_platform_supports==2) translate([0,external,0]) mirror([0,1,0]){
+           zclampsaxis(rods); 
         }
     }
 }

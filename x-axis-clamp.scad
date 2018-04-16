@@ -82,7 +82,7 @@ module idler_shelves(){
     shelves_w = idler_flange_diameter;
     translate([lpw-shelves_w,0,-lph/2+0.5-shelves_h]) {
         cube([shelves_w/2, 10, shelves_h]);
-        cube([shelves_w, lpl-clamp_width+clamp_thickness/2, shelves_h-idler_height-1]);
+        cube([shelves_w, lpl-clamp_width+minimum_thickness/2, shelves_h-idler_height-1]);
     }
 }
 
@@ -181,7 +181,7 @@ module half(print = false){
             rotate([0,0,90]) nutcatch_sidecut("M3", l=10, clh=0.2, clsl=0.2);
         }
         
-        translate([lpw/2,0,lmuZ]) rotate([-90,0,0]) LM10LUU();
+        translate([lpw/2,0,lmuZ]) rotate([-90,0,0]) cylinder(d=bearing_size("LM8UU")[1], h=lpl);
         
         translate([0,0,lmuHeight/2+sthick]) clamp_screws();
         
@@ -192,7 +192,7 @@ module half(print = false){
         x_rails_positioned(rail_tolerance);
         
     }
-    if (!print) translate([lpw/2,-e,lmuZ]) rotate([-90,0,0]) LM10LUU();
+    if (!print) translate([lpw/2,-e,lmuZ]) rotate([-90,0,0]) bearing(name="LM8UU");
 }
 
 module x_rails_positioned(rail_tolerance=0, side){

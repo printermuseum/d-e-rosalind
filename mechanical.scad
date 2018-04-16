@@ -1,4 +1,4 @@
-use <lib/functions.scad>
+include <lib/functions.scad>
 include <general-values.scad>
 
 module LM10LUU(tolerance=0, length=55){
@@ -83,7 +83,7 @@ bearings = [
     ["623", [3, 10, 4] ],
     ["LM10UU", [10, 20, 22.5] ],
     ["LM10LUU", [10, 20, 55] ],
-    ["LM8UU", [14, 14, 24] ],
+    ["LM8UU", [8, 14, 24] ],
 ];
 
 module coupler(from=5,to=8){

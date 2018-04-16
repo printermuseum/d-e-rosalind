@@ -4,36 +4,29 @@ use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <mechanical.scad>
 use <lib/utl.NEMA.scad>
 
+// options
+save_material = true;
+
+// start
+// z_axis_clamp();
+z_axis_screw_clamp();
+
+//print(true, thickener = false);
+//print_leadscrew_clamp(height=lead_screw_clamp_height, pillow_thickness=3);
+
+//translate([-40,0,0]) z_axis_screw_clamp();
+//z_axis_clamp_internal(endstop = true);
+//rotate([0,90,0]) endstop_thickener();
+
 thickness = minimum_thickness-1;
 rod = z_rod_d;
 bolt = frame_bolts;
-
-mtol = 1;
-
-save_material = true;
-
-z_axis_clamp();
-//translate([-40,0,0]) z_axis_screw_clamp();
-
-
-//print(true, thickener = false);
-//z_axis_clamp_internal(endstop = true);
-
-//rotate([0,90,0]) endstop_thickener();
-
 _height = bolt+8;
 fastener_width=_height*3+bolt*2;
 rodt = rod + mtol/2;
 boltt = bolt+mtol;
-
 fins = rod*1.5;
-
 lead_screw_clamp_height = externalZ - nema_length - nema_shaft - leadscrew_length - (profile_width-_height)/2;
-
-//nema17();
-
-//print_leadscrew_clamp(height=lead_screw_clamp_height, pillow_thickness=3);
-
 
 module print(endstop = false, thickener = true){
     rotate ([0,-90,0]) translate([thickness+rodt/2,0,0]) z_axis_clamp(endstop, print = true);
@@ -47,9 +40,6 @@ module print_leadscrew_clamp(height, pillow_thickness){
 module z_axis_clamp(endstop = false, print = true){
     z_axis_clamp_internal(endstop, print = print);
 }
-
-function z_axis_clamp_size() = [thickness+rodt+fins,fastener_width,_height];
-function z_axis_clamp_x_mountpoint_offset() = rodt/2+thickness;
 
 module z_axis_clamp_internal(endstop = false, print = true){
     ext_d = (rodt+thickness*2);
@@ -67,7 +57,7 @@ module z_axis_clamp_internal(endstop = false, print = true){
                     if (endstop) translate([-ext_d/2,-ext_d/2,0]) cube([thickness,ext_d,cylinder_height]);
                 }
                 cylinder(d=rodt, h=cylinder_height);
-                translate([0,-thickness/2,0]) cube([thickness*2,thickness,cylinder_height]);
+                translate([0,-thickness/2,0]) cube([thickness*10,thickness,cylinder_height]);
             }
             if (endstop){
                 translate([-ext_d/2,endstop_width/2+endstop_offset,cylinder_height-endstop_height]) {
@@ -101,7 +91,8 @@ translate([-offset-e,fastener_width/4+thickness/2+bolt/3,_height/2]) rotate([0,9
 }
 
 module z_axis_screw_clamp(height=_height, pillow_thickness=3){
-    plate(nema17_size(nema_length)[0]/2);
+    distance = nema17_size(nema_length)[0]/2; //distance from plate face to center of leadscrew
+    plate(distance);
     bearing = bearing_size(leadscrew_bearing);
     bod = bearing[1];
     bh = bearing[2];
@@ -109,7 +100,8 @@ module z_axis_screw_clamp(height=_height, pillow_thickness=3){
     translate([0,0,height_diff]) difference(){
         union(){
             cylinder(d=bod+pillow_thickness,h=height);
-            translate([-bod/2,0,_height/2-height_diff]) cube([bod, bod+pillow_thickness, _height], center=true);
+            translate([-distance,-(bod+pillow_thickness)/2,0]) cube([distance, bod+pillow_thickness, _height]);
+            // translate([-bod/2,0,_height/2-height_diff]) cube([bod, bod+pillow_thickness, _height], center=true);
         }
         cylinder(d=bod+0.5,h=save_material?height:bh);
     }
@@ -130,3 +122,7 @@ module endstop_thickener(){
     }
 }
 
+// functions
+
+function z_axis_clamp_size() = [thickness+rodt+fins,fastener_width,_height];
+function z_axis_clamp_x_mountpoint_offset() = rodt/2+thickness;

@@ -1,6 +1,6 @@
 include <general-values.scad>
 use <bed.scad>
-use <z-axis-clamp-and-leadscrew-pillow-block.scad>
+use <z-axis-clamp.scad>
 
 use <XY-motor-mount.scad>
 use <lib/utl.NEMA.scad>
