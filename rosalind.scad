@@ -150,7 +150,7 @@ module motors(){ //translate([profile_width*1.5+angle_fastener_thickness,interna
 }
 
 module acrylic_and_angles(){
-    translate([profile_width,acrylic_position,internal]) rotate([0,0,0]) mirror() AngleFastener([3,profile_width-acrylic_position,20],profile_width/4,8,4, stiffeners = 2);
+    translate([profile_width,acrylic_position,internal]) rotate([0,0,0]) mirror() angle_fastener([3,profile_width-acrylic_position,20],profile_width/4,8,4, stiffeners = 2);
 }
 
 
@@ -238,15 +238,15 @@ module XYframe(){
     translate([externalZ-profile_width,0,0]) aluminium_profile(external-2*profile_width);
     
     //angles
-    // rotate([0,90,0]) translate([external/2-profile_width,profile_width,0]) AngleFastener([2.5,50,36],33,8);
+    // rotate([0,90,0]) translate([external/2-profile_width,profile_width,0]) angle_fastener([2.5,50,36],33,8);
 }
 
 module XYangles(){
     l = frame_angle_fastener_side;
-    rotate([0,0,-90]) translate([-profile_width,profile_width,0]) AngleFastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
-    rotate([0,0,90]) translate([external-profile_width,profile_width-external,0]) AngleFastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
-    rotate([0,0,180]) translate([-profile_width,profile_width-external,0]) AngleFastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
-    rotate([0,0,0]) translate([external-profile_width,profile_width,0]) AngleFastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,-90]) translate([-profile_width,profile_width,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,90]) translate([external-profile_width,profile_width-external,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,180]) translate([-profile_width,profile_width-external,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,0]) translate([external-profile_width,profile_width,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
 }
 
 module YAxisClampP(rotY=0,rotZ,idler = false, endstop = false){

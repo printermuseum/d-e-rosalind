@@ -5,6 +5,8 @@ use <leadscrew-nut-clamp.scad>
 use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
+use <angle-fastener.scad>
+use <aluminium-profile.scad>
 
 //This is the max Y dimension when the constraining factor are the Z rails, which probably never is
 //autoy=external-2*profile_width-2*z_axis_clamp_x_mountpoint_offset()-bed_clamps_size()[1];
@@ -15,7 +17,8 @@ autoy=external-2*profile_width-nema17_size(nema_length)[0]-leadscrew_nut_d;
 lx=bed_platform_length=="auto"?external-2*(45+5):bed_platform_length;
 ly=bed_platform_width=="auto"?autoy:bed_platform_width;
 
-disty=min(autoy,bed_platform_width);
+half_nema=nema17_size(nema_length)[0]/2;
+disty=bed_platform_supports==2?min(autoy,bed_platform_width):external-profile_width-nema17_size()[0]-bed_profile-leadscrew[0]*2;
 
 if (bed_platform_width<autoy) echo("Warning: build platform too small");
 
@@ -23,9 +26,22 @@ bed_level_slack = 12;
 screw3_angle_center = 10; //the distance from the center of the hole to the edge of the aluminum extrusion for the angle that holds the bed on the right.
 
 //print_support_beams();
- bed();
+bed();
+// print_bed_clamps();
 
+/** 
+ *
+ *
+ */
 function bed_x_clamps_offset() = lx/3;
+
+// module print_bed_clamps(){
+//     difference() {
+//         union(){ xclamps(); mirror() xclamps(endstop_adjuster);}
+//         yprofile();
+//         mirror() yprofile();
+//     }
+// }
 
 module print_support_beams(){
     support_beam();
@@ -46,27 +62,35 @@ module bed(assembly_on_top = true){
     
     x_offset = (l - heated_bed_length)/2 - bed_profile - screw3_angle_center;
     
-    color("LightGrey") translate([x_offset,0,heated_bed_thickness/2+bed_level_slack]) cube([heated_bed_length,heated_bed_width,heated_bed_thickness], center=true);
+    color("LightGrey") translate([0,0,heated_bed_thickness/2+bed_level_slack]) cube([heated_bed_length,heated_bed_width,heated_bed_thickness], center=true);
     
-    support_beam();
-//    translate([-120,0,0]) rotate([0,0,180]) support_beam();
-    mirror([0,1,0]) support_beam();
+    if (bed_platform_length>250 || bed_platform_width>250) {
+        support_beam();
+        mirror([0,1,0]) support_beam();
+    }
     
 //    color("peru") translate([0,0,assembly_on_top?bed_assembly_thickness/2:-bed_profile/2]) cube([l,w,bed_assembly_thickness], center=true);
 }
 
 module xprofile(endstop_adjuster=false) { 
-    color("silver") translate([0,-disty/2+bed_profile/2,0]) rotate([0,90,0]) 2020Profile(lx); 
+    module bed_angle_fasterer(){
+        translate([(lx-2*bed_profile)/2,bed_profile/2,-bed_profile/2])
+            angle_fastener(size=[2.5,1.5*profile_width,profile_width],hole_position=1.5*profile_width);
+    }
+    translate([0,-disty/2+bed_profile/2,0]){
+        rotate([0,90,0]) color("silver") bed_profile(lx-2*bed_profile); 
+        bed_angle_fasterer(); mirror() bed_angle_fasterer();
+    }
     xclamps(); mirror() xclamps(endstop_adjuster);
 }
 module yprofile() {
-    color("silver") translate([-lx/2-bed_profile/2,0,0]) rotate([0,90,90]) 2020Profile(ly); 
+    color("silver") translate([(lx-bed_profile)/2,ly/2-disty/2-bed_clamps_size_back()[1],0]) rotate([0,90,90]) 2020Profile(ly); 
 //    yclamps(); mirror([0,1,0]) yclamps();
 }
 
 module xclamps(endstop_adjuster=false) {
     inner_clamp = bed_clamps_size()[1]-bed_clamps_size_outer();
-    translate([lx/3,-disty/2-inner_clamp,-bed_clamps_size()[2]/2]) mirror([0,1,0]) bed_clamps(endstop_adjuster);
+    translate([lx/2-bed_clamps_size()[0],-disty/2-inner_clamp,-bed_clamps_size()[2]/2]) mirror([0,1,0]) bed_clamps(endstop_adjuster);
     internal = external - profile_width*2;
     translate([0,-internal/2+nema17_size(nema_length)[0]/2,0]) mirror([0,1,0]) leadscrew_nut_clamp();
 }
@@ -126,4 +150,4 @@ module support_beam() {
 }
 
 
-    function bed_size() = [lx,disty,0];
+function bed_size() = [lx,disty,0];

@@ -4,6 +4,7 @@ use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <x-carriage.scad>
 use <lib/functions.scad>
 use <belt.scad>
+use <y-axis-clamp.scad>
 
 
 mtol = 1; //bolt tolerance
@@ -24,8 +25,7 @@ clamp_screws = 3;
 lmuPos = 20;
 lmuHeight = bearing_size(y_linear_bearing)[1];
 
-alu_rod_d = 10;
-alu_rod_dist = x_carriage_rod_distance;
+x_rod_dist = x_carriage_rod_distance;
 
 lmuZ = 0;
 bearing2Z = sthick+mtol+bearingHeight+mtol+sthick+mtol;
@@ -38,15 +38,15 @@ lph = lmuHeight+5*sthick; //violating the thickness rule so that the belt stays 
 
 //I could have just made it equal in height with the clamp (lmuHeight+5*sthick) but this way assembly is easier (there's a slot so you don't need to hold the linear bearing while you screw the clamp
 
-alurodY = lpl-alu_rod_d-sthick;
+alurodY = lpl-x_rod_d-sthick;
 
-bottom = alurodZ-alu_rod_d-alu_rod_dist;
+bottom = alurodZ-x_rod_d-x_rod_dist;
 
 clamp_slot_height = 2;
 clamp_bolts = 3; //M3
 clamp_bolt_head = 5.5; //M3
 
-clamp_width = lpl-alurodY+alu_rod_d/2+sthick;
+clamp_width = lpl-alurodY+x_rod_d/2+sthick;
 
 //print(side="left", clamp=true);
 //translate([100,0,0]) print("right");
@@ -150,8 +150,8 @@ module half(print = false){
     difference() {
         nut_h=5;
         top_of_clamp_screw = alurodZ+7;
-        vch=alu_rod_d*2;
-        screw_l=max(alu_rod_d,10);
+        vch=x_rod_d*2;
+        screw_l=max(x_rod_d,10);
         
         fortification_height = 6;
         union(){
@@ -161,15 +161,15 @@ module half(print = false){
             hull(){
                 t=clamp_width;
                 translate([0,lpl-t,lph/2]) cube([lpw,t,h]);
-                d=alu_rod_d+sthick*2;
+                d=x_rod_d+sthick*2;
                 translate([0,alurodY,lph/2+h]) rotate([0,90,0]) cylinder(d=d, h=lpw);
             }
             //vertical clamp screw support
-            translate([lpw/2,lpl-(clamp_bolts+sthick)/2,lph/2+alu_rod_d]) cylinder(d=clamp_bolts+sthick, h=fortification_height);
+            translate([lpw/2,lpl-(clamp_bolts+sthick)/2,lph/2+x_rod_d]) cylinder(d=clamp_bolts+sthick, h=fortification_height);
         }
         screw_l2 = min(ceil5(screw_l),12);
         //vertical clamp screw holes
-        translate([lpw/2,lpl-(clamp_bolts+sthick)/2,lph/2+alu_rod_d+fortification_height-3-screw_l2]) {
+        translate([lpw/2,lpl-(clamp_bolts+sthick)/2,lph/2+x_rod_d+fortification_height-3-screw_l2]) {
         //replace with         
         //translate([lpw/2,lpl-(clamp_bolts+sthick)/2,alurodZ+vch-25]) { //25mm screws
             //tightening screw hole
@@ -189,19 +189,27 @@ module half(print = false){
         translate([0,alurodY,alurodZ]) cube([lpw,lpl-alurodY,clamp_slot_height]);
         
         //rod support
-        x_rails_positioned(rail_tolerance);
+        x_rail_stubs(rail_tolerance);
         
     }
     if (!print) translate([lpw/2,-e,lmuZ]) rotate([-90,0,0]) bearing(name="LM8UU");
 }
 
+/**
+ * x-rail stubs for subtracting the holes
+ *
+ */
+module x_rail_stubs(rail_tolerance=0, side){
+    translate([-1,alurodY,0]) x_rails(rail_tolerance);  
+}
+
 module x_rails_positioned(rail_tolerance=0, side){
-    x = side=="left"?external/2+lpw/2-1-lpw:0;
-    color("Gainsboro") translate([x,alurodY,0]) x_rails(rail_tolerance);   
+    if (side=="left") color("Gainsboro") translate([0,alurodY,0]) x_rails(rail_tolerance);   
 }
 module x_rail(tolerance=0){
-    length = external/2+lpw/2+1;
-    translate([lpw+1-length,0,alurodZ]) rotate([0,90,0]) cylinder(d=alu_rod_d+tolerance, h=length, $fn = 64); 
+    length = external-y_axis_clamp_offset()*2-profile_width*2+lpw; //lpw is the width of the whole clamp
+    echo("X axis rod length: ",length);
+    translate([0,0,alurodZ]) rotate([0,90,0]) cylinder(d=x_rod_d+tolerance, h=length, $fn = 64); 
 }
 
 module x_rails(tolerance=0){

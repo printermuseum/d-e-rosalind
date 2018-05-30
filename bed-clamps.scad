@@ -4,6 +4,7 @@ use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <bed.scad>
+use <aluminium-profile.scad>
 
 //for bigger structures add more stiffness by clamping at
 //the bottom of the bed too.
@@ -83,6 +84,7 @@ module bed_clamps(endstop_adjuster = false){
 
 function bed_clamps_size() = [width,length+_length,height];
 function bed_clamps_size_outer() = _length;
+function bed_clamps_size_back() = [width, length, height];
 
 module rounded_corner(size = length, h = height){
     hull() {
@@ -91,7 +93,7 @@ module rounded_corner(size = length, h = height){
     }
 }
 
-module back(){
+module back(extended = true){
     half_nema = nema17_size(nema_length)[0]/2;
     
     height=rigid?height*2:height;
@@ -106,8 +108,21 @@ module back(){
         hole();
         screws();
     }
-    
-    
+
+    if (extended) {
+        difference(){
+            intersection(){
+                translate([profile_width,-length,0]) cube([profile_width/3,length,height]);
+                translate([bed_profile/2,-2*length,bed_profile/2]) rotate([0,45,0]) cube([bed_profile/sqrt(2), length*2, bed_profile/sqrt(2)]);
+            }
+            translate([width/2+bed_profile/2,-length+1,bed_profile/2]) rotate([90,0,0]) {
+                 minkowski(){
+                    bed_profile(length*2);
+                    cylinder(d=0.5,h=0.5);
+                }
+            }
+        }
+    }
 }
 
 module screws(){
@@ -154,3 +169,4 @@ module thickener(amount=length-_length){
         translate([0,0,-height]) screws();
     }
 }
+

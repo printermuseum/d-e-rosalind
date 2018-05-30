@@ -14,3 +14,7 @@ module custom_alu_profile(height){
     color("silver") linear_extrude(height = height, center = true, convexity = 0)
         import(custom_profile);
 }
+
+module bed_profile(length){
+    if (bed_profile==20) /*translate([10,10,0])*/ 2020Profile(length); //TODO: make consistent
+}

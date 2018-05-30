@@ -5,8 +5,8 @@ use <y-axis-clamp.scad>
 
 
 //difference(){
-//    AngleFastener(size2,33,11, taper=5);
-//    translate([0,0,1]) AngleFastener(size,33,10.9);
+//    angle_fastener(size2,33,11, taper=5);
+//    translate([0,0,1]) angle_fastener(size,33,10.9);
 //}
 
 taper=tapered_angle_fastener_bolts?4.5:0;

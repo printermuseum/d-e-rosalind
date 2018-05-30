@@ -19,11 +19,11 @@ module print(){
 }
 
 module acrylic_angles_bottom(){
-    AngleFastener([3,35,20],profile_width/2,8,profile_width/2,4, stiffeners = 2);
+    angle_fastener([3,35,20],profile_width/2,8,profile_width/2,4, stiffeners = 2);
 }
 
 module acrylic_angles(){
-    AngleFastener([3,profile_width-acrylic_position,20],profile_width/4,8,profile_width/2,4, stiffeners = 2);
+    angle_fastener([3,profile_width-acrylic_position,20],profile_width/4,8,profile_width/2,4, stiffeners = 2);
 }
 
 module profile(){
