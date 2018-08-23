@@ -64,10 +64,11 @@ module bed(assembly_on_top = true){
     
     color("LightGrey") translate([0,0,heated_bed_thickness/2+bed_level_slack]) cube([heated_bed_length,heated_bed_width,heated_bed_thickness], center=true);
     
-    if (bed_platform_length>250 || bed_platform_width>250) {
+    if ((bed_platform_length>250 || bed_platform_width>250) && bed_platform_width-heated_bed_width > 50 && bed_platform_length-heated_bed_length > 50) {
         support_beam();
         mirror([0,1,0]) support_beam();
     }
+    //TODO: the beam overlaps one side of the bed assembly
     
 //    color("peru") translate([0,0,assembly_on_top?bed_assembly_thickness/2:-bed_profile/2]) cube([l,w,bed_assembly_thickness], center=true);
 }
@@ -75,7 +76,7 @@ module bed(assembly_on_top = true){
 module xprofile(endstop_adjuster=false) { 
     module bed_angle_fasterer(){
         translate([(lx-2*bed_profile)/2,bed_profile/2,-bed_profile/2])
-            angle_fastener(size=[2.5,1.5*profile_width,profile_width],hole_position=1.5*profile_width);
+            angle_fastener(size=[2.5,1.5*bed_profile,bed_profile],hole_position=1.5*bed_profile);
     }
     translate([0,-disty/2+bed_profile/2,0]){
         rotate([0,90,0]) color("silver") bed_profile(lx-2*bed_profile); 

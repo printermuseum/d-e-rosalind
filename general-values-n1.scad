@@ -1,9 +1,9 @@
 // all length measurements in millimeters
 
 // external X and Y dimensions
-external=400;
+external=522;
 // external Z dimensions
-externalZ = 400;
+externalZ = 500;
 
 // size of aluminum profile section
 profile_width=40;
@@ -23,12 +23,16 @@ custom_profile_slot_thickness = 3.65;
 bed_profile=20;
 
 // size of the bed platform
-bed_platform_length = "200"; //length or "auto"
-bed_platform_width = "250"; //length or "auto"
+bed_platform_length = 300; //length or "auto"
+bed_platform_width = 370; //length or "auto"
+
+// cantilever or supported at both ends?
+// (also controls number of z motors)
+bed_platform_supports = 2; //one or two supported
 
 // size of the heated bed
-heated_bed_width = 214;
-heated_bed_length = 214;
+heated_bed_width = 330;
+heated_bed_length = 330;
 heated_bed_thickness = 3;
 
 // Turn the x-carriage around. Unsupported
@@ -44,11 +48,9 @@ small_angle_fastener_height = 40;
 angle_fastener_thickness = 2.5;
 frame_angle_fastener_side = 30; 
 
-// DELETE: clamp_thickness = 6;
-
 // smooth rod diameter
-y_rod_d = 8;
-x_rod_d = 8;
+y_rod_d = 10;
+x_rod_d = 10;
 z_rod_d = 8;
 
 // Length of nema motors used
@@ -65,17 +67,18 @@ acrylic_thickness = 3;
 // for example if you intend to fix the
 // acrylic inside the slot, this should be
 // equal to profile_width/2+acrylic_thickness/2
-acrylic_position = profile_width/4;//profile_width/2+acrylic_thickness/2;
+acrylic_position = profile_width/2+acrylic_thickness/2;
 
 mtol=0.5; //bolt tolerance (big)
 ctol=0.2; //clamp tolerance (small)
 
 // minimum thickness of any part. 
 // 6 makes for a very solid printed machine
-minimum_thickness = 4;
+minimum_thickness = 7;
 
 // diameter of bolts used to fasten parts on the frame
-frame_bolts = 5;
+frame_bolts = 8;
+frame_bolt_minimum_distance = 3 * frame_bolts;
 
 // diameter of bolts used to fasten parts on the bed platform
 bed_screws = 3;
@@ -105,8 +108,8 @@ leadscrew_length = 350; //FIXME auto
 
 // linear bearings 
 // FIXME bronze bushings
-y_linear_bearing = "LM8UU";
-z_linear_bearing = "LM8UU";
+y_linear_bearing = "LM10UU";
+z_linear_bearing = "LM10UU";
 
 // modular x_carriage pcb slot
 x_carriage_pcb_width = 60;
@@ -177,7 +180,7 @@ y_clamps_angle_height = profile_width/2;
 y_clamps_slab_height = profile_width/2+acrylic_position+y_clamps_angle_height;
 x_carriage_rod_distance = 2*y_rod_d+4*minimum_thickness+x_rod_d;
 echo(str("x_carriage_rod_distance = ", x_carriage_rod_distance ));
-belt_distance = minimum_thickness;
+belt_distance = max(belt_width*1.5, minimum_thickness);
 
 extruder_drive_thickness = minimum_thickness + drive_gear_length - drive_gear_hobbed_offset - 0.5;
 
