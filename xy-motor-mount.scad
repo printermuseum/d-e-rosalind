@@ -86,3 +86,5 @@ module XY_motor_mount_angle(top=true, zeroz=false, thickness=minimum_thickness/2
     else
         translate([0,0,-h/2]) cube([xy,xy,h], center=true);
 }
+
+function XY_motor_mount_slab_thickness() = y_axis_slab_thickness();

@@ -12,29 +12,31 @@ use <x-carriage.scad>
 support = false; //set this to true to make this part easier to print
 two_parts = true; //another way to make easier to print
 
-//2.15 
+//2.15
 rod = y_rod_d;
 bolt = frame_bolts;
 mtol = 1; //hole tolerance
-height = 30;
+height = max(y_clamps_angle_height,y_clamps_slab_height/2);
+center = false;
 thickness = minimum_thickness;
-slab_thickness = minimum_thickness;
+slab_thickness = 10;
 
 support2 = two_parts?false:support;
 angle_height = y_clamps_angle_height;
 slab_height = y_clamps_slab_height;
+
+bolt_min_dist = 22;
 nema = nema17_size(nema_length)[0];
 idler_shelf_t = belt_distance-idler_height+belt_width;
 
 //calc
+slab_width=max(bolt*4,bolt_min_dist*1.75,x_axis_clamp_height()/2+y_rod_d/2+idler_height+idler_shelf_t+idler_flange_thickness);
 rodt = rod + mtol;
-slab_width=max(bolt*4,frame_bolt_minimum_distance*2+rodt+thickness*1.5,x_axis_clamp_height()/2+y_rod_d/2+idler_height+idler_shelf_t+idler_flange_thickness);
-boltt = frame_bolts+mtol;
+boltt = bolt+mtol;
+ifcenter = center ? slab_width/2 : 0;
 bolt_Z = angle_height+profile_width/2; //bolt position on slab
 idler_hole_offset = idler_flange_diameter+2*mtol; //needs tolerance so that flange doesn't touch the angled part
 idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-slab_width+thickness,0];
-slab_y=-slab_width+thickness;
-
 
 //print(with_endstop=true);
 //print_endstop_holder();
@@ -111,28 +113,27 @@ module idler(){
 
 module belt_slot(){
     x = -slab_thickness-rod/2-profile_width; //where profile_width is just a sufficiently big number
-    y = slab_y+idler_shelf_t+idler_flange_thickness/2;
+    y = -slab_width+idler_shelf_t+belt_width*0.9+idler_flange_thickness;
     z = profile_width/4 + idler_diameter/2 - belt_thickness/2;
     
-    #translate([x,y,z]) cube([profile_width*2, belt_width*1.2, belt_thickness*2]);
+    translate([x,y,z]) cube([profile_width*2, belt_width*1.2, belt_thickness*2]);
 }
 
 module slab(angle=true, slab_height=slab_height, slab_width=slab_width, with_endstop=false){
     //angle
-    if (angle) translate([-profile_width/3-rodt/2-slab_thickness,-slab_width+thickness,0]) hull(){
+    if (angle) translate([-profile_width/3-rod/2-slab_thickness,-slab_width+thickness,0]) hull(){
         translate([profile_width/3,0,0]) cube([0.01,slab_width,thickness]);
         translate([0,0,angle_height]) cube([profile_width/3,slab_width,0.01]);
     }
-    // color("blue")cylinder(d=rodt,h=40);
-    translate([-slab_thickness-rodt/2,slab_y,0]) {
+    
+    translate([-slab_thickness-rod/2,center?-slab_width/2:-slab_width+thickness,0]) {
         difference(){
             //slab
             translate([0,0,0]) cube([slab_thickness, slab_width, slab_height]);
             //bolts
             translate([0,0,bolt_Z]){
-                first_bolt_y = frame_bolt_minimum_distance/2;
-                translate([-e,first_bolt_y,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
-                translate([-e,first_bolt_y+frame_bolt_minimum_distance,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
+                translate([0,slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
+                translate([0,3*slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
             }
         }
         //if (print==false) translate([-7,0,0]) bolts();
@@ -176,7 +177,7 @@ module rod_clamp(with_endstop=false){
             difference(){
                 cylinder(d=rodt+thickness*2, h=height+endstop_modifier );
                 translate([0,0,-e]) cylinder(d=rodt, h=height+endstop_modifier+2e);
-                translate([thickness/2,-thickness/2,-e]) cube([thickness*3,thickness,height+endstop_modifier+2e]);
+                translate([0,-thickness/2,-e]) cube([thickness*4,thickness,height+endstop_modifier+2e]);
             }
             //endstop_holder
             if(with_endstop&&flip_secondary_axis) translate([-endstop_width/2,rodt/2,0]) {
@@ -191,7 +192,7 @@ module rod_clamp(with_endstop=false){
             }
             
             //stiffness triangle
-            translate([-rodt/2,-rodt/2-thickness,0])  cylinder(r=rodt/2, h=height+endstop_modifier, $fn=3);
+            translate([-thickness/2,-rod/2-thickness,0])  cylinder(r=thickness, h=height+endstop_modifier, $fn=3);
         }
         //screw
         h=(thickness*2+rodt)*2;

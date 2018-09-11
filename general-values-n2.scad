@@ -64,10 +64,13 @@ acrylic_thickness = 3;
 // the outer face of the aluminum
 // towards the center of the cube.
 
-// for example if you intend to fix the
-// acrylic inside the slot, this should be
-// equal to profile_width/2+acrylic_thickness/2
-acrylic_position = profile_width/2+acrylic_thickness/2;
+// The current design limits this configuration
+// to values < profile_width/3
+
+// Set equal to acrylic_thickness if the acrylic
+// will be flush with the aluminium
+
+acrylic_position = acrylic_thickness;
 
 mtol=0.5; //bolt tolerance (big)
 ctol=0.2; //clamp tolerance (small)
@@ -78,7 +81,6 @@ minimum_thickness = 4;
 
 // diameter of bolts used to fasten parts on the frame
 frame_bolts = 5;
-frame_bolt_minimum_distance = 3 * frame_bolts;
 
 // diameter of bolts used to fasten parts on the bed platform
 bed_screws = 3;
@@ -176,11 +178,11 @@ drive_gear_length = 13;
 drive_gear_tooth_depth = 0.2;
 
 //globals - do not edit
-y_clamps_angle_height = profile_width/2;
-y_clamps_slab_height = profile_width/2+acrylic_position+y_clamps_angle_height;
+y_clamps_angle_height = max(profile_width/2,idler_diameter+3);
+y_clamps_slab_height = profile_width-acrylic_position+y_clamps_angle_height;
 x_carriage_rod_distance = 2*y_rod_d+4*minimum_thickness+x_rod_d;
 echo(str("x_carriage_rod_distance = ", x_carriage_rod_distance ));
-belt_distance = max(belt_width*1.5, minimum_thickness);
+belt_distance = 5;
 
 extruder_drive_thickness = minimum_thickness + drive_gear_length - drive_gear_hobbed_offset - 0.5;
 

@@ -27,7 +27,7 @@ use <z-axis-clamp.scad>
 include <lib/PRZutility.scad>
 use <lib/utl.NEMA.scad>
 use <bed.scad>
-use <XY-motor-mount.scad>
+use <xy-motor-mount.scad>
 use <x-carriage.scad>
 use <y-axis-clamp.scad>
 use <mechanical.scad>
@@ -167,8 +167,8 @@ module x_carriage_positioned(){
 }
 
 module XYmotor(side="up"){
-    nema_offset = [ 3*profile_width/4,
-                    internal+profile_width/2-angle_fastener_thickness,
+    nema_offset = [ -half_nema+profile_width+XY_motor_mount_slab_thickness(),
+                    external-half_nema-profile_width,
                     externalZ-profile_width-y_axis_clamp_offset()-y_axis_clamp_size()[2]-belt_distance-idler_height+belt_width ];
     
     translate(nema_offset) rotate([0,0,0]) {

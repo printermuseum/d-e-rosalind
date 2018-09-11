@@ -67,7 +67,7 @@ acrylic_thickness = 3;
 // for example if you intend to fix the
 // acrylic inside the slot, this should be
 // equal to profile_width/2+acrylic_thickness/2
-acrylic_position = profile_width/2+acrylic_thickness/2;
+acrylic_position = profile_width/4;
 
 mtol=0.5; //bolt tolerance (big)
 ctol=0.2; //clamp tolerance (small)
@@ -78,7 +78,6 @@ minimum_thickness = 7;
 
 // diameter of bolts used to fasten parts on the frame
 frame_bolts = 8;
-frame_bolt_minimum_distance = 3 * frame_bolts;
 
 // diameter of bolts used to fasten parts on the bed platform
 bed_screws = 3;
@@ -180,7 +179,7 @@ y_clamps_angle_height = profile_width/2;
 y_clamps_slab_height = profile_width/2+acrylic_position+y_clamps_angle_height;
 x_carriage_rod_distance = 2*y_rod_d+4*minimum_thickness+x_rod_d;
 echo(str("x_carriage_rod_distance = ", x_carriage_rod_distance ));
-belt_distance = max(belt_width*1.5, minimum_thickness);
+belt_distance = minimum_thickness;
 
 extruder_drive_thickness = minimum_thickness + drive_gear_length - drive_gear_hobbed_offset - 0.5;
 
