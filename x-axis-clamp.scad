@@ -16,7 +16,7 @@ bearingOD = bearing_size(y_carriage_bearing)[1];
 bearingID = bearing_size(y_carriage_bearing)[0];
 nuth = 5;
 
-lpw = 30; //left part width
+lpw = bearingOD+profile_width/2; //left part width
 
 lpl = 55-e;
 bearingRoom = 20;
@@ -147,6 +147,8 @@ module whole(){
 }
 
 module half(print = false){
+    screw_head_height = 0;
+    rod_ear_base_height = alurodZ-lph/2;
     difference() {
         nut_h=5;
         top_of_clamp_screw = alurodZ+7;
@@ -156,29 +158,31 @@ module half(print = false){
         fortification_height = 6;
         union(){
             cube([lpw,lpl,lph/2]);
-            h=alurodZ-lph/2;
             //rod clamps
             hull(){
                 t=clamp_width;
-                translate([0,lpl-t,lph/2]) cube([lpw,t,h]);
+                translate([0,lpl-t,lph/2]) cube([lpw,t,rod_ear_base_height]);
                 d=x_rod_d+sthick*2;
-                translate([0,alurodY,lph/2+h]) rotate([0,90,0]) cylinder(d=d, h=lpw);
+                translate([0,alurodY,lph/2+rod_ear_base_height]) rotate([0,90,0]) cylinder(d=d, h=lpw);
             }
+            //upper rail clamp stiffener
+            translate([-e,alurodY+x_rod_d/2,alurodZ+clamp_slot_height]) cube([lpw+2e,lpl-alurodY-x_rod_d/2,clamp_slot_height]);
             //vertical clamp screw support
-            translate([lpw/2,lpl-(clamp_bolts+sthick)/2,lph/2+x_rod_d]) cylinder(d=clamp_bolts+sthick, h=fortification_height);
+            //translate([lpw/2,lpl-(clamp_bolts+sthick)/2,alurodZ+clamp_slot_height]) cylinder(d=clamp_bolts+sthick, h=fortification_height);
         }
-        screw_l2 = min(ceil5(screw_l),12);
+        screw_l2 = max(ceil5(screw_l),10);
         //vertical clamp screw holes
-        translate([lpw/2,lpl-(clamp_bolts+sthick)/2,lph/2+x_rod_d+fortification_height-3-screw_l2]) {
+        translate([lpw/2,lpl-(clamp_bolts+sthick)/2,alurodZ+clamp_slot_height*2-screw_l2]) {
         //replace with         
         //translate([lpw/2,lpl-(clamp_bolts+sthick)/2,alurodZ+vch-25]) { //25mm screws
             //tightening screw hole
-            cylinder(d=clamp_bolts, h=ceil5(screw_l));
+            #cylinder(d=clamp_bolts, h=ceil5(screw_l2));
             echo(str("Screw M3x",screw_l2));
             //space for tightening-screw head
-            translate([0,0,ceil5(screw_l)-2]) cylinder(d=clamp_bolt_head, h=13);    
-            //nut traps
-            rotate([0,0,90]) nutcatch_sidecut("M3", l=10, clh=0.2, clsl=0.2);
+            translate([0,0,screw_l2-screw_head_height]) cylinder(d=clamp_bolt_head, h=13);    
+            //nut traps 
+            //TODO: fix 2.5 hardcoded value
+            rotate([0,0,90]) translate([0,0,2.5]) nutcatch_sidecut("M3", l=10, clh=0.2, clsl=0.2);
         }
         
         translate([lpw/2,0,lmuZ]) rotate([-90,0,0]) cylinder(d=bearing_size("LM8UU")[1], h=lpl);
@@ -186,12 +190,13 @@ module half(print = false){
         translate([0,0,lmuHeight/2+sthick]) clamp_screws();
         
         //upper rail clamp slot
-        translate([0,alurodY,alurodZ]) cube([lpw,lpl-alurodY,clamp_slot_height]);
-        
+        translate([-e,alurodY,alurodZ]) cube([lpw+2e,lpl-alurodY,clamp_slot_height]);
+
         //rod support
         x_rail_stubs(rail_tolerance);
         
     }
+
     if (!print) translate([lpw/2,-e,lmuZ]) rotate([-90,0,0]) bearing(name="LM8UU");
 }
 
