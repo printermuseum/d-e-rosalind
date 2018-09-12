@@ -1,3 +1,5 @@
+X = 0; Y = 1; Z = 2;
+
 data=[ ["abc",1],["bca",2],["cad",3],["d",4],["a",5],["b",6],["c",7],["d",8],["e",9] ];
 
 //find values from a hashtable by their keys
@@ -21,4 +23,10 @@ function ceil5(number) = ceil(number/5)*5;
 
 module rotate_about(v,a) {
 translate(v) rotate(a) translate(-v) child(0);
+}
+
+module tol(axis){
+    if (axis == X) translate([-e,0,0]) children();
+    if (axis == Y) translate([0,-e,0]) children();
+    if (axis == Z) translate([0,0,-e]) children();
 }

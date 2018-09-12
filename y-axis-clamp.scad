@@ -73,7 +73,7 @@ module y_axis_clamp(idler=false, endstop=false){
 module y_axis_clamp_internal(with_idler=false, with_endstop=false){
     rod_clamp(with_endstop);
     if (with_idler) {
-        idler();
+        _idler();
         difference(){
             slab(with_endstop = with_endstop);
             belt_slot();
@@ -83,7 +83,7 @@ module y_axis_clamp_internal(with_idler=false, with_endstop=false){
     }
 }
 
-module idler(){
+module _idler(){
     module hole(){
         cylinder(minimum_thickness,d=idler_inner_diameter);
     }

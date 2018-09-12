@@ -5,8 +5,10 @@ use <x-axis-clamp.scad>
 
 use <lib/functions.scad>
 
-sthick = minimum_thickness;
-length = 60;
+sthick = max(minimum_thickness,x_rod_d*0.75);
+length = bearing_size(x_linear_bearing)[2];
+
+echo(str("Length: ",length));
 
 screws = 3;
 screwst = screws + mtol;
@@ -16,9 +18,10 @@ lmu = true;
 tensioner_block_cap_thickness = 3;
 
 _wwide = x_rod_d+2*sthick-screws;
+tensioner_block_thickness = max(_wwide/2,3*belt_thickness+2*part_bolts) + tensioner_block_cap_thickness;
 _w = onepiece?x_rod_d+sthick-screws:_wwide;
 
-width = ceil(_w/5)*5+screws; //round to nearest 5mm so that screws don't protrude
+width = ceil5(_w)+screws; //round to nearest 5mm so that screws don't protrude
 echo(str("Width: ",width));
 
 
@@ -38,7 +41,7 @@ e = 0.01;
 
 x_carriage(false,true);
 
-//print();
+// print();
 //tensioner(nut = true);
 
 module x_carriage(rails=true, bearings=false){
@@ -47,11 +50,12 @@ module x_carriage(rails=true, bearings=false){
         front();
         back();    
         tensioner_block();
+        tensioner_block_cap();
         if (rails) %translate([120,0,0]) x_rails();
 //        if (!onepiece) mirror([0,1,0]) pcb_slot();
         if (bearings) {
-            translate([0,0,_height/2]) rotate([0,90,0]) LM10LUU();
-            translate([0,0,-_height/2]) rotate([0,90,0]) LM10LUU();
+            translate([0,0,_height/2]) rotate([0,90,0]) bearing(name=x_linear_bearing);
+            translate([0,0,-_height/2]) rotate([0,90,0]) bearing(name=x_linear_bearing);
         }
     }
 }
@@ -114,8 +118,8 @@ module whole(){
         screws();
         if (!onepiece) 
             if (lmu){
-                translate([0,0,_height/2]) rotate([0,90,0]) LM10LUU(0.5,length=100);
-                translate([0,0,-_height/2]) rotate([0,90,0]) LM10LUU(0.5,length=100);
+                translate([-e,0,_height/2]) rotate([0,90,0]) bearing(name=x_linear_bearing, hull=true, tolerance=0.5, h=length+2e);
+                translate([-e,0,-_height/2]) rotate([0,90,0]) bearing(name=x_linear_bearing, hull=true, tolerance=0.5, h=length+2e);
             }else
                 bushings(mtol);
         
@@ -145,16 +149,16 @@ module positioning_spheres(centered=true, tolerance=0){
 
 module tensioner_block(){
     intersection(){
-        translate([0,-_wwide/2-width/2,-height/2]) cube([length,_wwide/2,height*.45]);
+        translate([0,-width/2-tensioner_block_thickness,-height/2]) cube([length,tensioner_block_thickness-tensioner_block_cap_thickness,height*.45]);
         _tensioner_block();
     }
 }
 
 module _tensioner_block(){
     difference(){
-        translate([0,-_wwide/2-width/2,-height/2]) cube([length,_wwide/2+tensioner_block_cap_thickness,height*.45]);
+        translate([0,-width/2-tensioner_block_thickness,-height/2]) cube([length,tensioner_block_thickness,height*.45]);
         //tensioner 
-        translate([0,0,-tensioner_slot_width-x_axis_clamp_height()/2]){
+        translate([0,-tensioner_block_cap_thickness,-tensioner_slot_width-x_axis_clamp_height()/2]){
             translate([0-e,-width/2,0]) tensioner();
             diff = belt_distance-0.5*(tensioner_slot_width-belt_width);
             translate([0-e,-width/2,-belt_distance-diff]) tensioner();   
@@ -168,7 +172,7 @@ module _tensioner_block(){
         //cap screws
         cap_screws();
         
-        translate([length/2, -width/2-e, 0]) rotate([90,0,0]) cylinder(d=modular_x_bolt*3, h=_wwide/2+2e);    
+        translate([length/2, -width/2-e, 0]) rotate([90,0,0]) cylinder(d=modular_x_bolt*2.6, h=tensioner_block_thickness+2e);    
 //       translate([length/2, -width-e, 0]) rotate([90,0,0]) rotate(30) nutcatch_parallel(str("M",modular_x_bolt), l=width/2+2*e);
     }
 }
@@ -191,8 +195,8 @@ module cap_screws(){
 }
 
 module tensioner_block_cap(){
-    translate([0,-_wwide/2,0]) intersection(){
-        translate([0,-width/2,-height/2]) cube([length,tensioner_block_cap_thickness,height*.45]);
+    translate([0,0,0]) intersection(){
+        translate([0,-width/2-tensioner_block_cap_thickness,-height/2]) cube([length,tensioner_block_cap_thickness,height*.45]);
         _tensioner_block();
     }
 }

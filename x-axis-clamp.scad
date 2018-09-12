@@ -111,9 +111,9 @@ module body(side="left", position = (external-2*profile_width)/2){
                 bearing(name="623", flanged=2);
                 translate([0,0,-bearingHeight]) bearing(name="623", flanged=1);
             }
-            translate([0,0,-idler_height-belt_width-belt_distance]) idler(d=idler_diameter, h=idler_height);
+            translate([0,0,-idler_height-belt_width-belt_distance]) idler(idler_diameter=idler_diameter, idler_height=idler_height);
         } else {
-            translate([0,0,-idler_height]) idler(d=idler_diameter, h=idler_height);
+            translate([0,0,-idler_height]) idler(idler_diameter=idler_diameter, idler_height=idler_height);
             translate([0,0,-bearingHeight-belt_width-belt_distance]) {
                 bearing(name="623", flanged=2);
                 translate([0,0,-bearingHeight]) bearing(name="623", flanged=1);
@@ -176,12 +176,12 @@ module half(print = false){
         //replace with         
         //translate([lpw/2,lpl-(clamp_bolts+sthick)/2,alurodZ+vch-25]) { //25mm screws
             //tightening screw hole
-            #cylinder(d=clamp_bolts, h=ceil5(screw_l2));
+            cylinder(d=clamp_bolts, h=ceil5(screw_l2));
             echo(str("Screw M3x",screw_l2));
             //space for tightening-screw head
             translate([0,0,screw_l2-screw_head_height]) cylinder(d=clamp_bolt_head, h=13);    
             //nut traps 
-            //TODO: fix 2.5 hardcoded value
+            //TODO: fix 2.5 hardcoded value and M3 bolt
             rotate([0,0,90]) translate([0,0,2.5]) nutcatch_sidecut("M3", l=10, clh=0.2, clsl=0.2);
         }
         

@@ -85,6 +85,9 @@ frame_bolts = 5;
 // diameter of bolts used to fasten parts on the bed platform
 bed_screws = 3;
 
+// diameter of bolts used to fasten printed parts together (not all parts honor this yet)
+part_bolts = 3;
+
 // countersunk bolts for the frame angle fasteners
 tapered_angle_fastener_bolts = true;
 
@@ -110,6 +113,7 @@ leadscrew_length = 350; //FIXME auto
 
 // linear bearings 
 // FIXME bronze bushings
+x_linear_bearing = "LM8LUU";
 y_linear_bearing = "LM8UU";
 z_linear_bearing = "LM8UU";
 
