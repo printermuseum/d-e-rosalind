@@ -134,13 +134,17 @@ idler_flange_thickness = 1;
 // motor cogged wheel solid part thickness 
 mcwspt = 5;
 
-// motor cogged wheel teeth offset
+// Distance from motor zero coord 
+// to start of cogged wheel teeth
+// (motor zero is where shaft meets motor body)
 teeth_offset = 14;
 
 // belt sizes
 belt_width = 6;
 belt_thickness = 1.36;
 belt_pitch = 2;
+// distance between the two belts
+belt_distance = 5;
 
 // bronze bushings 
 bushings_d = 11.95;
@@ -186,7 +190,6 @@ y_clamps_angle_height = max(profile_width/2,idler_diameter+3);
 y_clamps_slab_height = profile_width-acrylic_position+y_clamps_angle_height;
 x_carriage_rod_distance = 2*y_rod_d+4*minimum_thickness+x_rod_d;
 echo(str("x_carriage_rod_distance = ", x_carriage_rod_distance ));
-belt_distance = 5;
 
 extruder_drive_thickness = minimum_thickness + drive_gear_length - drive_gear_hobbed_offset - 0.5;
 

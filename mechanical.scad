@@ -26,51 +26,52 @@ module 688Z(tolerance=0, hq=false){
 }
 
 module bearing(id, od, h, hq=false, name=undef, flanged=false, hull=false, tolerance = 0){
-    
-    if (value(name, bearings)==undef) echo(str("<font color='red'>ERROR: no such bearing ",name," </font>"));
-    
-    //take values from library if name is defined
-    _id=name!=undef?value(name, bearings)[0]:id;
-    _od=name!=undef?value(name, bearings)[1]:od;
-    _h=name!=undef?value(name, bearings)[2]:h;
+    color("silver"){
+        if (value(name, bearings)==undef) echo(str("<font color='red'>ERROR: no such bearing ",name," </font>"));
+        
+        //take values from library if name is defined
+        _id=name!=undef?value(name, bearings)[0]:id;
+        _od=name!=undef?value(name, bearings)[1]:od;
+        _h=name!=undef?value(name, bearings)[2]:h;
 
-    //override specific dimensions if both name and dimensions are defined
-    __id=id==undef?_id:id;
-    __od=od==undef?_od:od;
-    __h=h==undef?_h:h;
-    
-    if (hull){
-        cylinder(d=__od+tolerance, h=__h);
-    } else {
-        if (hq&&!flanged){
-            difference(){
-                hull(){
-                    translate([0,0,0]) cylinder(d=__od-1,h=1);
-                    translate([0,0,1]) cylinder(d=__od,h=1);
-                    translate([0,0,h-1]) cylinder(d=__od,h=1);
-                    translate([0,0,h]) cylinder(d=__od-1,h=1);
-                }
-                hull(){
-                    translate([0,0,-1])  cylinder(d=__id+1,h=1);
-                    translate([0,0,+1]) cylinder(d=__id,h=0.01);
-                }
-                hull(){
-                    translate([0,0,h]) cylinder(d=__id,h=1);
-                    translate([0,0,h+1]) cylinder(d=__id+1,h=1);
-                }
-                translate([0,0,-5]) cylinder(d=__id,h=__h+5);
-            }
-            
+        //override specific dimensions if both name and dimensions are defined
+        __id=id==undef?_id:id;
+        __od=od==undef?_od:od;
+        __h=h==undef?_h:h;
+        
+        if (hull){
+            cylinder(d=__od+tolerance, h=__h);
         } else {
-            difference(){
-                union(){
-                    if (flanged) {
-                        if (flanged==1||flanged==3) cylinder(d=__od+2, h=1);
-                        if (flanged==2||flanged==3) translate([0,0,__h-1]) cylinder(d=__od+2, h=1);
+            if (hq&&!flanged){
+                difference(){
+                    hull(){
+                        translate([0,0,0]) cylinder(d=__od-1,h=1);
+                        translate([0,0,1]) cylinder(d=__od,h=1);
+                        translate([0,0,h-1]) cylinder(d=__od,h=1);
+                        translate([0,0,h]) cylinder(d=__od-1,h=1);
                     }
-                    cylinder(d=__od,h=__h);
+                    hull(){
+                        translate([0,0,-1])  cylinder(d=__id+1,h=1);
+                        translate([0,0,+1]) cylinder(d=__id,h=0.01);
+                    }
+                    hull(){
+                        translate([0,0,h]) cylinder(d=__id,h=1);
+                        translate([0,0,h+1]) cylinder(d=__id+1,h=1);
+                    }
+                    translate([0,0,-5]) cylinder(d=__id,h=__h+5);
                 }
-                tol(Z) cylinder(d=__id,h=__h+2e);
+                
+            } else {
+                difference(){
+                    union(){
+                        if (flanged) {
+                            if (flanged==1||flanged==3) cylinder(d=__od+2, h=1);
+                            if (flanged==2||flanged==3) translate([0,0,__h-1]) cylinder(d=__od+2, h=1);
+                        }
+                        cylinder(d=__od,h=__h);
+                    }
+                    tol(Z) cylinder(d=__id,h=__h+2e);
+                }
             }
         }
     }

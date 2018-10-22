@@ -214,7 +214,8 @@ module bolts(){
 function y_axis_clamp_thickness() = thickness;
 function y_axis_slab_thickness() = slab_thickness;
 function y_axis_clamp_size() = [thickness*2+rodt+slab_thickness*2.5,slab_height,slab_width+minimum_thickness];
-function y_axis_clamp_offset() = rod/2+slab_thickness;
+function y_axis_clamp_offset() = [rod/2+slab_thickness,0,0];
+function y_axis_clamp_x_offset() = rod/2+slab_thickness;
 
 function y_axis_clamp_y_min() = angle_height;
 function y_axis_clamp_idler_offset() = idler_offset;

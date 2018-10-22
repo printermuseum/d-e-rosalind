@@ -11,7 +11,8 @@
         {
             "label": "preview current file",
             "type": "shell",
-            "command": "openscad ${file}"
+            "command": "openscad ${file}",
+            "group": "build"
         }
     ]
 }

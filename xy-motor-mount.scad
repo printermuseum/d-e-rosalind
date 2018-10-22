@@ -22,7 +22,7 @@ mz=nema17_size(nema_length)[2];
 left=false;
 
 mi = left?[0,0,0]:[1,0,0];
-    mirror(mi) print();
+mirror(mi) print();
 //preview();
 
 module preview(){
@@ -51,7 +51,7 @@ module XY_motor_mount_internal(top=false){
 
     difference(){
         translate([0,0,tzz]) cube([profile_width-acrylic_position,y_axis_slab_thickness(),(nema_length+minimum_thickness)/2]);
-        translate([profile_width/2, 0, tz_hole]) rotate([-90,0,0]) cylinder(d=angle_fastener_bolts+mtol, h=15);
+        translate([profile_width/2, 0-e, tz_hole]) rotate([-90,0,0]) cylinder(d=frame_bolts+mtol, h=15+e);
         if (top) pin(0.1);
     }
     if (!top) pin();

@@ -79,6 +79,9 @@ minimum_thickness = 7;
 // diameter of bolts used to fasten parts on the frame
 frame_bolts = 8;
 
+// diameter of bolts used to fasten printed parts together (not all parts honor this yet)
+part_bolts = 3;
+
 // diameter of bolts used to fasten parts on the bed platform
 bed_screws = 3;
 
@@ -107,6 +110,7 @@ leadscrew_length = 350; //FIXME auto
 
 // linear bearings 
 // FIXME bronze bushings
+x_linear_bearing = "LM10LUU";
 y_linear_bearing = "LM10UU";
 z_linear_bearing = "LM10UU";
 
@@ -127,7 +131,9 @@ idler_flange_thickness = 1;
 // motor cogged wheel solid part thickness 
 mcwspt = 5;
 
-// motor cogged wheel teeth offset
+// Distance from motor zero coord 
+// to start of cogged wheel teeth
+// (motor zero is where shaft meets motor body)
 teeth_offset = 14;
 
 // belt sizes
