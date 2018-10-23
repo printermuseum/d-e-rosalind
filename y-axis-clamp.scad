@@ -30,7 +30,10 @@ nema = nema17_size(nema_length)[0];
 idler_shelf_t = belt_distance-idler_height+belt_width;
 
 //calc
-slab_width=max(bolt*4,bolt_min_dist*1.75,x_axis_clamp_height()/2+y_rod_d/2+idler_height+idler_shelf_t+idler_flange_thickness);
+lower_x_carriage = x_axis_clamp_size()[2]/2+belt_width+belt_distance;
+
+//minimum_thickness/2 is the thickness of motor mount plates 
+slab_width=min(lower_x_carriage+teeth_offset-minimum_thickness/2,max(bolt*4,bolt_min_dist*1.75,x_axis_clamp_height()/2+y_rod_d/2+idler_height+idler_shelf_t+idler_flange_thickness));
 rodt = rod + mtol;
 boltt = bolt+mtol;
 ifcenter = center ? slab_width/2 : 0;
@@ -54,11 +57,11 @@ y_axis_clamp_internal(with_idler=true, with_endstop=true);
 // check if the y-carriage is big enough to hit the endstop if the enstop is flush with the 
 // clamp
 echo("x_axis_clamp_size[2]/2", x_axis_clamp_size()[2]/2);
-echo("x_axis_clamp_size()[2]/2+belt_width+belt_distance", x_axis_clamp_size()[2]/2+belt_width+belt_distance);
+echo("x_axis_clamp_size()[2]/2+belt_width+belt_distance", x_axis_clamp_size()[2]/2+belt_width+belt_distance); //lower_x_carriage
 echo("endstop_width*0.4+rod/2+thickness*1.5",endstop_width*0.4+rod/2+thickness*1.5);
 fac = can_flip_endstop?0.4:0.8;
-endstop_flush0 = x_axis_clamp_size()[2]/2+belt_width+belt_distance>endstop_width*0.4+rod/2+thickness*1.5;
-endstop_flush1 = slab_width-rod-2.5*thickness>endstop_width;
+endstop_flush0 = lower_x_carriage>endstop_width*0.4+rod/2+thickness*1.5;
+endstop_flush1 = slab_width-rod-2.5*thickness>endstop_width*0.8;
 endstop_flush = endstop_flush0 && endstop_flush1;
 
 //check if the y-carriage is big enough to hit the endstop anyway

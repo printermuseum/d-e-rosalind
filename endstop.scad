@@ -9,7 +9,7 @@ module endstop(type){
         endstop_holes();
     } else if (type=="simple"){
         echo ("simple endstop switch");
-        % translate([0,12,0]) rotate([90,0,180]) import("lib/Endstop_Switch.stl");
+        % translate([2,12,0]) rotate([90,0,180]) import("lib/Endstop_Switch.stl");
     } else if (type=="custom"){
         echo ("custom endstop switch", endstop_custom_stl);
         translate(custom_endstop_translation_matrix) rotate(custom_endstop_rotation_matrix) import(endstop_custom_stl);
