@@ -8,6 +8,7 @@ use <extruder.scad>
 
 //FIXME: refactor small_angle_fastener_height out.
 y_axis_clamp_z_offset = (max(nema_length+1/3*profile_width+x_axis_clamp_height()/2+10,profile_width+small_angle_fastener_height));
+// y_axis_clamp_z_offset = profile_width+x_axis_clamp_height()/2+y_axis_clamp_size()[2]-y_axis_clamp_offset()[2];
 
 y_min = y_axis_clamp_y_min()+x_carriage_size()[1]/2+extruder_size()[1]+extruder_drive_thickness;
 y_max = external - 2*profile_width - y_axis_clamp_y_min() - max(y_axis_clamp_y_min(), endstop_height) - x_axis_clamp_y_offset();

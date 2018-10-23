@@ -161,9 +161,15 @@ tensioner_screw = 3;
 extruder_offset = 25;
 
 //endstop stuff
-endstop_height = 16.2;
-endstop_width = 40;
-endstop_thickness = 7.5;
+can_flip_endstop = true;
+endstop_model = "simple"; //simple, makerbot or custom (if you select custom you need to set the values below);
+include <endstop.scad>
+// endstop_custom_stl = "lib/Endstop_Switch.stl";
+// custom_endstop_translation_matrix = [0,0,0];
+// custom_endstop_rotation_matrix = [0,0,0];
+// endstop_height = 16.2;
+// endstop_width = 20;
+// endstop_thickness = 6;
 
 //how much is the switch off center?
 endstop_offset = 10;

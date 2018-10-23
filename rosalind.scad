@@ -41,7 +41,7 @@ include <belt.scad>
 internal = external-profile_width*2;
 internalZ = externalZ-profile_width*2;
 
-positionY = 100;
+positionY = 229; //max: 229
 positionX = 100;
 zposition = 0;
 
@@ -136,9 +136,9 @@ module y_axis_clamps(){
     translate([external,0,0]) mirror([1,0,0]) 2YaxisClamps(endstop=true);
 
     //Y rods
-    translate([profile_width,profile_width,external-y_axis_clamp_z_offset]){
-        translate([y_axis_clamp_x_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=10, h=430);
-        color("Gainsboro") translate([internal-y_axis_clamp_x_offset(), 0, 0]) rotate([-90,0,0]) cylinder(d=y_rod_d, h=430);
+    translate([profile_width,profile_width,externalZ-y_axis_clamp_z_offset]){
+        color("Gainsboro") translate([y_axis_clamp_x_offset(), -profile_width/2, 0]) rotate([-90,0,0]) cylinder(d=y_rod_d, h=external-profile_width);
+        color("Gainsboro") translate([internal-y_axis_clamp_x_offset(), -profile_width/2, 0]) rotate([-90,0,0]) cylinder(d=y_rod_d, h=external-profile_width);
         //x-axis clamp  (y-carriage)
         y_carriage(flip=flip_secondary_axis);
     }
@@ -250,7 +250,7 @@ module XYangles(){
 }
 
 module YAxisClampP(rotY=0,rotZ,idler = false, endstop = false){
-    translate([profile_width+y_axis_clamp_x_offset(),profile_width/2,external-y_axis_clamp_z_offset]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp(idler, endstop=endstop);
+    translate([profile_width+y_axis_clamp_x_offset(),profile_width/2,externalZ-y_axis_clamp_z_offset]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp(idler, endstop=endstop);
 }
 
 module 2YaxisClamps(rotY, endstop=false){

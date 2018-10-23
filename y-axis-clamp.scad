@@ -36,7 +36,7 @@ boltt = bolt+mtol;
 ifcenter = center ? slab_width/2 : 0;
 bolt_Z = angle_height+profile_width/2; //bolt position on slab
 idler_hole_offset = idler_flange_diameter+2*mtol; //needs tolerance so that flange doesn't touch the angled part
-idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-slab_width+thickness,0];
+idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-idler_shelf_t-x_axis_clamp_size()[2]/2-idler_height-idler_flange_thickness,0];
 
 //print(with_endstop=true);
 //print_endstop_holder();
@@ -49,12 +49,30 @@ idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-slab_width+thickness,0]
 //}
 //translate([6,-3,-20]) cube([10,6,30]);
 
-y_axis_clamp_internal(with_idler=true, with_endstop=false);
+y_axis_clamp_internal(with_idler=true, with_endstop=true);
 
-y_home =y_axis_clamp_y_min()+extruder_size()[1]+extruder_drive_thickness;
+// check if the y-carriage is big enough to hit the endstop if the enstop is flush with the 
+// clamp
+echo("x_axis_clamp_size[2]/2", x_axis_clamp_size()[2]/2);
+echo("x_axis_clamp_size()[2]/2+belt_width+belt_distance", x_axis_clamp_size()[2]/2+belt_width+belt_distance);
+echo("endstop_width*0.4+rod/2+thickness*1.5",endstop_width*0.4+rod/2+thickness*1.5);
+fac = can_flip_endstop?0.4:0.8;
+endstop_flush0 = x_axis_clamp_size()[2]/2+belt_width+belt_distance>endstop_width*0.4+rod/2+thickness*1.5;
+endstop_flush1 = slab_width-rod-2.5*thickness>endstop_width;
+endstop_flush = endstop_flush0 && endstop_flush1;
+
+//check if the y-carriage is big enough to hit the endstop anyway
+endstop_check=x_axis_clamp_size()[2]/2>endstop_height*0.8+rod/2;
+
+if (!endstop_check) echo ("ERROR: endstop does not fit");
+
+fit_endstop=endstop_flush?0:endstop_height;
+y_home = flip_secondary_axis?
+         y_axis_clamp_y_min()+extruder_size()[1]+extruder_drive_thickness:
+         slab_height-profile_width+acrylic_position+fit_endstop;
 y_total = flip_secondary_axis?
     max(angle_height, endstop_height):
-    y_home-angle_height;
+    max(y_home-angle_height,0);
 
 module print(with_idler=false, with_endstop){
     difference(){
@@ -132,8 +150,8 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, with_end
             translate([0,0,0]) cube([slab_thickness, slab_width, slab_height]);
             //bolts
             translate([0,0,bolt_Z]){
-                translate([0,slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
-                translate([0,3*slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height);
+                translate([-e,slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height+2e);
+                translate([-e,3*slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height+2e);
             }
         }
         //if (print==false) translate([-7,0,0]) bolts();
@@ -146,8 +164,7 @@ module endstop_holder(){
     translate([slab_thickness,-clearance,-y_total]) rotate(90) 
         cube([slab_width+clearance,slab_thickness+2e,y_total]);
     if (!flip_secondary_axis) translate([slab_thickness,endstop_width-clearance,-y_total+endstop_height]) rotate([0,90,0]) rotate([0,0,-90]){
-        %import("lib/MakerBot_Endstop.stl");
-        endstop_holes();
+        endstop(endstop_model);
     }
 }
 
@@ -201,7 +218,8 @@ module rod_clamp(with_endstop=false){
         //nut & head traps
         translate([rodt/2+thickness,thickness,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
         translate([rodt/2+thickness,-thickness,height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
-        if (!flip_secondary_axis) translate([-rodt/2,-slab_width+rodt/2,-y_total]) cube([endstop_thickness*2,endstop_width+10,endstop_height]);
+        // what is this?
+        // if (!flip_secondary_axis) translate([-rodt/2,-slab_width+rodt/2,-y_total]) cube([endstop_thickness*2,endstop_width+10,endstop_height]);
     }
 }
 

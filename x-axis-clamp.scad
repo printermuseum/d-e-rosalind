@@ -100,8 +100,6 @@ module body(side="left", position = (external-2*profile_width)/2){
     echo (str("Idler Diameter: ",idler_diameter/2));
     tyzero = notchY+idler_diameter/2-alurodY;
     tensionerY= tyzero+x_carriage_size()[1]/2+tensioner_block_cap_size()[1]+belt_thickness;
-    translate([-230,notchY,0])cube(1);
-    translate([-230,0,0])cube(1);
     difference(){
         union(){
             whole();
