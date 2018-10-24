@@ -1,5 +1,15 @@
-* Endstops on the right side
+* DONE fix x-carriage z position on n1
+* DONE fix motor z position on n1
 * flip secondary axis
-* belts
-* bed
-* tests
+* fix bed assembly, include screws and springs
+* write tests
+    * Export the printer as stl
+    * Export all the parts separately
+    * Total volume of printer must be equal with sum of parts volume.
+    * If total_volume < parts_volume then there are overlaps and the build will fail.
+    * Same goes with parts that have sub-parts
+* clean up and comment the code
+* annotate the code with images
+* make belts look like realbelts
+* Endstops on the right side (I think the y enstops being on the max isn't optimal, dunno why)
+* maybe annotate with images

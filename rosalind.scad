@@ -159,7 +159,7 @@ module bed_positioned(){
 }
 
 module x_carriage_positioned(){
-    translate([profile_width+y_axis_clamp_x_offset()+positionX+x_home, Y+y_home+profile_width, external -y_axis_clamp_z_offset]) {
+    translate([profile_width+y_axis_clamp_x_offset()+positionX+x_home, Y+y_home+profile_width, externalZ -y_axis_clamp_z_offset]) {
         x_carriage(rails=false, bearings=true);
         if (flip_secondary_axis) translate([0,x_carriage_size()[1]/2,0]) bowden_extruder();
         else translate([0,-x_carriage_size()[1]/2,0]) mirror([0,1,0]) bowden_extruder();
@@ -169,7 +169,7 @@ module x_carriage_positioned(){
 module XYmotor(side="up"){
     nema_offset = [ -half_nema+profile_width+XY_motor_mount_slab_thickness(),
                     external-half_nema-profile_width,
-                    externalZ-profile_width-y_axis_clamp_z_offset-teeth_offset ];
+                    externalZ-y_axis_clamp_z_offset-teeth_offset-x_axis_clamp_size()[2]/2-idler_height+idler_flange_thickness ];
     
     translate(nema_offset) rotate([0,0,0]) {
         nema17(height=nema_length);

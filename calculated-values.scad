@@ -8,7 +8,10 @@ use <extruder-drive-direct.scad>
 //y_carriage_block_height = bearing_size(y_linear_bearing)[1] + 5 * ceil(minimum_thickness/2);
 
 //FIXME: refactor small_angle_fastener_height out.
-y_axis_clamp_z_offset = (max(nema_length+1/3*profile_width+x_axis_clamp_height()/2+10,profile_width+small_angle_fastener_height));
+y_axis_clamp_z_offset = max(
+        nema_length+1/3*profile_width+x_axis_clamp_height()/2+10,
+        profile_width+small_angle_fastener_height
+    );
 // y_axis_clamp_z_offset = profile_width+x_axis_clamp_height()/2+y_axis_clamp_size()[2]-y_axis_clamp_offset()[2];
 
 x_axis_clamp_small_offset = x_axis_clamp_size()[0]-x_axis_clamp_y_offset();
