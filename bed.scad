@@ -69,7 +69,7 @@ module bed(assembly_on_top = true){
     }
     //TODO: the beam overlaps one side of the bed assembly
     
-//    color("peru") translate([0,0,assembly_on_top?bed_assembly_thickness/2:-bed_profile/2]) cube([l,w,bed_assembly_thickness], center=true);
+    color("peru") translate([0,0,assembly_on_top?bed_assembly_thickness/2:-bed_profile/2]) cube([l,w,bed_assembly_thickness], center=true);
 }
 
 module xprofile(endstop_adjuster=false) { 

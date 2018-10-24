@@ -558,7 +558,7 @@ module print(plate=true, filler_block=true, idler=2){
     if(idler==2) translate([-20, 60, 0]) idler_608_v2_splitted();
 }
 
-function extruder_drive_size() = [nema17_width,extruder_drive_mount_plate_length, filament_offset[2]+4];
+function extruder_drive_size() = [nema17_width,extruder_drive_mount_plate_length, filler+filament_offset[2]+4];
 
 //compact_extruder(with_nema=false);
 //mirror([0,1,0]) 

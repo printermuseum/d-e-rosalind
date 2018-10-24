@@ -41,7 +41,7 @@ include <belt.scad>
 internal = external-profile_width*2;
 internalZ = externalZ-profile_width*2;
 
-positionY = 229; //max: 229
+positionY = 0; //max: 229
 positionX = 100;
 zposition = 0;
 
