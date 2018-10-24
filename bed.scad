@@ -33,7 +33,6 @@ bed();
  *
  *
  */
-function bed_x_clamps_offset() = lx/3;
 
 // module print_bed_clamps(){
 //     difference() {
@@ -91,7 +90,7 @@ module yprofile() {
 
 module xclamps(endstop_adjuster=false) {
     inner_clamp = bed_clamps_size()[1]-bed_clamps_size_outer();
-    translate([lx/2-bed_clamps_size()[0],-disty/2-inner_clamp,-bed_clamps_size()[2]/2]) mirror([0,1,0]) bed_clamps(endstop_adjuster);
+    translate(bed_x_clamps_position()) mirror([0,1,0]) bed_clamps(endstop_adjuster);
     internal = external - profile_width*2;
     translate([0,-internal/2+nema17_size(nema_length)[0]/2,0]) mirror([0,1,0]) leadscrew_nut_clamp();
 }
@@ -152,3 +151,6 @@ module support_beam() {
 
 
 function bed_size() = [lx,disty,0];
+function bed_x_clamps_position() = [lx/2-bed_clamps_size()[0],
+                                    -disty/2-bed_clamps_size()[1]+bed_clamps_size_outer(),
+                                    -bed_clamps_size()[2]/2];

@@ -225,7 +225,7 @@ module zclampsaxis(rods=false, endstop=false){
 
 module zclamp(rod=false, endstop=false){
     zclampx = profile_width+z_axis_clamp_x_mountpoint_offset();
-    translate([-bed_x_clamps_offset(),zclampx,0]) rotate([0,0,90]) {
+    translate([-bed_x_clamps_position()[0],zclampx,0]) rotate([0,0,90]) {
         z_axis_clamp(endstop);
         if (rod) color("silver") cylinder(d=z_rod_d, h=externalZ-profile_width/2);
     }

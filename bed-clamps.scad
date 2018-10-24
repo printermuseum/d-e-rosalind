@@ -146,9 +146,9 @@ module screws(){
 
 module screw(screw_length = 100){
 
-    translate([width/3,_length,height/2]) rotate([90,0,0]) {
-        translate([0,0,bolts]) cylinder(d=bolts+mtol, h=screw_length);
-        cylinder(d=9+mtol, h=bolts);
+    translate([width/3,_length+e,height/2]) rotate([90,0,0]) {
+        translate([0,0,bolts]) cylinder(d=bolts+mtol, h=screw_length+2e);
+        cylinder(d=2*bolts+mtol, h=bolts+e);
     }   
 }
 
@@ -158,8 +158,8 @@ module nutcatch(){
 
 module hole(tolerance = 1){
     if (rigid)
-        translate([0,0,height]) LM8UU(tolerance);
-    LM8UU(tolerance);
+        translate([0,0,height]) bearing(name="LM8UU", hull=true, tolerance = tolerance);
+    translate([0,0,-e]) bearing(name="LM8UU", hull=true, tolerance = tolerance);
 }
 
 
