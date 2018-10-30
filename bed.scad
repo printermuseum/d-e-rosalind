@@ -18,11 +18,12 @@ lx=bed_platform_length=="auto"?external-2*(45+5):bed_platform_length;
 ly=bed_platform_width=="auto"?autoy:bed_platform_width;
 
 half_nema=nema17_size(nema_length)[0]/2;
-disty=bed_platform_supports==2?min(autoy,bed_platform_width):external-profile_width-nema17_size()[0]-bed_profile-leadscrew[0]*2;
+disty=bed_platform_supports==2?
+    min(autoy,bed_platform_width):
+    external-profile_width-nema17_size()[0]-bed_profile-leadscrew[0]*2;
 
 if (bed_platform_width<autoy) echo("Warning: build platform too small");
 
-bed_level_slack = 12;
 screw3_angle_center = 10; //the distance from the center of the hole to the edge of the aluminum extrusion for the angle that holds the bed on the right.
 
 //print_support_beams();
@@ -47,11 +48,10 @@ module print_support_beams(){
     translate([-150,150,0]) rotate(90) mirror([0,1,0]) support_beam();
 }
 
-module bed(assembly_on_top = true){
-    l = assembly_on_top ? lx+2*bed_profile     : bed_platform_length+bed_profile/4;
-    w = assembly_on_top ? disty : disty-bed_profile*2+bed_profile/4;
-    assy = assembly_on_top ? "on top" : "sandwiched" ;
-    echo(str("Bed wood size (",assy,"): ", l,"x",w));
+module bed(){
+    l = lx+2*bed_profile;
+    w = bed_platform_supports==2?disty:disty-(disty-heated_bed_width)/2;
+    echo(str("Bed wood size: ", l,"x",w));
     
     translate([0,0,-bed_profile/2]){
         xprofile(true); 
@@ -61,7 +61,21 @@ module bed(assembly_on_top = true){
     
     x_offset = (l - heated_bed_length)/2 - bed_profile - screw3_angle_center;
     
-    color("LightGrey") translate([0,0,heated_bed_thickness/2+bed_level_slack]) cube([heated_bed_length,heated_bed_width,heated_bed_thickness], center=true);
+    color("LightGrey") translate([0,0,heated_bed_thickness/2+insulation_thickness+bed_levelling_tolerance]) heated_bed_pcb();
+
+    module bed_screw(){
+        translate([heated_bed_length/2-bed_screws*1.5,heated_bed_width/2-bed_screws*1.5, -bed_assembly_thickness]){
+                cylinder(d=bed_screws, h=bed_assembly_thickness*2); //let's have more than enough height
+        } 
+    }
+    module heated_bed_pcb(){
+        difference(){
+            cube([heated_bed_length,heated_bed_width,heated_bed_thickness], center=true);
+            // 3 screws
+            bed_screw(); mirror() bed_screw();
+            mirror([0,1,0]) {translate([-bed_platform_length/2 - 3*bed_screws,0,0]) bed_screw();}
+        }
+    }
     
     if ((bed_platform_length>250 || bed_platform_width>250) && bed_platform_width-heated_bed_width > 50 && bed_platform_length-heated_bed_length > 50) {
         support_beam();
@@ -69,7 +83,23 @@ module bed(assembly_on_top = true){
     }
     //TODO: the beam overlaps one side of the bed assembly
     
-    color("peru") translate([0,0,assembly_on_top?bed_assembly_thickness/2:-bed_profile/2]) cube([l,w,bed_assembly_thickness], center=true);
+    insulation_translation = [0, -(disty-heated_bed_width)/4, insulation_thickness/2 + bed_levelling_tolerance];
+
+    color("peru") translate(insulation_translation) cube([l, w, insulation_thickness], center=true);
+
+    glass_translation = [0, 0, insulation_thickness+glass_thickness/2+heated_bed_pcb_thickness+bed_levelling_tolerance];
+    % color("white") translate(glass_translation) cube([heated_bed_length,heated_bed_width-6*bed_screws,glass_thickness], center=true);
+    //The glass needs to not be over the bed screws otherwise the bolts have nowhere to go when the springs are compressed.
+    //2 bed screws (one on each side) and another for tolerance and all this x2 so that we can fit the heads.
+
+    translate([lx/2, (ly-disty-bed_clamps_size_back()[1]-3*profile_width)/2, -profile_width]) bed_support_brick();
+    //the y of the above statement is the average y dimension of the following statements (simplified)
+    translate([-lx/2-profile_width, -disty/2, -profile_width]) bed_support_brick();
+    translate([-lx/2-profile_width, ly-disty/2-bed_clamps_size_back()[1]-3*profile_width, -profile_width]) bed_support_brick();
+}
+
+module bed_support_brick(){
+    cube([profile_width,profile_width*3,profile_width]);
 }
 
 module xprofile(endstop_adjuster=false) { 
@@ -83,8 +113,9 @@ module xprofile(endstop_adjuster=false) {
     }
     xclamps(); mirror() xclamps(endstop_adjuster);
 }
+
 module yprofile() {
-    color("silver") translate([(lx-bed_profile)/2,ly/2-disty/2-bed_clamps_size_back()[1],0]) rotate([0,90,90]) 2020Profile(ly); 
+    color("silver") translate([(lx-bed_profile)/2, ly/2-disty/2-bed_clamps_size_back()[1], 0]) rotate([0,90,90]) bed_profile(ly); 
 //    yclamps(); mirror([0,1,0]) yclamps();
 }
 
@@ -99,6 +130,7 @@ module yclamps() {
     inner_clamp = bed_clamps_size()[1]-bed_clamps_size_outer();
     translate([lx/2+inner_clamp+bed_profile,ly/3,-bed_clamps_size()[2]/2]) rotate([0,0,-90]) bed_clamps();
 }
+
 
 module support_beam() {
     

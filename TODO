@@ -1,6 +1,5 @@
 * DONE fix x-carriage z position on n1
 * DONE fix motor z position on n1
-* flip secondary axis
 * fix bed assembly, include screws and springs
 * write tests
     * Export the printer as stl
@@ -11,5 +10,7 @@
 * clean up and comment the code
 * annotate the code with images
 * make belts look like realbelts
+* flip secondary axis
 * Endstops on the right side (I think the y enstops being on the max isn't optimal, dunno why)
 * maybe annotate with images
+* fix yellow 2020 in bed assembly
