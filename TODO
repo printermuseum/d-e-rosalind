@@ -2,6 +2,7 @@
 * DONE fix motor z position on n1
 * DONE fix bed assembly,// include screws and springs
 * DONE move x-carriage belts to the outside slot
+* Fix the endstop-hitting protrusion of x-carriage 
 * write tests
     * Export the printer as stl
     * Export all the parts separately

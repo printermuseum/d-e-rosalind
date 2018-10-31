@@ -93,20 +93,20 @@ translate([-offset-e,fastener_width/4+thickness/2+bolt/3,_height/2]) rotate([0,9
     }
 }
 
-module z_axis_screw_clamp(height=_height, pillow_thickness=3){
+module z_axis_screw_clamp(height=_height, pillow_thickness=3, save_material=false){
     distance = nema17_size(nema_length)[0]/2; //distance from plate face to center of leadscrew
     plate(distance);
     bearing = bearing_size(leadscrew_bearing);
     bod = bearing[1];
     bh = bearing[2];
     height_diff = _height-height;
-    translate([0,0,height_diff]) difference(){
+    difference(){
         union(){
-            cylinder(d=bod+pillow_thickness,h=height);
+            translate([0,0,height_diff]) cylinder(d=bod+pillow_thickness,h=height);
             translate([-distance,-(bod+pillow_thickness)/2,0]) cube([distance, bod+pillow_thickness, _height]);
             // translate([-bod/2,0,_height/2-height_diff]) cube([bod, bod+pillow_thickness, _height], center=true);
         }
-        cylinder(d=bod+0.5,h=save_material?height:bh);
+        translate([0, 0, height_diff-e]) cylinder(d=bod+0.5,h=(save_material?height:bh)+2e);
     }
 }
 

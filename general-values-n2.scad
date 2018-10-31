@@ -102,7 +102,7 @@ motor_shaft_hole = 24;
 nema_shaft = 21; //22
 
 // leadscrew sizes
-leadscrew = [8,8,400];
+leadscrew = [8,8,300];
 leadscrew_nut_d = 22;
 leadscrew_nut_h = 15;
 leadscrew_nut_flange_thickness = 4;

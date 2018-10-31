@@ -71,9 +71,9 @@ x_carriage_positioned();
 motors();
 bed_positioned();
 
-extruder_motor_x = profile_width+extruder_drive_size()[0]/2+frame_angle_fastener_side;
+extruder_motor_x = profile_width+extruder_drive_size()[1]/2+frame_angle_fastener_side;
 extruder_motor_y = profile_width;
-extruder_motor_z = external-profile_width-nema17_size()[0];
+extruder_motor_z = externalZ-profile_width-nema17_size()[0]/2;
 
 translate([extruder_motor_x, extruder_motor_y, extruder_motor_z]) rotate(90) extruder_drive(true, true);
 
@@ -89,7 +89,7 @@ module extruder_drive() {
 module Zmotor() {
         translate([0,0,nema_length]) nema17(height=nema_length);
         translate([0,0,nema_length+nema_shaft/2]) coupler();
-        rotate(90) translate([0,0,externalZ-profile_width/2-z_axis_clamp_size()[2]/2]) z_axis_screw_clamp();
+        rotate(90) translate([0,0,externalZ-profile_width/2-z_axis_clamp_size()[2]/2]) z_axis_screw_clamp(externalZ-nema_length-nema_shaft-leadscrew[2]+bearing_size(leadscrew_bearing)[2], save_material=true);
         color("Gainsboro") translate([0,0,nema_length+nema_shaft]) cylinder(d=leadscrew[0], h=leadscrew[2]);
 }
 
