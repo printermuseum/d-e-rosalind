@@ -23,7 +23,7 @@ custom_profile_slot_thickness = 3.65;
 bed_profile=20;
 
 // size of the bed platform
-bed_platform_length = 200; //length or "auto"
+bed_platform_length = "auto"; //length, "auto" or "max"
 bed_platform_width = 250; //length or "auto"
 
 // cantilever or supported at both ends?
@@ -83,7 +83,7 @@ minimum_thickness = 4;
 frame_bolts = 5;
 
 // diameter of bolts used to fasten parts on the bed platform
-bed_screws = 3;
+bed_screws = 5;
 
 // diameter of bolts used to fasten printed parts together (not all parts honor this yet)
 part_bolts = 3;
@@ -191,14 +191,6 @@ drive_gear_hobbed_radius = 6.35 / 2;
 drive_gear_hobbed_offset = 3.2;
 drive_gear_length = 13;
 drive_gear_tooth_depth = 0.2;
-
-//globals - do not edit
-y_clamps_angle_height = max(profile_width/2,idler_diameter+3);
-y_clamps_slab_height = profile_width-acrylic_position+y_clamps_angle_height;
-x_carriage_rod_distance = 2*y_rod_d+4*minimum_thickness+x_rod_d;
-echo(str("x_carriage_rod_distance = ", x_carriage_rod_distance ));
-
-extruder_drive_thickness = minimum_thickness + drive_gear_length - drive_gear_hobbed_offset - 0.5;
 
 //openscad tolerances
 e=0.01;

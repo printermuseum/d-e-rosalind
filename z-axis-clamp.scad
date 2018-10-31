@@ -3,6 +3,7 @@ include <calculated-values.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <mechanical.scad>
 use <lib/utl.NEMA.scad>
+use <bed-clamps.scad>
 
 // options
 save_material = true;
@@ -22,7 +23,9 @@ thickness = minimum_thickness-1;
 rod = z_rod_d;
 bolt = frame_bolts;
 _height = bolt+8;
-fastener_width=_height*3+bolt*2;
+
+
+fastener_width=min(_height*3+bolt*2, _bed_platform_length/2-bed_profile*2-2e);
 rodt = rod + mtol/2;
 boltt = bolt+mtol;
 fins = rod*1.5;

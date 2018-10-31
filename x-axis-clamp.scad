@@ -6,6 +6,7 @@ use <lib/functions.scad>
 use <belt.scad>
 use <y-axis-clamp.scad>
 include <calculated_values.scad>
+include <calculated_values2.scad>
 
 mtol = 1; //bolt tolerance
 rail_tolerance = 0.2;

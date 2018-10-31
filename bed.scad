@@ -1,5 +1,6 @@
 include <lib/Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
 include <general-values.scad>
+include <calculated-values.scad>
 use <bed-clamps.scad>
 use <leadscrew-nut-clamp.scad>
 use <z-axis-clamp.scad>
@@ -14,7 +15,7 @@ use <aluminium-profile.scad>
 //This is the max Y dimension when the constraining factor is the Z leadscrews
 autoy=external-2*profile_width-nema17_size(nema_length)[0]-leadscrew_nut_d;
 
-lx=bed_platform_length=="auto"?external-2*(45+5):bed_platform_length;
+lx=_bed_platform_length;
 ly=bed_platform_width=="auto"?autoy:bed_platform_width;
 
 half_nema=nema17_size(nema_length)[0]/2;
@@ -85,21 +86,49 @@ module bed(){
     
     insulation_translation = [0, -(disty-heated_bed_width)/4, insulation_thickness/2 + bed_levelling_tolerance];
 
-    color("peru") translate(insulation_translation) cube([l, w, insulation_thickness], center=true);
+    support_brick_1_offset = [lx/2, (ly-disty-bed_clamps_size_back()[1]-3*profile_width)/2, -profile_width];
+    support_brick_2_offset = [-lx/2-profile_width, -disty/2, -profile_width];
+    support_brick_3_offset = [-lx/2-profile_width, ly-disty/2-bed_clamps_size_back()[1]-3*profile_width, -profile_width];
+
+    color("peru") difference(){
+        translate(insulation_translation) cube([l, w, insulation_thickness], center=true);
+        translate(support_brick_1_offset) bed_screws();
+        translate(support_brick_2_offset) bed_screws();
+        translate(support_brick_3_offset) bed_screws();
+    } 
 
     glass_translation = [0, 0, insulation_thickness+glass_thickness/2+heated_bed_pcb_thickness+bed_levelling_tolerance];
     % color("white") translate(glass_translation) cube([heated_bed_length,heated_bed_width-6*bed_screws,glass_thickness], center=true);
     //The glass needs to not be over the bed screws otherwise the bolts have nowhere to go when the springs are compressed.
     //2 bed screws (one on each side) and another for tolerance and all this x2 so that we can fit the heads.
 
-    translate([lx/2, (ly-disty-bed_clamps_size_back()[1]-3*profile_width)/2, -profile_width]) bed_support_brick();
+    translate(support_brick_1_offset) bed_support_brick();
     //the y of the above statement is the average y dimension of the following statements (simplified)
-    translate([-lx/2-profile_width, -disty/2, -profile_width]) bed_support_brick();
-    translate([-lx/2-profile_width, ly-disty/2-bed_clamps_size_back()[1]-3*profile_width, -profile_width]) bed_support_brick();
+    translate(support_brick_2_offset) bed_support_brick();
+    translate(support_brick_3_offset) bed_support_brick();
 }
 
 module bed_support_brick(){
-    cube([profile_width,profile_width*3,profile_width]);
+    difference(){
+        cube([profile_width,profile_width*3,profile_width]);
+        bed_screws();
+        translate([-e, profile_width/2, profile_width/2]) rotate([0,90,0]) {
+            cylinder(d=frame_bolts, h=2*profile_width);
+            cylinder(d=2*frame_bolts, h=frame_bolts);
+        }
+        translate([-e, 5*profile_width/2, profile_width/2]) rotate([0,90,0]) {
+            cylinder(d=frame_bolts, h=2*profile_width);
+            cylinder(d=2*frame_bolts, h=frame_bolts);
+        }
+    }
+}
+
+module bed_screws(){
+    translate([profile_width/2, 3*profile_width/2, -e]) {
+        cylinder(d=bed_screws, h=profile_width+insulation_thickness+bed_levelling_tolerance+2e);
+        translate([0, 0, profile_width+insulation_thickness+bed_levelling_tolerance+2e-bed_screws]) cylinder(d1=bed_screws, d2=2*bed_screws, h=bed_screws );
+        cylinder(d=3*bed_screws, h=2*bed_screws);
+    }
 }
 
 module xprofile(endstop_adjuster=false) { 

@@ -11,6 +11,12 @@
 * annotate the code with images
 * make belts look like realbelts
 * flip secondary axis
+* refactor to use includes 
+    * use includes everywhere instead of use
+    * have separate files for printing/previewing each part
+    * have a print_all file
+    * have ready made most used plates (20x20, 30x30)
+    * move calculations out of general values
 * Endstops on the right side (I think the y enstops being on the max isn't optimal, dunno why)
 * maybe annotate with images
 * fix yellow 2020 in bed assembly

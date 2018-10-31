@@ -140,6 +140,7 @@ teeth_offset = 14;
 belt_width = 6;
 belt_thickness = 1.36;
 belt_pitch = 2;
+belt_distance = minimum_thickness;
 
 // bronze bushings 
 bushings_d = 11.95;
@@ -179,15 +180,6 @@ drive_gear_hobbed_radius = 6.35 / 2;
 drive_gear_hobbed_offset = 3.2;
 drive_gear_length = 13;
 drive_gear_tooth_depth = 0.2;
-
-//globals - do not edit
-y_clamps_angle_height = profile_width/2;
-y_clamps_slab_height = profile_width/2+acrylic_position+y_clamps_angle_height;
-x_carriage_rod_distance = 2*y_rod_d+4*minimum_thickness+x_rod_d;
-echo(str("x_carriage_rod_distance = ", x_carriage_rod_distance ));
-belt_distance = minimum_thickness;
-
-extruder_drive_thickness = minimum_thickness + drive_gear_length - drive_gear_hobbed_offset - 0.5;
 
 //openscad tolerances
 e=0.01;

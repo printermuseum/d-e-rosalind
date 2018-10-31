@@ -2,7 +2,7 @@ include <general-values.scad>
 use <mechanical.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <x-axis-clamp.scad>
-
+include <calculated-values-2.scad> 
 use <lib/functions.scad>
 
 sthick = max(minimum_thickness,x_rod_d*0.75);
