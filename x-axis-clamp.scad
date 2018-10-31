@@ -5,8 +5,7 @@ use <x-carriage.scad>
 use <lib/functions.scad>
 use <belt.scad>
 use <y-axis-clamp.scad>
-include <calculated_values.scad>
-include <calculated_values2.scad>
+include <calculated-values-2.scad>
 
 mtol = 1; //bolt tolerance
 rail_tolerance = 0.2;
@@ -100,7 +99,7 @@ module body(side="left", position = (external-2*profile_width)/2){
     sig = side=="right"?1:-1;
     echo (str("Idler Diameter: ",idler_diameter/2));
     tyzero = notchY+idler_diameter/2-alurodY;
-    tensionerY= tyzero+x_carriage_size()[1]/2+tensioner_block_cap_size()[1]+belt_thickness;
+    tensionerY= tyzero+x_carriage_size()[1]/2+tensioner_block_cap_size()[1]+tensioner_thickness;
     difference(){
         union(){
             whole();

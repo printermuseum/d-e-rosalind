@@ -146,7 +146,7 @@ module y_axis_clamps(){
 
 module motors(){ //translate([profile_width*1.5+angle_fastener_thickness,internal+profile_width/2-angle_fastener_thickness,internal+2*profile_width/3]) rotate([0,180,0]) nema17(height=nema_length);
     translate([0,0,0]) XYmotor();
-    translate([external,0,-belt_distance-minimum_thickness]) mirror() XYmotor("down");
+    translate([external,0,-belt_distance-belt_width]) mirror() XYmotor("down");
 }
 
 module acrylic_and_angles(){
@@ -183,7 +183,9 @@ module XYmotor(side="up"){
                       5*profile_width/4 ];
     
         x_clamp_idler = [ profile_width+y_axis_clamp_x_offset()-x_axis_clamp_width()/2-idler_diameter/3+belt_thickness, 
-                          positionY+y_home+profile_width+x_axis_clamp_idler_center()[1] ];
+                          positionY+y_home+profile_width+x_axis_clamp_idler_center()[0] ];
+
+        // color("red") translate([0, positionY+y_home+profile_width, externalZ-50]) cube(10);
         
         %translate([0,0,nema_offset[2]+teeth_offset]) {
             belt([[ nema_offset[0]-idler_diameter/2, nema_offset[1] ],  y_clamp_idler-[idler_diameter/2,0]]);
@@ -198,7 +200,8 @@ module XYmotor(side="up"){
         sig = side=="down"?-1:1;
         %translate([0,0,nema_offset[2]+teeth_offset+(-belt_distance-belt_width)*sig]) {
             belt([x_clamp_idler,
-                 [profile_width+y_axis_clamp_x_offset()+y_axis_clamp_idler_offset()[0]-idler_diameter/2, profile_width/2-y_axis_clamp_idler_offset()[0]]]);
+                 [profile_width+y_axis_clamp_x_offset()+y_axis_clamp_idler_offset()[0]-idler_diameter/2,
+                  -y_axis_clamp_idler_offset()[0]]]);
         }
     }
 }
