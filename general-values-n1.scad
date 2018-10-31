@@ -172,7 +172,8 @@ endstop_tolerance = 10;
 insulation_thickness = 3; //set to 0 if insulation does not protrude from the bed frame
 glass_thickness = 2; //set to 0 if no glass
 heated_bed_pcb_thickness = 3;
-bed_assembly_thickness = insulation_thickness + glass_thickness + heated_bed_pcb_thickness;
+bed_levelling_tolerance = 5;
+bed_assembly_thickness = insulation_thickness + glass_thickness + heated_bed_pcb_thickness + bed_levelling_tolerance;
 
 // drive gear
 extruder_bearing = "608";
