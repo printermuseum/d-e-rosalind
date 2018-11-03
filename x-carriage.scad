@@ -131,7 +131,7 @@ module whole(){
         translate([0,-tensioner_block_cap_thickness,0]) cap_screws();
     }
     if(onepiece) mirror([0,1,0]) pcb_slot();
-    endstop_extension();
+    //if (flip_secondary_axis) endstop_extension();
     
 }
 //positioning_spheres(true);

@@ -8,3 +8,4 @@ x_carriage_rod_distance = 2*y_rod_d+4*minimum_thickness+x_rod_d;
 echo(str("x_carriage_rod_distance = ", x_carriage_rod_distance ));
 
 extruder_drive_thickness = minimum_thickness + drive_gear_length - drive_gear_hobbed_offset - 0.5;
+

@@ -43,6 +43,7 @@ echo("x_home", x_home);
 echo("z_home", z_home);
 
 _bed_platform_length=bed_platform_length=="max"?external-2*(45+5):bed_platform_length=="auto"?heated_bed_length-2*profile_width:bed_platform_length;
+bed_assembly_thickness = insulation_thickness + glass_thickness + heated_bed_pcb_thickness + bed_levelling_tolerance;
 
 
 //y_max = external - profile_width - y_min;

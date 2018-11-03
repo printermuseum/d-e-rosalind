@@ -2,17 +2,17 @@
 * DONE fix motor z position on n1
 * DONE fix bed assembly,// include screws and springs
 * DONE move x-carriage belts to the outside slot
-* Fix the endstop-hitting protrusion of x-carriage 
+* DONE Fix the endstop-hitting protrusion of x-carriage 
+* clean up and comment the code
+* annotate the code with images
+* make belts look like realbelts
+* flip secondary axis
 * write tests
     * Export the printer as stl
     * Export all the parts separately
     * Total volume of printer must be equal with sum of parts volume.
     * If total_volume < parts_volume then there are overlaps and the build will fail.
     * Same goes with parts that have sub-parts
-* clean up and comment the code
-* annotate the code with images
-* make belts look like realbelts
-* flip secondary axis
 * refactor to use includes 
     * use includes everywhere instead of use
     * have separate files for printing/previewing each part
@@ -22,3 +22,4 @@
 * Endstops on the right side (I think the y enstops being on the max isn't optimal, dunno why)
 * maybe annotate with images
 * fix yellow 2020 in bed assembly
+* make wide printing modules (such as dual e-3d v6) protrude (or create an installable extension to x-carriage) so that they hit the endstop on time.
