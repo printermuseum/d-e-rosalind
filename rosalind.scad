@@ -20,7 +20,7 @@
 
                                                                             */
 
-use <aluminium-profile.scad>
+use <vitamins/aluminium-profile.scad>
 use <angle-fastener.scad>
 use <x-axis-clamp.scad>
 use <z-axis-clamp.scad>

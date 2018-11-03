@@ -7,13 +7,13 @@ use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <angle-fastener.scad>
-use <aluminium-profile.scad>
+use <vitamins/aluminium-profile.scad>
 
 //This is the max Y dimension when the constraining factor are the Z rails, which probably never is
-//autoy=external-2*profile_width-2*z_axis_clamp_x_mountpoint_offset()-bed_clamps_size()[1];
+//autoy=external-2*bed_profile-2*z_axis_clamp_x_mountpoint_offset()-bed_clamps_size()[1];
 
 //This is the max Y dimension when the constraining factor is the Z leadscrews
-autoy=external-2*profile_width-nema17_size(nema_length)[0]-leadscrew_nut_d;
+autoy=external-2*bed_profile-nema17_size(nema_length)[0]-leadscrew_nut_d;
 
 lx=_bed_platform_length;
 ly=bed_platform_width=="auto"?autoy:bed_platform_width;
@@ -21,7 +21,7 @@ ly=bed_platform_width=="auto"?autoy:bed_platform_width;
 half_nema=nema17_size(nema_length)[0]/2;
 disty=bed_platform_supports==2?
     min(autoy,bed_platform_width):
-    external-profile_width-nema17_size()[0]-bed_profile-leadscrew[0]*2;
+    external-bed_profile-nema17_size()[0]-bed_profile-leadscrew[0]*2;
 
 if (bed_platform_width<autoy) echo("Warning: build platform too small");
 
@@ -86,9 +86,9 @@ module bed(){
     
     insulation_translation = [0, -(disty-heated_bed_width)/4, insulation_thickness/2 + bed_levelling_tolerance];
 
-    support_brick_1_offset = [lx/2, (ly-disty-bed_clamps_size_back()[1]-3*profile_width)/2, -profile_width];
-    support_brick_2_offset = [-lx/2-profile_width, -disty/2, -profile_width];
-    support_brick_3_offset = [-lx/2-profile_width, ly-disty/2-bed_clamps_size_back()[1]-3*profile_width, -profile_width];
+    support_brick_1_offset = [lx/2, (ly-disty-bed_clamps_size_back()[1]-3*bed_profile)/2, -bed_profile];
+    support_brick_2_offset = [-lx/2-bed_profile, -disty/2, -bed_profile];
+    support_brick_3_offset = [-lx/2-bed_profile, ly-disty/2-bed_clamps_size_back()[1]-3*bed_profile, -bed_profile];
 
     color("peru") difference(){
         translate(insulation_translation) cube([l, w, insulation_thickness], center=true);
@@ -110,23 +110,23 @@ module bed(){
 
 module bed_support_brick(){
     difference(){
-        cube([profile_width,profile_width*3,profile_width]);
+        cube([bed_profile,bed_profile*3,bed_profile]);
         bed_screws();
-        translate([-e, profile_width/2, profile_width/2]) rotate([0,90,0]) {
-            cylinder(d=frame_bolts, h=2*profile_width);
+        translate([-e, bed_profile/2, bed_profile/2]) rotate([0,90,0]) {
+            cylinder(d=frame_bolts, h=2*bed_profile);
             cylinder(d=2*frame_bolts, h=frame_bolts);
         }
-        translate([-e, 5*profile_width/2, profile_width/2]) rotate([0,90,0]) {
-            cylinder(d=frame_bolts, h=2*profile_width);
+        translate([-e, 5*bed_profile/2, bed_profile/2]) rotate([0,90,0]) {
+            cylinder(d=frame_bolts, h=2*bed_profile);
             cylinder(d=2*frame_bolts, h=frame_bolts);
         }
     }
 }
 
 module bed_screws(){
-    translate([profile_width/2, 3*profile_width/2, -e]) {
-        cylinder(d=bed_screws, h=profile_width+insulation_thickness+bed_levelling_tolerance+2e);
-        translate([0, 0, profile_width+insulation_thickness+bed_levelling_tolerance+2e-bed_screws]) cylinder(d1=bed_screws, d2=2*bed_screws, h=bed_screws );
+    translate([bed_profile/2, 3*bed_profile/2, -e]) {
+        cylinder(d=bed_screws, h=bed_profile+insulation_thickness+bed_levelling_tolerance+2e);
+        translate([0, 0, bed_profile+insulation_thickness+bed_levelling_tolerance+2e-bed_screws]) cylinder(d1=bed_screws, d2=2*bed_screws, h=bed_screws );
         cylinder(d=3*bed_screws, h=2*bed_screws);
     }
 }
@@ -151,7 +151,7 @@ module yprofile() {
 module xclamps(endstop_adjuster=false) {
     inner_clamp = bed_clamps_size()[1]-bed_clamps_size_outer();
     translate(bed_x_clamps_position()) mirror([0,1,0]) bed_clamps(endstop_adjuster);
-    internal = external - profile_width*2;
+    internal = external - bed_profile*2;
     translate([0,-internal/2+nema17_size(nema_length)[0]/2,0]) mirror([0,1,0]) leadscrew_nut_clamp();
 }
 

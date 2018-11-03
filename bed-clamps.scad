@@ -4,7 +4,7 @@ use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <bed.scad>
-use <aluminium-profile.scad>
+use <vitamins/aluminium-profile.scad>
 
 //for bigger structures add more stiffness by clamping at
 //the bottom of the bed too.

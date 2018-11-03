@@ -9,13 +9,13 @@ externalZ = 400;
 profile_width=20;
 
 // choose frame aluminum profile section
-// leave empty for classic T-Slot or provide
+// write "t-slot" for classic T-Slot or provide
 // dxf file of section.
 // 
 // custom_profile="lib/alu_section_40.dxf"; 
 
 // T-Slots available 20x20, 40x40
-custom_profile=""; 
+custom_profile="t-slot"; 
 custom_profile_slot_width=8.4;
 custom_profile_slot_thickness = 3.65;
 

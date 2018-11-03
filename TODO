@@ -23,3 +23,4 @@
 * maybe annotate with images
 * fix yellow 2020 in bed assembly
 * make wide printing modules (such as dual e-3d v6) protrude (or create an installable extension to x-carriage) so that they hit the endstop on time.
+* fix acrylic angles

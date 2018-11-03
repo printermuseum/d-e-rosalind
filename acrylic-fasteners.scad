@@ -1,37 +1,81 @@
+/**
+* This file contains all kinds of parts that have anything 
+* to do with the aluminium profile or the acrylic sheets 
+* enclosing the printer
+*
+*/
+
 use <angle-fastener.scad>
 include <general-values.scad>
-use <aluminium-profile.scad>
+use <vitamins/aluminium-profile.scad>
 
+
+/* Basic fastener dimensions */
 height = 30;
 width = 12;
 thickness = 3;
 
+/* Print or preview */
+
+// print();
 preview();
 
+
+////////// MODULES ///////////
+
+/**
+* Render a preview of the acrylic fastener for development purposes
+*
+*/
 module preview(){
+    // acrylic clips don't work if smaller than 15mm
     if (profile_width-acrylic_position > 15) acrylic_clip();
     translate([50,50,0]) aluminium_cap(true);
+    translate([0,40,0]) slot_cover(15, 14, 1.9);
+    translate([-20,40,0]) slot_cover_ribbon();
 }
 
+/**
+* Render the fastener laid out in a way that it is most easily printable
+*
+*/
 module print(){
     translate([30,0,0]) rotate([0,90,0]) acrylic_angles_bottom();
     translate([-60,0,0]) rotate([0,90,0]) acrylic_clip();
 }
 
+/**
+* Fastener for the acrylic block at the bottom of the cube. Assumes that the bottom 
+* acrylic sheet will sit flush with the bottom of the cube, so this module
+* ignores `acrylic_position`
+*
+*/
 module acrylic_angles_bottom(){
-    angle_fastener([3,35,20],profile_width/2,8,profile_width/2,4, stiffeners = 2);
+    angle_fastener([3,35,20],profile_width/2,8,profile_width/2,4, stiffeners = 2, multiple_holes = false);
 }
 
+/**
+* Fastener for the acrylic block at the sides of the cube. This takes into 
+* consideration the `acrylic_position` variable in order to determine its size
+*
+*/
 module acrylic_angles(){
-    angle_fastener([3,profile_width-acrylic_position,20],profile_width/4,8,profile_width/2,4, stiffeners = 2);
+    angle_fastener([3,profile_width-acrylic_position,20],profile_width/4,8,profile_width/2,4, stiffeners = 2, multiple_holes = false);
 }
 
+/**
+* Shows a short part of aluminium profile for use as a boolean subtrahend
+*
+*/
 module profile(){
    # translate([0,0,0]) rotate([0,270,0]) rotate(90) aluminium_profile();
 }
 
-//profile();
-
+/**
+* Clip for fastening the acrylic sheets on the side of the printer without
+* screwing them on the aluminium profile. Useful for some kinds of aluminium
+* profiles that do not allow t-slot nut on all sides
+*/
 module acrylic_clip(){
     scale([1,1.2,1]) difference() { translate([0,acrylic_position,0]) {
             cube([width,thickness,height]);
@@ -49,14 +93,15 @@ module acrylic_clip(){
     }
 }
 
-//acrylic_clip();
-
-//translate([0,-profile_width/2+0.5,-profile_width-0.8]) rotate([90,0,0]) profile();
-//rotate([0,90,0]) translate([0,-custom_profile_slot_width/2,0]) slot_cover(15, 14, 1.9);
-
-//rotate([0,90,0]) slot_cover_ribbon();
-
-
+/**
+* Plastic part that covers the slot of the aluminium profile.
+* Useful if you want to route cables through the t-slot.
+*
+* @param length The length of the part measured along the long axis of the t-slot
+* @param width  The width of the slot to be covered. Defaults to the profile slot width
+* @param thickness  The thickness of the slot 
+*
+*/
 module slot_cover(length=10, width=custom_profile_slot_width, thickness=custom_profile_slot_thickness){
     tolerance=-0.15;
     psw = width-tolerance;
@@ -78,6 +123,10 @@ module slot_cover(length=10, width=custom_profile_slot_width, thickness=custom_p
     
 }
 
+/**
+* Same as slot_cover but has a slot for a ribbon cable on the outer side
+*
+*/
 module slot_cover_ribbon(){
     slot_cover();
     difference(){
@@ -87,6 +136,15 @@ module slot_cover_ribbon(){
     }
 }
 
+/**
+* Butt cap for the t-slot. Only for the large solar panel profiles
+* for the time being
+*
+* @param down boolean   The caps of the bottom side have holes to accomodate
+*                       rubber feet with alignment screws. If down is *true* 
+*                       then the part is printed with holes
+*
+*/
 module aluminium_cap(down=false){
     difference(){ 
         union() {
