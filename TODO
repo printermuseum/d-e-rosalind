@@ -3,7 +3,7 @@
 * DONE fix bed assembly,// include screws and springs
 * DONE move x-carriage belts to the outside slot
 * DONE Fix the endstop-hitting protrusion of x-carriage 
-* clean up and comment the code
+* DOING clean up and comment the code
 * annotate the code with images
 * make belts look like realbelts
 * flip secondary axis

@@ -21,7 +21,7 @@ thickness = 3;
 preview();
 
 
-////////// MODULES ///////////
+/* Modules */
 
 /**
 * Render a preview of the acrylic fastener for development purposes

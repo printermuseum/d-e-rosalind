@@ -1,3 +1,18 @@
+/**
+* Printable filler "pipes" to adapt the inner diameter of
+* bearings to the diameter of bolts you happen to have 
+* lying around.
+*
+*/
+
+
+/**
+* Thickness of flange for the adapters. The flange allows unflanged bearings
+* to be used with timing belts
+*
+* @param flange_thickness float  The thickness of the printed flange 
+*
+*/
 flange_thickness=1;
 
 spacer(16,4,7);
@@ -5,6 +20,7 @@ spacer(16,4,7);
 translate ([30,0,0]) M3_627_flanged(1);
 translate ([60,0,0]) M3_627_flanged(1);
 
+//TODO: comment these modules
 module M3_688_flanged(double=false){
     translate([0,0,flange_thickness]) difference() {
         union(){
