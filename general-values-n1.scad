@@ -35,6 +35,11 @@ heated_bed_width = 330;
 heated_bed_length = 330;
 heated_bed_thickness = 3;
 
+// can we get the glass over the bed mounting screws?
+// most beds need a little drilling for that. If you are
+// not up to it just set `bed_countersunk_screws` to false
+bed_countersunk_screws = true;
+
 // Turn the x-carriage around. Unsupported
 // FIXME: when true the belts are not visualized correctly on
 flip_secondary_axis=false; 
