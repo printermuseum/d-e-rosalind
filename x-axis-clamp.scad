@@ -3,7 +3,7 @@ include <general-values.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <x-carriage.scad>
 use <lib/functions.scad>
-use <belt.scad>
+use <vitamins/belt.scad>
 use <y-axis-clamp.scad>
 include <calculated-values-2.scad>
 

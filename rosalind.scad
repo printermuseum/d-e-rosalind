@@ -36,7 +36,7 @@ include <general-values.scad>
 use <extruder-drive-geared.scad>
 use <extruder-drive-direct.scad>
 use <bowden-extruder.scad>
-include <belt.scad>
+include <vitamins/belt.scad>
 
 internal = external-profile_width*2;
 internalZ = externalZ-profile_width*2;
