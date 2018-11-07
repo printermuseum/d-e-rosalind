@@ -60,9 +60,7 @@ module cyclops_bowden(){
     translate([0,0,-x_carriage_size()[2]/2]) {
         slab();
         cyclops_assembly();
-        // This is a fully CSG solution that didn't pan out. I might revisit later.
-        // translate([0,w,30+z_offset]) nozzle_cooling();  //WIP
-        // translate([0,w,30+z_offset]) mount_balcony();
+        // mount_balcony();
     }
 }
 
@@ -78,8 +76,6 @@ module cyclops_assembly(){
     // include for licensing reasons. You can find it here (https://www.thingiverse.com/thing:1018957)
     // and can put it in the CC-NC directory 
     translate([0,w+6,z_offset]) rotate([0,0,180]) print_part();;
-//    color("DarkGrey") translate([0,w+19/2+cap_w*1.5,z_offset+15]) rotate([90,0,0]) fan(fan50x14);
-//    translate([-27.5,18.5+w,z_offset-12.5]) import("lib/CC-SA/50to30.STL"); //TODO: call scad function not stl!!
     half_fan = 11/2; notch = 1; y_offset=w+heatsink_size[1]+nozzle_cooling_cyclops_size[1]-notch;
     translate([0, y_offset, 5]) import("lib/nozzle_cooling_cyclops.stl");
     // upright fan (extruded material cooler)
@@ -121,20 +117,7 @@ module mount_balcony(){
             translate([8.5,15,0]) cylinder(d=3+mtol, h=10);
         }
     }
-    half(); mirror() half();
-}
-
-/**
-* Another nozzle cooling solution fully designed in OpenSCAD (WIP)
-*
-*/
-module nozzle_cooling(){
-    csize2 = [2,40,50];
-    translate(csize - csize2 - [0,-20,0]) cube(csize2);
-    translate(csize - csize2 + [5,20,0]) cube(csize2+[0,0,10]);
-    translate([0,20,14]) rotate([180,0,0]) base();
-//    translate([l/2+5,-40/6,-3.5]) cube([5,40,10.5]);
-//    translate([l+2.4,40/3,-10]) rotate([0,210,0]) rotate(90) nozzle_cooling_fan_duct();
+    translate([0,w,30+z_offset]){ half(); mirror() half();}
 }
 
 /**
