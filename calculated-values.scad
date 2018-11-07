@@ -1,3 +1,9 @@
+/**
+* This file contains value calculations that are being used 
+* throughout the printer
+*
+*/
+
 include <general-values.scad>
 use <x-axis-clamp.scad>
 use <y-axis-clamp.scad>
@@ -5,14 +11,11 @@ use <x-carriage.scad>
 use <extruder.scad>
 use <extruder-drive-direct.scad>
 
-//y_carriage_block_height = bearing_size(y_linear_bearing)[1] + 5 * ceil(minimum_thickness/2);
-
 //FIXME: refactor small_angle_fastener_height out.
 y_axis_clamp_z_offset = max(
         nema_length+1/3*profile_width+x_axis_clamp_height()/2+10,
         profile_width+small_angle_fastener_height
     );
-// y_axis_clamp_z_offset = profile_width+x_axis_clamp_height()/2+y_axis_clamp_size()[2]-y_axis_clamp_offset()[2];
 
 x_axis_clamp_small_offset = x_axis_clamp_size()[0]-x_axis_clamp_y_offset();
 extruder_filler = (extruder_nema_length-(profile_width-acrylic_position));
@@ -33,7 +36,6 @@ y_max = external - 2*profile_width - y_axis_clamp_y_min() - max(y_axis_clamp_y_m
 echo("y_min", y_min);
 echo("y_max", y_max);
 
-// echo("aaa",-y_axis_clamp_y_min() - max(y_axis_clamp_y_min(), endstop_height));
 z_home = external-y_axis_clamp_z_offset-x_carriage_size()[2]/2-extruder_offset-bed_assembly_thickness;
 y_home = flip_secondary_axis?y_max:y_min;
 x_home = x_axis_clamp_size()[1]/2+x_carriage_size()[0]/2; //this starts from the center of the Y rods
@@ -45,14 +47,8 @@ echo("z_home", z_home);
 _bed_platform_length=bed_platform_length=="max"?external-2*(45+5):bed_platform_length=="auto"?heated_bed_length-2*profile_width:bed_platform_length;
 bed_assembly_thickness = insulation_thickness + glass_thickness + heated_bed_pcb_thickness + bed_levelling_tolerance;
 
-
-//y_max = external - profile_width - y_min;
-
-//echo(extruder_drive_size());
-
-// echo(str("Z home = ", z_home));
-// echo(str("Y home = ", y_home));
-
-
-//unused
+/* unused */
 //bottom_Y_rail_Z = external-y_axis_clamp_z_offset-x_carriage_rod_distance/2-bed_profile/2;
+// y_axis_clamp_z_offset = profile_width+x_axis_clamp_height()/2+y_axis_clamp_size()[2]-y_axis_clamp_offset()[2];
+// y_carriage_block_height = bearing_size(y_linear_bearing)[1] + 5 * ceil(minimum_thickness/2);
+//y_max = external - profile_width - y_min;

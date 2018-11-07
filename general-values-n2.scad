@@ -41,7 +41,7 @@ heated_bed_thickness = 3;
 bed_countersunk_screws = true;
 
 // Turn the x-carriage around. Unsupported
-// FIXME: when true the belts are not visualized correctly on
+// FIXME: when true the belts are not visualized correctly
 flip_secondary_axis=false; 
 
 // extruder drive type, geared or direct. 

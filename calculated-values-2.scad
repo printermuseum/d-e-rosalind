@@ -1,5 +1,7 @@
 /**
- * we have two in order to avoid recursion
+ * This file just contains some more calculated values that 
+ * I couldn't add to `calculated_values.scad` because they 
+ * caused recursion
  */
 
 y_clamps_angle_height = max(profile_width/2,idler_diameter+3);
