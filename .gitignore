@@ -4,5 +4,6 @@ temp/
 .DS_Store
 ._.DS_Store
 lib/unlicensed
+lib/CC-NC
 *.bak
 _autosave*
