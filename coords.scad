@@ -1,3 +1,10 @@
+/**
+* This file is an attempt to refactor all calculated values to anchor on 
+* several well defined origin points instead of calculating everything from 
+* 0,0 every time. Unused as of now.
+*
+*/
+
 include <general-values.scad>
 include <calculated-values.scad>
 use <z-axis-clamp.scad>
