@@ -1,3 +1,12 @@
+/**
+* This file is derived from schlotzz's direct-drive extruder so it's licensed CC-BY-SA 3.0
+* and not GPL2 as is the rest of Rosalind.
+*
+* It provides a modified extruder drive with mounting holes that fit the frame exactly.
+* there is also an optional filler block that makes sure the motors don't protrude
+* out of the acrylic enclosure
+*
+*/
 include <general-values.scad>
 use <bed.scad>
 use <z-axis-clamp.scad>
@@ -14,6 +23,11 @@ translate([xy/2,0,plate_thickness/2]) plate(top=true, zeroz=true, thickness=plat
 //translate([xy,0,h/2]) cube([xy,xy,h],center=true);
 translate() frame_mount();
 
+/**
+* The extruder drive part that attaches to the motor including 
+* a mounting block for attaching to the printer main frame
+*
+*/
 module frame_mount()
 {
     epsilon = 0.01;
@@ -68,6 +82,17 @@ module frame_mount()
 				}
 	}
 }
+
+/**
+* Size of the extruder drive (including the motor)
+*
+* @return array3 Width, length and height of the extruder drive including the motor
+*/
 function extruder_drive_size() = [nema17_size(nema_length)[0],extruder_drive_mount_plate_length(), 151.006];
 
+/**
+* Returns the x dimension of the extruder drive mounting plate
+*
+* @return float The x dimension of the extruder drive mounting plate 
+*/
 function extruder_drive_mount_plate_length() = (external/2-profile_width)-frame_angle_fastener_side-bed_size()[0]/3-z_axis_clamp_size()[1]/2;

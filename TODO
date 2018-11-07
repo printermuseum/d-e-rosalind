@@ -4,6 +4,7 @@
 * DONE move x-carriage belts to the outside slot
 * DONE Fix the endstop-hitting protrusion of x-carriage 
 * DOING clean up and comment the code
+* Show the LCD on the main rosalind model
 * annotate the code with images
 * make belts look like realbelts
 * flip secondary axis

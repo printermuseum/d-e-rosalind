@@ -7,6 +7,11 @@
 
 include <general-values.scad>
 
+/* Print */
+translate([-60,-4,0]) rotate([0,0,180]) support();
+left_lcd_support();
+
+/* Modules */
 
 module body()
 {
@@ -103,9 +108,6 @@ module left_lcd_support()
         translate([-4,58,20]) rotate([0,90,0]) cylinder( h=4, r=7, $fn=30); 
     }
 }
-
-translate([-60,-4,0]) rotate([0,0,180]) support();
-left_lcd_support();
 
  
 
