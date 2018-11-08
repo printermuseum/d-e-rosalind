@@ -26,3 +26,5 @@ size = [6.5,50,36];
 angle_fastener(size, 33, 8);
 use <x-axis-clamp.scad>
 translate([-10,30,0]) rotate ([0,0,90]) x_axis_clamp();
+
+angle_fastener([3,profile_width*0.9,profile_width/2],profile_width/2+acrylic_position,frame_bolts,profile_width*0.9,4, stiffeners = 2);

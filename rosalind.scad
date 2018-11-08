@@ -37,6 +37,9 @@ use <extruder-drive-geared.scad>
 use <extruder-drive-direct.scad>
 use <bowden-extruder.scad>
 include <vitamins/belt.scad>
+use <LCD-cover-ORIGINAL-MK3.scad>
+use <lcd-supports.scad>
+use <lib/lcd_case.scad>
 
 internal = external-profile_width*2;
 internalZ = externalZ-profile_width*2;
@@ -78,6 +81,8 @@ extruder_motor_z = externalZ-profile_width-nema17_size()[0]/2;
 translate([extruder_motor_x, extruder_motor_y, extruder_motor_z]) rotate(90) extruder_drive(true, true);
 
 translate([external-extruder_motor_x, extruder_motor_y, extruder_motor_z]) mirror([1,0,0]) rotate(90)  extruder_drive(true, true);
+
+lcd_display_assembly();
 
 module extruder_drive() {
     if (extruder_drive == "geared")
@@ -259,4 +264,12 @@ module YAxisClampP(rotY=0,rotZ,idler = false, endstop = false){
 module 2YaxisClamps(rotY, endstop=false){
     YAxisClampP(rotY, rotZ=0, idler = true, endstop = endstop?flip_secondary_axis:false);
     translate([0,external,0]) mirrory() YAxisClampP(rotY, rotZ=0, endstop = endstop?!flip_secondary_axis:false);  
+}
+
+module lcd_display_assembly(){
+    // translate([external-lcd_cover_size()[0]/2-profile_width, external+lcd_cover_size()[1], 0]) rotate([120, 0, 0]) lcd_cover();
+    translate([external-profile_width, external, 0]) lcd_supports();
+
+    translate([external-profile_width-105, external+38, 20]) rotate([270+45, 0, 0]) rotate(180) lcd_display();
+    translate([external-profile_width-105, external+45, 55]) rotate([135, 0, 0]) rotate(180) lcd_cover();
 }

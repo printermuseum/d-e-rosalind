@@ -197,3 +197,10 @@ module lcd_cover(){
 module print(){
     lcd_cover();
 }
+
+/**
+* Return the size of the lcd cover
+*
+* @return array3 the size of the lcd cover
+*/
+function lcd_cover_size() = [155, 60, 15];

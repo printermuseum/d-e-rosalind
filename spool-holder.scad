@@ -1,8 +1,13 @@
+/**
+* A cylindrical spool holder that mounts on the 
+* aluminium frame
+*
+*/
 include <general-values.scad>
 
-d = 48;
-h = 100;
-t = 6;
+d = 48; // diameter of the spool hole
+h = 100; // length of the spool holder cylinder
+t = 6; // Thickness of the wall of the cylinder
 
 fh = profile_width-acrylic_position; //flange height
 flange_thickness = 10;
@@ -10,8 +15,16 @@ flange_thickness = 10;
 profile_width=40;
 frame_bolts=8;
 
-side_mounted();
+plain();
+// side_mounted();
+// straight_mounted();
 
+/**
+* Just a plain cylinder with a mounting hole
+*
+* @param h float Height of the cylinder
+*
+*/
 module plain(h=h){
     translate([0,0,h]) mirror([0,0,1]) difference(){
         cylinder(d=d, h=h);
@@ -20,6 +33,12 @@ module plain(h=h){
     }
 }
 
+/**
+* A spool holder mounted to the side of the cylinder.
+* Some alu profiles don't have nut slots on all 4 sides so this 
+* design accomodates for that case.
+*
+*/
 module side_mounted(){
     plain(h+fh);
     hull(){
@@ -38,9 +57,22 @@ module side_mounted(){
         translate([-tt+d/2,-2*d,-1]) cube([d,d,h]);
     }
     module hole(){
-        translate([d-tt,fh*1.5,fh-acrylic_position]) rotate([0,90,0]) cylinder(d=frame_bolts, h=50);
-        translate([d-tt,fh*1.5,fh-acrylic_position]) rotate([0,90,0]) cylinder(d=frame_bolts*2, h=d/2);
+        translate([d-tt,fh*1.5,profile_width/2]) rotate([0,90,0]) cylinder(d=frame_bolts, h=50);
+        translate([d-tt,fh*1.5,profile_width/2]) rotate([0,90,0]) cylinder(d=frame_bolts*2, h=d/2);
     }
 }
 
+/**
+* Spool holder with mounting plate
+* that mounts perpendicular to the frame
+*
+*/
+module straight_mounted(){
+    difference(){
+        cube([profile_width, 3*d, minimum_thickness]);
+        translate([profile_width/2, profile_width/2, -e]) cylinder(d=frame_bolts, h=minimum_thickness+2e);
+        translate([profile_width/2, 3*d - profile_width/2, -e]) cylinder(d=frame_bolts, h=minimum_thickness+2e);
+    }
+    translate([profile_width/2, 1.5*d, 0]) plain();
 
+}

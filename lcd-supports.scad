@@ -7,11 +7,19 @@
 
 include <general-values.scad>
 
-/* Print */
-translate([-60,-4,0]) rotate([0,0,180]) support();
-left_lcd_support();
+/* Print or Preview */
+// translate([-60,-4,0]) rotate([0,0,180]) support();
+//left_lcd_support();
+lcd_supports();
 
 /* Modules */
+
+module lcd_supports(){
+    translate([-180, 61.5, 0]){ 
+        rotate([90, 0, 90]) left_lcd_support();
+        translate([140,0,0]) rotate([90, 0, 90]) support();
+    }
+}
 
 module body()
 {
@@ -51,7 +59,7 @@ module body()
 
 module support()
 {
-    difference() 
+    translate([0,1,0]) difference() 
     {
     
         union()
@@ -62,9 +70,9 @@ module support()
         }
         
         // lower angled part cut
-        translate([-75,-2,-1])  cube([20,14,15]);    
-        translate([-70,-2,-1]) cube([20,14,15]);    
-        translate([-50,-16.3,-1]) rotate([0,0,45]) cube([20,20,15]);    
+//        translate([-75,-2,-1])  cube([20,14,15]);    
+//        translate([-70,-2,-1]) cube([20,14,15]);    
+//        translate([-50,-16.3,-1]) rotate([0,0,45]) cube([20,20,15]);    
         
         translate([-76.5,-2,-1]) cube([15,40,15]);    
         
@@ -89,9 +97,9 @@ module support()
         
     }
     // mount
-    translate([-61.5,12,10]) difference(){
+    translate([-61.5,0,0]) difference(){
         rotate([0,0,0]) cube([minimum_thickness,26,30]);
-        translate([-1,15,20]) rotate([0,90,0]) cylinder(d=frame_bolts+mtol, h=15);
+        translate([-1,profile_width/2,20]) rotate([0,90,0]) cylinder(d=frame_bolts+mtol, h=15);
     }
 }
 
@@ -109,19 +117,9 @@ module left_lcd_support()
     }
 }
 
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/**
+* Return the size of the lcd supports
+*
+* @return Return the size of the lcd supports 
+*/
+function lcd_support_size() = [40, 65, 55];
