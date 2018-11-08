@@ -40,14 +40,21 @@ include <vitamins/belt.scad>
 use <LCD-cover-ORIGINAL-MK3.scad>
 use <lcd-supports.scad>
 use <lib/lcd_case.scad>
+use <faceplate.scad>
 
-internal = external-profile_width*2;
+// calculate the width of the printer without the aluminium frame 
+internal = external-profile_width*2; 
+
+// the printer is square when viewed top-down but it can have a different height
 internalZ = externalZ-profile_width*2;
 
+// Set up the position of the nozzle
+// The units are relative to the home position (i.e. 0,0 is a valid value)
 positionY = 0; //max: 229
 positionX = 100;
 zposition = 0;
 
+// if the Y axis is flipped then the actual Y might be the revers of positionY
 Y = flip_secondary_axis?-positionY:positionY;
 
 //echo (str("Z Home: ",z_home));
@@ -84,6 +91,12 @@ translate([external-extruder_motor_x, extruder_motor_y, extruder_motor_z]) mirro
 
 lcd_display_assembly();
 
+faceplate_positioned();
+
+/**
+* Render the extruder drive 
+*
+*/
 module extruder_drive() {
     if (extruder_drive == "geared")
         extruder_drive_geared();
@@ -91,6 +104,11 @@ module extruder_drive() {
         extruder_drive_direct();
 }
 
+/**
+* Render one z-axis motor along with a (smooth) representation
+* of the Z leadscrew
+*
+*/
 module Zmotor() {
         translate([0,0,nema_length]) nema17(height=nema_length);
         translate([0,0,nema_length+nema_shaft/2]) coupler();
@@ -98,6 +116,10 @@ module Zmotor() {
         color("Gainsboro") translate([0,0,nema_length+nema_shaft]) cylinder(d=leadscrew[0], h=leadscrew[2]);
 }
 
+/**
+* Render the aluminium frame 
+*
+*/
 module frame(){
     translate([0,0,externalZ/2]){
         //Z
@@ -120,6 +142,14 @@ module frame(){
     }
 }
 
+/**
+* Render the clamps that hold the x-axis in place and move
+* along the y axis (y-carriage)
+*
+* @param flip bool Whether the y-axis is flipped to the opposite direction
+*                  or not. 
+*
+*/
 module y_carriage(flip=false){
     x1 = flip?internal-y_axis_clamp_x_offset():y_axis_clamp_x_offset();
     x2 = flip?y_axis_clamp_x_offset():internal-y_axis_clamp_x_offset();
@@ -136,6 +166,10 @@ module y_carriage(flip=false){
     
 }
 
+/**
+* Render the frame-mounted clamps that hold the Y-axis rails in place
+*
+*/
 module y_axis_clamps(){
     2YaxisClamps();
     translate([external,0,0]) mirror([1,0,0]) 2YaxisClamps(endstop=true);
@@ -149,20 +183,35 @@ module y_axis_clamps(){
     }
 }
 
+/**
+* Render the X and Y motors
+*
+*/
 module motors(){ //translate([profile_width*1.5+angle_fastener_thickness,internal+profile_width/2-angle_fastener_thickness,internal+2*profile_width/3]) rotate([0,180,0]) nema17(height=nema_length);
     translate([0,0,0]) XYmotor();
     translate([external,0,-belt_distance-belt_width]) mirror() XYmotor("down");
 }
 
+/**
+* Render the angles that fasten the acrylic enclosure in place 
+*
+*/
 module acrylic_and_angles(){
     translate([profile_width,acrylic_position,internal]) rotate([0,0,0]) mirror() angle_fastener([3,profile_width-acrylic_position,20],profile_width/4,8,4, stiffeners = 2);
 }
 
-
+/**
+* Render the bed assembly in it's right place
+*
+*/
 module bed_positioned(){
     translate([external/2,external/2,z_home-zposition]) bed();
 }
 
+/**
+* Render the x-carriage (the part that carries the nozzle around) at it's final position
+*
+*/
 module x_carriage_positioned(){
     translate([profile_width+y_axis_clamp_x_offset()+positionX+x_home, Y+y_home+profile_width, externalZ -y_axis_clamp_z_offset]) {
         x_carriage(rails=false, bearings=true);
@@ -171,6 +220,14 @@ module x_carriage_positioned(){
     }
 }
 
+/**
+* Render one of the motors that move the X and Y axes. In CoreXY configuration both motors
+* work to move both axes.
+*
+* @param side string One of the XY motors is a bit lower as it moves the lower belt. This
+*                    parameter controls which one the render motor is.
+*
+*/
 module XYmotor(side="up"){
     nema_offset = [ -half_nema+profile_width+XY_motor_mount_slab_thickness(),
                     external-half_nema-profile_width,
@@ -211,12 +268,24 @@ module XYmotor(side="up"){
     }
 }
 
+/**
+* Render the clamps that hold the z-axis smooth rails in place
+*
+*/
 module zclamps(){
     zclampz = profile_width/2-z_axis_clamp_size()[2]/2;
     translate([0,0,zclampz]) zclampslevel(true);
     translate([0,0,zclampz+internalZ+profile_width+z_axis_clamp_size()[2]]) mirror([0,0,1]) zclampslevel(endstop=true);
 }
 
+/**
+* Render the clamps that hold the z-axis smooth rails in place for the top or bottom of the printer
+* this module is then translated and called again for the other "level"
+*
+* @param rods    bool Whether to render the steel rails
+* @param endstop bool Whether this level has the endstop holding clamp or not (usually on the upper level)
+*
+*/
 module zclampslevel(rods=false, endstop=false){
     translate([external/2,0,0]){
         zclampsaxis(rods, endstop);
@@ -226,11 +295,28 @@ module zclampslevel(rods=false, endstop=false){
     }
 }
 
+/**
+* Render the clamps that hold the z-axis smooth rails in place for a single axis
+* this module is then translated and called again for the other axis and then for
+* top/bottom
+*
+* @param rods    bool Whether to render the steel rails
+* @param endstop bool Whether this axis has the endstop holding clamp or not (usually on the upper level)
+*
+*/
 module zclampsaxis(rods=false, endstop=false){
     zclamp(rods, endstop);
     mirror() zclamp(rods);
 }
 
+/**
+* Render a single z-axis smooth rail clamp
+*
+* @param rod     bool   Whether to render the steel rail 
+* @param endstop bool  Whether this particular clamp has an endstop holder extension
+*
+* @return  
+*/
 module zclamp(rod=false, endstop=false){
     zclampx = profile_width+z_axis_clamp_x_mountpoint_offset();
     translate([-bed_x_clamps_position()[0],zclampx,0]) rotate([0,0,90]) {
@@ -239,6 +325,10 @@ module zclamp(rod=false, endstop=false){
     }
 }
 
+/**
+* Render the aluminium frame on the X and Y axes.
+*
+*/
 module XYframe(){
     aluminium_profile(external-2*profile_width);
     translate([0,external-profile_width,0]) aluminium_profile(external-2*profile_width);
@@ -249,6 +339,10 @@ module XYframe(){
     // rotate([0,90,0]) translate([external/2-profile_width,profile_width,0]) angle_fastener([2.5,50,36],33,8);
 }
 
+/**
+* Render the angles that connect the X and Y aluminium profile parts
+*
+*/
 module XYangles(){
     l = frame_angle_fastener_side;
     rotate([0,0,-90]) translate([-profile_width,profile_width,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
@@ -257,19 +351,47 @@ module XYangles(){
     rotate([0,0,0]) translate([external-profile_width,profile_width,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
 }
 
+/**
+* Render one of the clamps that hold the y-axis smooth rods
+*
+* @param rotY      float     The rotation around Y of the specific clamp. Used to flip to render the opposite side (the other rail).
+* @param rotZ      float     The rotation around Z of the specific clamp. Used to flip to render the other end of this side. 
+* @param idler     bool      Whether this specific clamp has an idler shelf.
+* @param endstop   bool      Whether this specific clamp holds an endstop switch.
+*
+*/
 module YAxisClampP(rotY=0,rotZ,idler = false, endstop = false){
     translate([profile_width+y_axis_clamp_x_offset(),profile_width/2,externalZ-y_axis_clamp_z_offset]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp(idler, endstop=endstop);
 }
 
+/**
+* Render a side of y-rail clamps
+*
+* @param rotY     float  The rotation around Y of this side of rails
+* @param endstop  bool   Whether one of the clamps of this side holds and endstop switch
+*
+*/
 module 2YaxisClamps(rotY, endstop=false){
     YAxisClampP(rotY, rotZ=0, idler = true, endstop = endstop?flip_secondary_axis:false);
     translate([0,external,0]) mirrory() YAxisClampP(rotY, rotZ=0, endstop = endstop?!flip_secondary_axis:false);  
 }
 
+/**
+* Render the lcd display along with it's enclosure and frame mounts
+*
+*/
 module lcd_display_assembly(){
     // translate([external-lcd_cover_size()[0]/2-profile_width, external+lcd_cover_size()[1], 0]) rotate([120, 0, 0]) lcd_cover();
     translate([external-profile_width, external, 0]) lcd_supports();
 
     translate([external-profile_width-105, external+38, 20]) rotate([270+45, 0, 0]) rotate(180) lcd_display();
     translate([external-profile_width-105, external+45, 55]) rotate([135, 0, 0]) rotate(180) lcd_cover();
+}
+
+/**
+* Render the name faceplate of the printer
+*
+*/
+module faceplate_positioned(){
+    translate([external, external, externalZ-faceplate_size()[2]]) rotate([-90, 0, 0]) rotate(180) faceplate();
 }
