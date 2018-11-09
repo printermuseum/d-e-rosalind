@@ -26,7 +26,7 @@ rotate([90,180,90]) aluminium_profile(type="squar",100);
 */
 module aluminium_profile(length, type=custom_profile){
     color("silver") if (type=="t-slot"){
-        if (profile_width==20) translate([10,10,0]) 2020Profile(length); 
+        if (profile_width-20<1) translate([10,10,0]) 2020Profile(length); 
         else square_profile(length);
     } else if (custom_profile!="") {
         custom_alu_profile(length);

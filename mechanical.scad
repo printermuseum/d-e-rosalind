@@ -35,7 +35,8 @@ module bearing(id, od, h, hq=false, name=undef, flanged=false, hull=false, toler
         _h=name!=undef?value(name, bearings)[2]:h;
 
         //override specific dimensions if both name and dimensions are defined
-        __id=id==undef?_id:id;
+        __id=(id==undef?_id:id)+10*e;//10*e is in order to make sure the rails are not auto-unioned with the 
+                                     // bearings. This makes importing to blender for rendering easier
         __od=od==undef?_od:od;
         __h=h==undef?_h:h;
         

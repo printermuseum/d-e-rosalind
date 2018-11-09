@@ -148,18 +148,21 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, with_end
         translate([0,0,angle_height]) cube([profile_width/3,slab_width,0.01]);
     }
     
-    translate([-slab_thickness-rod/2,center?-slab_width/2:-slab_width+thickness,0]) {
-        difference(){
-            //slab
-            translate([0,0,0]) cube([slab_thickness, slab_width, slab_height]);
-            //bolts
-            translate([0,0,bolt_Z]){
-                translate([-e,slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height+2e);
-                translate([-e,3*slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height+2e);
+    difference(){
+        translate([-slab_thickness-rod/2,center?-slab_width/2:-slab_width+thickness,0]) {
+            difference(){
+                //slab
+                translate([0,0,0]) cube([slab_thickness, slab_width, slab_height]);
+                //bolts
+                translate([0,0,bolt_Z]){
+                    translate([-e,slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height+2e);
+                    translate([-e,3*slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height+2e);
+                }
             }
+            //if (print==false) translate([-7,0,0]) bolts();
+            if (with_endstop) endstop_holder();
         }
-        //if (print==false) translate([-7,0,0]) bolts();
-        if (with_endstop) endstop_holder();
+        translate([0,0,-e]) cylinder(d=rodt, h=slab_height+2e);
     }
 }
 

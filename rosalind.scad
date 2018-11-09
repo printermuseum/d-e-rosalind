@@ -345,10 +345,10 @@ module XYframe(){
 */
 module XYangles(){
     l = frame_angle_fastener_side;
-    rotate([0,0,-90]) translate([-profile_width,profile_width,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
-    rotate([0,0,90]) translate([external-profile_width,profile_width-external,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,-90]) translate([-profile_width-e,profile_width+e,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,90]) translate([external-profile_width-e,profile_width+e-external,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
     rotate([0,0,180]) translate([-profile_width,profile_width-external,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
-    rotate([0,0,0]) translate([external-profile_width,profile_width,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,0]) translate([external-profile_width-e,profile_width+e,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
 }
 
 /**
