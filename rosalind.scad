@@ -250,21 +250,21 @@ module XYmotor(side="up"){
 
         // color("red") translate([0, positionY+y_home+profile_width, externalZ-50]) cube(10);
         
-        %translate([0,0,nema_offset[2]+teeth_offset]) {
-            belt([[ nema_offset[0]-idler_diameter/2, nema_offset[1] ],  y_clamp_idler-[idler_diameter/2,0]]);
+        translate([0,0,nema_offset[2]+teeth_offset]) {
+            belt([[ nema_offset[0]-idler_diameter/2, nema_offset[1] ],  y_clamp_idler-[idler_diameter/2,0]], show_belts = show_belts);
             
             rad = (idler_diameter/2 + belt_thickness/2);
             
             belt([y_clamp_idler-[0, rad],
-                 [external-y_clamp_idler[0], y_clamp_idler[1]-rad]]);
+                 [external-y_clamp_idler[0], y_clamp_idler[1]-rad]], show_belts = show_belts);
             
-            belt([nema_offset+[idler_diameter/2,0],x_clamp_idler]);
+            belt([nema_offset+[idler_diameter/2,0],x_clamp_idler], show_belts = show_belts);
         }
         sig = side=="down"?-1:1;
-        %translate([0,0,nema_offset[2]+teeth_offset+(-belt_distance-belt_width)*sig]) {
+        translate([0,0,nema_offset[2]+teeth_offset+(-belt_distance-belt_width)*sig]) {
             belt([x_clamp_idler,
                  [profile_width+y_axis_clamp_x_offset()+y_axis_clamp_idler_offset()[0]-idler_diameter/2,
-                  -y_axis_clamp_idler_offset()[0]]]);
+                  -y_axis_clamp_idler_offset()[0]]], show_belts = show_belts);
         }
     }
 }

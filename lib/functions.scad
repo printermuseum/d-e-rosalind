@@ -30,3 +30,7 @@ module tol(axis){
     if (axis == Y) translate([0,-e,0]) children();
     if (axis == Z) translate([0,0,-e]) children();
 }
+
+module vitamin(){
+    if (show_vitamins) color(vitamins) children();
+}

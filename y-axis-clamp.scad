@@ -118,10 +118,10 @@ module _idler(){
         difference(){
             cube([idler_hole_offset,idler_shelf_t,profile_width/2]);
             transform() hole();
-            %transform() {
-                translate([0,0,idler_shelf_t]) cylinder(h=idler_height,d=idler_diameter);
-                translate([0,0,-idler_height]) cylinder(h=idler_height,d=idler_diameter);
-            }
+        }
+        vitamin() transform() {
+            translate([0,0,idler_shelf_t]) cylinder(h=idler_height,d=idler_diameter);
+            translate([0,0,-idler_height]) cylinder(h=idler_height,d=idler_diameter);
         }
         transform() {
             difference () {
@@ -211,7 +211,7 @@ module rod_clamp(with_endstop=false){
                 }
                 
                 translate([0,endstop_thickness-1,endstop_height]) rotate([-90,0,0]){
-                    %import("lib/MakerBot_Endstop.stl");
+                    %import("lib/MakerBot_Endstop.stl"); //TODO: this should be endstop()
                     endstop_holes();
                 }
             }

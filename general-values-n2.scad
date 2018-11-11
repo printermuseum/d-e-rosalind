@@ -202,3 +202,7 @@ e=0.01;
 2e=2*e;
 s= 0.01; //set positive to make sure all the parts are separate in the resulting stl
          //set negative to make sure it exports as one monolithic thing
+
+//whether to display vitamins or not
+show_vitamins = true;
+show_belts = true;

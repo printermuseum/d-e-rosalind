@@ -16,12 +16,13 @@
 * @param thickness float The thickness of the belt
 *
 */
-module belt(points, height=6, thickness=1){
-        for (i = [0:1:len(points)-2]){
-            hull(){
-                translate([points[i][0],points[i][1],0]) cylinder(d=thickness,h=height);
-                translate([points[i+1][0],points[i+1][1],0]) cylinder(d=thickness,h=height);
-            }
+module belt(points, height=6, thickness=1, show_belts = true){
+    include <../liblocal/colors.scad>
+    if (show_belts) color(belts) for (i = [0:1:len(points)-2]){
+        hull(){
+            translate([points[i][0],points[i][1],0]) cylinder(d=thickness,h=height);
+            translate([points[i+1][0],points[i+1][1],0]) cylinder(d=thickness,h=height);
         }
+    }
 }
 
