@@ -28,3 +28,4 @@
 * Create a nice render of rosalind (and make it easy to make new renders - different .scad files for each material)
 * Animation?
 * Screws and springs render (optional)
+* Holes for endstop mounting

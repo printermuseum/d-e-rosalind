@@ -41,6 +41,7 @@ use <LCD-cover-ORIGINAL-MK3.scad>
 use <lcd-supports.scad>
 use <lib/lcd_case.scad>
 use <faceplate.scad>
+include <liblocal/colors.scad>
 
 // calculate the width of the printer without the aluminium frame 
 internal = external-profile_width*2; 
@@ -65,7 +66,7 @@ translate([external/2,half_nema+profile_width,0]) Zmotor();
 if (bed_platform_supports==2) translate([external/2,-half_nema+profile_width+internal,0]) mirror([0,1,0]) Zmotor();
 
 //powerbrick
-translate([profile_width,profile_width+nema_length,0]) cube([240,130,50]);
+color(components) translate([profile_width+s,profile_width+nema_length,0]) cube([240,130,50]);
 
 frame();
 
@@ -124,9 +125,9 @@ module frame(){
     translate([0,0,externalZ/2]){
         //Z
         aluminium_profile(externalZ);
-        translate([0,external-profile_width,0]) aluminium_profile(externalZ);
-        translate([external-profile_width,external-profile_width,0]) aluminium_profile(externalZ);
-        translate([external-profile_width,0,0]) aluminium_profile(externalZ);
+        translate([0,external-profile_width+s,0]) aluminium_profile(externalZ);
+        translate([external-profile_width+s,external-profile_width+s,0]) aluminium_profile(externalZ);
+        translate([external-profile_width+s,0,0]) aluminium_profile(externalZ);
     }
     translate([(external)/2,0,externalZ]) rotate([0,90,0]){
         //X
@@ -320,7 +321,7 @@ module zclampsaxis(rods=false, endstop=false){
 module zclamp(rod=false, endstop=false){
     zclampx = profile_width+z_axis_clamp_x_mountpoint_offset();
     translate([-bed_x_clamps_position()[0],zclampx,0]) rotate([0,0,90]) {
-        z_axis_clamp(endstop);
+        z_axis_clamp(endstop, print = false);
         if (rod) color("silver") cylinder(d=z_rod_d, h=externalZ-profile_width/2);
     }
 }
@@ -345,10 +346,10 @@ module XYframe(){
 */
 module XYangles(){
     l = frame_angle_fastener_side;
-    rotate([0,0,-90]) translate([-profile_width-e,profile_width+e,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
-    rotate([0,0,90]) translate([external-profile_width-e,profile_width+e-external,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
-    rotate([0,0,180]) translate([-profile_width,profile_width-external,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
-    rotate([0,0,0]) translate([external-profile_width-e,profile_width+e,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,-90]) translate([-profile_width-s,profile_width+s,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,90]) translate([external-profile_width-s,profile_width+s-external,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,180]) translate([-profile_width-s,profile_width-external+s,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,0]) translate([external-profile_width-s,profile_width+s,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
 }
 
 /**

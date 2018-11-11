@@ -1,8 +1,9 @@
 include <lib/functions.scad>
 include <general-values.scad>
+include <liblocal/colors.scad>
 
 module LM10LUU(tolerance=0, length=55){
-    color("grey") cylinder(d=19+tolerance, h=length+e);
+    color(vitamins) cylinder(d=19+tolerance, h=length+e);
 }
 
 module LM8UU(tolerance=0){
@@ -106,5 +107,8 @@ bearings = [
 ];
 
 module coupler(from=5,to=8){
-    color("LightGrey") cylinder(h=25, d=18);
+    difference(){
+        color(vitamins) cylinder(h=25, d=18);
+        translate([0, 0, -e]) cylinder(h=25+2e, d=to+s+2e);
+    }
 }

@@ -1,3 +1,8 @@
+/**
+* Mounts for the z-axis smooth rods on the frame.
+* Includes mounting space for the z-axis endstop switch
+*
+*/
 include <general-values.scad>
 include <calculated-values.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
@@ -5,12 +10,12 @@ use <mechanical.scad>
 use <lib/utl.NEMA.scad>
 use <bed-clamps.scad>
 
-// options
+/* Constants */
 save_material = true;
 
-// start
-// z_axis_clamp();
-z_axis_screw_clamp();
+/* Print or preview */
+z_axis_clamp(endstop=true, print = false);
+// z_axis_screw_clamp();
 
 //print(true, thickener = false);
 //print_leadscrew_clamp(height=lead_screw_clamp_height, pillow_thickness=3);
@@ -19,11 +24,11 @@ z_axis_screw_clamp();
 //z_axis_clamp_internal(endstop = true);
 //rotate([0,90,0]) endstop_thickener();
 
+/* Calculated Values */
 thickness = minimum_thickness-1;
 rod = z_rod_d;
 bolt = frame_bolts;
 _height = bolt+8;
-
 
 fastener_width=min(_height*3+bolt*2, _bed_platform_length/2-bed_profile*2-2e);
 rodt = rod + mtol/2;
@@ -31,47 +36,78 @@ boltt = bolt+mtol;
 fins = rod*1.5;
 lead_screw_clamp_height = externalZ - nema_length - nema_shaft - leadscrew_length - (profile_width-_height)/2;
 
+/**
+* Render the z axis clamp laid out for easy 3D printing
+*
+* @param endstop  boolean   Whether to include extension and endstop switch mount.
+*                          Only one of the z-axis clamps has an endstop mount.
+*
+*/
 module print(endstop = false, thickener = true){
     rotate ([0,-90,0]) translate([thickness+rodt/2,0,0]) z_axis_clamp(endstop, print = true);
     if (thickener) translate([10,30,0]) rotate([0,90,0]) endstop_thickener();
 }
 
+/**
+* Render the part used to mount the leadscew to the frame
+* in a way that makes it easier to print
+*
+* @param height The height of the clamp
+*
+*/
 module print_leadscrew_clamp(height, pillow_thickness){
     rotate([180,0,0]) z_axis_screw_clamp(height, pillow_thickness);
 }
 
+/**
+* The part that mounts the vertical (z-axis) smooth rods
+* to the printer's frame
+*
+* @param endstop bool   Whether to include extension and endstop switch mount.
+*                       Only one of the z-axis clamps has an endstop mount.
+*
+*/
 module z_axis_clamp(endstop = false, print = true){
     z_axis_clamp_internal(endstop, print = print);
 }
 
+
+/**
+* The part that mounts the vertical (z-axis) smooth rods
+* to the printer's frame. Internal implementation rotated 
+* in a way that assists development.
+*
+* @param endstop bool   Whether to include extension and endstop switch mount.
+*                       Only one of the z-axis clamps has an endstop mount.
+*
+*/
 module z_axis_clamp_internal(endstop = false, print = true){
     ext_d = (rodt+thickness*2);
+    cylinder_height = endstop?externalZ-z_home-profile_width/2+_height/2-endstop_tolerance:_height;
     difference(){
         //clamp
         union() {
             //fins
             translate([rodt/2,-3*thickness/2,0]) cube([fins,thickness,_height]);
             translate([rodt/2,1*thickness/2,0]) cube([fins,thickness,_height]);
-            //pocket
-            cylinder_height = endstop?externalZ-z_home-profile_width/2+_height/2-endstop_tolerance:_height;
-            difference(){
-                hull(){
-                    cylinder(d=ext_d, h=cylinder_height );
-                    if (endstop) translate([-ext_d/2,-ext_d/2,0]) cube([thickness,ext_d,cylinder_height]);
-                }
-                cylinder(d=rodt, h=cylinder_height);
-                translate([0,-thickness/2,0]) cube([thickness*10,thickness,cylinder_height]);
+            hull(){
+                cylinder(d=ext_d, h=cylinder_height );
+                if (endstop) translate([-ext_d/2,-ext_d/2,0]) cube([thickness,ext_d,cylinder_height]);
             }
             if (endstop){
-                translate([-ext_d/2,endstop_width/2+endstop_offset,cylinder_height-endstop_height]) {
-                    % if (!print) translate([-endstop_thickness,0,0]) rotate([180,90,0]) rotate([0,0,90]) import("lib/MakerBot_Endstop.stl");
-                    translate([0,-endstop_width,0]) cube([5,endstop_width,endstop_height]);
-                    if (!print) endstop_thickener();
+                translate([-ext_d/2,endstop_width-endstop_offset,cylinder_height-endstop_height]) {
+                    rotationz = endstop_model=="makerbot" ? 90 : -90;
+                    % if (!print) translate([-endstop_thickness,0,0]) rotate([180,90,0]) rotate([0,0,90]) endstop(endstop_model);
+                    translate([0,-endstop_width,0]) {
+                        cube([5,endstop_width,endstop_height]);
+                        if (!print) endstop_thickener();
+                    }   
                 }
-                
             }
-            
         }
+        //pocket
+        translate([0,-thickness/2,-e]) cube([thickness*10,thickness,cylinder_height+2e]);
+        translate([0, 0, -e]) cylinder(d=rodt, h=cylinder_height+2e);
         //screw
         h=(thickness*2+rodt)*2;
         translate([rodt/2+fins/2,h/2,_height/2]) rotate([90,0,0]) cylinder(d=3+mtol, h=h);
@@ -83,16 +119,32 @@ module z_axis_clamp_internal(endstop = false, print = true){
     plate();
 }
 
+/**
+* The mounting plate, with holes for the frame-mounting screws
+*
+* @param offset float The distance between the axis of the rod and the
+*                     surface of the frame
+*
+*/
 module plate(offset=rodt/2+thickness){
     difference(){
         translate([-offset,-fastener_width/2,0]) cube([thickness, fastener_width, _height]);
         //screw
-translate([-offset-e,fastener_width/4+thickness/2+bolt/3,_height/2]) rotate([0,90,0]) cylinder(d=boltt, h=thickness+2e);
+        translate([-offset-e,fastener_width/4+thickness/2+bolt/3,_height/2]) rotate([0,90,0]) cylinder(d=boltt, h=thickness+2e);
         translate([-offset-e,-fastener_width/4-thickness/2-bolt/3,_height/2]) rotate([0,90,0]) cylinder(d=boltt, h=thickness+2e);
-
     }
 }
 
+/**
+* The part that holds the upper end of the leadscrew in place, via bearing
+*
+* @param height float The height of the part
+* @param pillow_thickness float The thickness of the plastic around the bearing
+* @param save_material bool Whether to fill the hole above the end of the leadscrew
+*                           with plastic to increase stiffness or not, to conserve
+*                           filament
+*
+*/
 module z_axis_screw_clamp(height=_height, pillow_thickness=3, save_material=false){
     distance = nema17_size(nema_length)[0]/2; //distance from plate face to center of leadscrew
     plate(distance);
@@ -110,13 +162,18 @@ module z_axis_screw_clamp(height=_height, pillow_thickness=3, save_material=fals
     }
 }
 
+/**
+* The mounting plate of the endstop switch might need to be thicker than the rest
+* of the clamp in order for the adjustment screw to squarely hit it. However including
+* this in the design itself would make the part unprintable without supports so we
+* will print it separately and glue it together.
+*
+*/
 module endstop_thickener(){
     difference(){
-        translate([-ext_d/2,endstop_width/2+endstop_offset,cylinder_height-endstop_height]) {
-            translate([-endstop_thickness,-endstop_width,0]) cube([endstop_thickness,endstop_width,endstop_height]);
-            %translate([-endstop_thickness,0,0]) rotate([180,90,0]) rotate([0,0,90]) import("lib/MakerBot_Endstop.stl");
-        }
-        if (makerbot_endstop) rotate([0,90,0]) {
+        translate([-endstop_thickness,0,0]) cube([endstop_thickness,endstop_width,endstop_height]);
+        // %translate([-endstop_thickness,0,0]) rotate([180,90,0]) rotate([0,0,90]) endstop(endstop_model);
+        if (endstop_model == "makerbot") rotate([0,90,0]) {
             translate([-3,-3,-15]) cylinder(d=4,h=30);
             translate([-14,-17,-15]) cylinder(d=4,h=30);
             translate([-14,-3,-15]) cylinder(d=4,h=30);
@@ -125,7 +182,19 @@ module endstop_thickener(){
     }
 }
 
-// functions
+/* functions */
 
+/**
+* The size of the z-axis smooth rod mounting clamp
+*
+* @return array3 The x, y and z dimensions of the part
+*/
 function z_axis_clamp_size() = [thickness+rodt+fins,fastener_width,_height];
+
+/**
+* The distance between the z-axis smooth rod center and the surface
+* of the frame. 
+*
+* @return float The distance between the rod axis and the frame
+*/
 function z_axis_clamp_x_mountpoint_offset() = rodt/2+thickness;

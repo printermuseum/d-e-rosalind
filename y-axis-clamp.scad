@@ -168,9 +168,10 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, with_end
 
 module endstop_holder(){
     clearance=flip_secondary_axis?0:rod;
-    translate([slab_thickness,-clearance,-y_total]) rotate(90) 
+    translate([slab_thickness,(slab_width-endstop_width)-clearance,-y_total]) rotate(90) 
         cube([slab_width+clearance,slab_thickness+2e,y_total]);
-    if (!flip_secondary_axis) translate([slab_thickness,endstop_width-clearance,-y_total+endstop_height]) rotate([0,90,0]) rotate([0,0,-90]){
+    more = y_total > 0 ? 0 : 2*thickness;
+    if (!flip_secondary_axis) translate([slab_thickness,slab_width-clearance-more,-y_total+endstop_height]) rotate([0,90,0]) rotate([0,0,-90]){
         endstop(endstop_model);
     }
 }
