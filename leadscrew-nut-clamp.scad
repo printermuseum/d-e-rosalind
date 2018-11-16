@@ -54,7 +54,7 @@ module print(){
 * @param with_nut bool Whether to print the nut itself or not.
 */
 module leadscrew_nut_clamp(with_nut = false){
-    translate([0,0,-bed_profile/2]) leadscrew_nut_clamp_internal();
+    translate([0,0,-bed_profile/2]) leadscrew_nut_clamp_internal(with_nut = with_nut);
 }
 
 /**

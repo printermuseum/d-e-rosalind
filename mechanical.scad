@@ -27,7 +27,7 @@ module 688Z(tolerance=0, hq=false){
 }
 
 module bearing(id, od, h, hq=false, name=undef, flanged=false, hull=false, tolerance = 0){
-    color("silver"){
+    color(vitamins){
         if (value(name, bearings)==undef) echo(str("<font color='red'>ERROR: no such bearing ",name," </font>"));
         
         //take values from library if name is defined

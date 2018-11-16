@@ -215,9 +215,9 @@ module yprofile() {
 */
 module xclamps(endstop_adjuster=false) {
     inner_clamp = bed_clamps_size()[1]-bed_clamps_size_outer()[1];
-    translate(bed_x_clamps_position()) mirror([0,1,0]) bed_clamps(endstop_adjuster);
+    translate(bed_x_clamps_position()) mirror([0,1,0]) bed_clamp(endstop_adjuster,bearing=true);
     internal = external - bed_profile*2;
-    translate([0,-internal/2+nema17_size(nema_length)[0]/2,0]) mirror([0,1,0]) leadscrew_nut_clamp();
+    translate([0,-internal/2+nema17_size(nema_length)[0]/2,0]) mirror([0,1,0]) leadscrew_nut_clamp(with_nut=true);
 }
 
 /**
@@ -227,7 +227,7 @@ module xclamps(endstop_adjuster=false) {
 */
 module yclamps() {
     inner_clamp = bed_clamps_size()[1]-bed_clamps_size_outer()[1];
-    translate([lx/2+inner_clamp+bed_profile,ly/3,-bed_clamps_size()[2]/2]) rotate([0,0,-90]) bed_clamps();
+    translate([lx/2+inner_clamp+bed_profile,ly/3,-bed_clamps_size()[2]/2]) rotate([0,0,-90]) bed_clamp(bearing=true);
 }
 
 /**

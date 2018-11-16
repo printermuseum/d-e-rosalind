@@ -12,7 +12,7 @@ use <vitamins/aluminium-profile.scad>
 
 /* Print or preview */
 
-preview(true);
+bed_clamp(endstop_adjuster=true, bearing=true);
 //print(endstop_adjuster = true);
 //rotate([90,0,0]) thickener();
 
@@ -69,17 +69,6 @@ module print(endstop_adjuster = false){
 }
 
 /**
-* Render a preview of the bed clamp for development purposes
-*
-* @param endstop_adjuster One of the bed clamps should have a
-*                         hole for the screw that hits the Z endstop
-*/
-module preview(endstop_adjuster = false){
-    back();
-    front(endstop_adjuster);
-}
-
-/**
 * Render the rounded part of the bed clamp. This is just cosmetic
 * It could well be a cube.
 *
@@ -131,11 +120,13 @@ module front(endstop_adjuster = false){
 *
 * @param endstop_adjuster bool One of the bed clamps should have a
 *                              hole for the screw that hits the Z endstop
+* @param bearing          bool Whether to display the linear bearing
 *
 */
-module bed_clamps(endstop_adjuster = false){
+module bed_clamp(endstop_adjuster = false, bearing = false){
     front(endstop_adjuster);
     back();
+    if(bearing) bearing(name=z_linear_bearing);
 }
 
 /**
