@@ -187,11 +187,11 @@ module bed_screws(){
 */
 module xprofile(endstop_adjuster=false) { 
     module bed_angle_fasterer(){
-        translate([(lx-2*bed_profile)/2,bed_profile/2,-bed_profile/2])
+        translate([(lx-2*bed_profile)/2-s,bed_profile/2+s,-bed_profile/2])
             angle_fastener(size=[2.5,1.5*bed_profile,bed_profile],hole_position=1.5*bed_profile);
     }
     translate([0,-disty/2+bed_profile/2,0]){
-        rotate([0,90,0]) color("silver") bed_profile(lx-2*bed_profile); 
+        translate([s,0,0]) rotate([0,90,0]) color("silver") bed_profile(lx-2*bed_profile-3*s); 
         bed_angle_fasterer(); mirror() bed_angle_fasterer();
     }
     xclamps(); mirror() xclamps(endstop_adjuster);
@@ -333,6 +333,6 @@ function bed_size() = [lx,disty,0];
 * @return array3 The coordinates of the center of the clamps
 *                (center of the hole) 
 */
-function bed_x_clamps_position() = [lx/2-bed_clamps_size()[0],
-                                    -disty/2-bed_clamps_size()[1]+bed_clamps_size_outer()[1],
+function bed_x_clamps_position() = [lx/2-bed_clamps_size()[0]-s,
+                                    -disty/2-bed_clamps_size()[1]+bed_clamps_size_outer()[1]-s,
                                     -bed_clamps_size()[2]/2];
