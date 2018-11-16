@@ -2,7 +2,8 @@
 * This file is derived from schlotzz's direct-drive extruder so it's licensed CC-BY-SA 3.0
 * and not GPL2 as is the rest of Rosalind.
 *
-* It provides a modified extruder drive with mounting holes that fit the frame exactly.
+* It provides a modified extruder drive mount for mounting the geared wade's extruder 
+* with mounting holes that fit the frame exactly.
 * there is also an optional filler block that makes sure the motors don't protrude
 * out of the acrylic enclosure
 *

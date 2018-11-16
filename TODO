@@ -29,3 +29,4 @@
 * Animation?
 * Screws and springs render (optional)
 * Holes for endstop mounting
+* Use the printable extruder drive with 1/3 ratio (https://github.com/AxMod3DPrint/Drakon-Extruder)

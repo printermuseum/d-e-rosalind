@@ -8,27 +8,35 @@
 include <general-values.scad>
 
 /* Print or Preview */
+
 // translate([-60,-4,0]) rotate([0,0,180]) support();
 //left_lcd_support();
 lcd_supports();
 
 /* Modules */
 
+/**
+* Render the lcd supports positioned as they are on the 
+* assembled printer
+*
+*/
 module lcd_supports(){
     translate([-180, 61.5, 0]){ 
-        rotate([90, 0, 90]) left_lcd_support();
-        translate([140,0,0]) rotate([90, 0, 90]) support();
+        translate([140,0,0]) rotate([90, 0, 90]) left_lcd_support();
+        rotate([90, 0, 90]) support();
     }
 }
 
+/**
+* The main body of the lcd support mounts
+*
+*/
 module body()
 {
-
     difference() 
         {
         // base block
         translate([-55,-2,0]) cube([69,81,10]); 
-
             union ()
             {
                 // outer body shape
@@ -56,7 +64,10 @@ module body()
 }
 
 
-
+/**
+* Body and original i3 mount points
+*
+*/
 module support()
 {
     translate([0,1,0]) difference() 
@@ -70,9 +81,10 @@ module support()
         }
         
         // lower angled part cut
-//        translate([-75,-2,-1])  cube([20,14,15]);    
-//        translate([-70,-2,-1]) cube([20,14,15]);    
-//        translate([-50,-16.3,-1]) rotate([0,0,45]) cube([20,20,15]);    
+        // not needed in rosalind
+        //translate([-75,-2,-1])  cube([20,14,15]);    
+        //translate([-70,-2,-1]) cube([20,14,15]);    
+        //translate([-50,-16.3,-1]) rotate([0,0,45]) cube([20,20,15]);    
         
         translate([-76.5,-2,-1]) cube([15,40,15]);    
         
@@ -104,6 +116,14 @@ module support()
 }
 
 
+/**
+* The left part has a protrusion that protects the 
+* sd card from accidental knocks
+* This forces the protrusion that mounts to the frame to be 
+* on the outside (left) of the lcd mount otherwise we are going to 
+* need to print upright (which is not going to print very well)
+*
+*/
 module left_lcd_support()
 {
     support();
