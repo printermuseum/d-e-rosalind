@@ -45,6 +45,21 @@ module tol(axis){
 
 include <../general-values.scad>
 include <colors.scad>
+
+/**
+* Print vitamins with a different color and only if `show_vitamins`
+* is true
+*
+*/
 module vitamin(){
     if (show_vitamins) color(vitamins) children();
+}
+
+/**
+* Print rails with a different color and only if `show_rails`
+* is true
+*
+*/
+module rail(){
+    if (show_rails) color(rails) children();
 }

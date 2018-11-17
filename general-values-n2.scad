@@ -206,3 +206,4 @@ s= 0.01; //set positive to make sure all the parts are separate in the resulting
 //whether to display vitamins or not
 show_vitamins = true;
 show_belts = true;
+show_rails = true;

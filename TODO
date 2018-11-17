@@ -7,6 +7,7 @@
 * DONE Show the LCD on the main rosalind model
 * make belts look like realbelts
 * flip secondary axis
+* Make sure the default state of all parts is `print()`
 * write tests
     * Export the printer as stl
     * Export all the parts separately
@@ -29,3 +30,7 @@
 * Screws and springs render (optional)
 * Holes for endstop mounting
 * Use the printable extruder drive with 1/3 ratio (https://github.com/AxMod3DPrint/Drakon-Extruder)
+* Fix Slic3r configuration to include single extruder and dual extruder configurations.
+* Support bushing configuration (see x-carriage.scad)
+** Move the lmu=true value to general-values
+** Pass it through module arguments instead of global
