@@ -2,6 +2,7 @@ X = 0; Y = 1; Z = 2;
 
 data=[ ["abc",1],["bca",2],["cad",3],["d",4],["a",5],["b",6],["c",7],["d",8],["e",9] ];
 
+
 //find values from a hashtable by their keys
 function value(key, data) = data[search([key],data)[0]][1];
 
@@ -17,12 +18,23 @@ function typeof(a) = a==undef   ?"undefined":
 include <nutsnbolts/data-access.scad>;                
 include <nutsnbolts/data-metric_cyl_head_bolts.scad>; 
 function nut_height(key) = data_screw_fam[search([key],data_screw_fam)[0]][9];
+
+/**
+* Return the closest larger number divisible by 5
+* Convenience function used to thicken things so 
+* that screws don't protrude out of them as
+* screws come in lengths of increments of 5
+*
+* @param number float  Just a number 
+*
+* @return int The nearest larger number divisible by 5 
+*/
 function ceil5(number) = ceil(number/5)*5;
 
 //thanks trygon (http://forum.openscad.org/Determining-what-data-type-a-variable-is-holding-td16111.html)
 
 module rotate_about(v,a) {
-translate(v) rotate(a) translate(-v) child(0);
+    translate(v) rotate(a) translate(-v) child(0);
 }
 
 module tol(axis){
@@ -31,6 +43,8 @@ module tol(axis){
     if (axis == Z) translate([0,0,-e]) children();
 }
 
+include <../general-values.scad>
+include <colors.scad>
 module vitamin(){
     if (show_vitamins) color(vitamins) children();
 }
