@@ -41,7 +41,7 @@ use <LCD-cover-ORIGINAL-MK3.scad>
 use <lcd-supports.scad>
 use <lib/lcd_case.scad>
 use <faceplate.scad>
-include <liblocal/colors.scad>
+include <lib/colors.scad>
 
 // calculate the width of the printer without the aluminium frame 
 internal = external-profile_width*2; 
@@ -134,6 +134,7 @@ module frame(){
         XYframe();
     }
     XYangles();
+    verticalAngles();
     translate([(external),(external)/2,externalZ]) rotate([0,90,90]){
         //Y
         XYframe();
@@ -335,9 +336,15 @@ module XYframe(){
     translate([0,external-profile_width,0]) aluminium_profile(external-2*profile_width);
     translate([externalZ-profile_width,external-profile_width,0]) aluminium_profile(external-2*profile_width);
     translate([externalZ-profile_width,0,0]) aluminium_profile(external-2*profile_width);
-    
-    //angles
-    // rotate([0,90,0]) translate([external/2-profile_width,profile_width,0]) angle_fastener([2.5,50,36],33,8);
+}
+/**
+* Convenience module for a single angle with all it's parameters for the 
+* particlular frame
+*
+*/
+module frame_angle() {
+    l = frame_angle_fastener_side;
+    angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
 }
 
 /**
@@ -345,11 +352,35 @@ module XYframe(){
 *
 */
 module XYangles(){
-    l = frame_angle_fastener_side;
-    rotate([0,0,-90]) translate([-profile_width-s,profile_width+s,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
-    rotate([0,0,90]) translate([external-profile_width-s,profile_width+s-external,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
-    rotate([0,0,180]) translate([-profile_width-s,profile_width-external+s,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
-    rotate([0,0,0]) translate([external-profile_width-s,profile_width+s,0]) angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
+    rotate([0,0,-90]) translate([-profile_width-s,profile_width+s,0]) frame_angle();
+    rotate([0,0,90]) translate([external-profile_width-s,profile_width+s-external,0]) frame_angle();
+    rotate([0,0,180]) translate([-profile_width-s,profile_width-external+s,0]) frame_angle();
+    rotate([0,0,0]) translate([external-profile_width-s,profile_width+s,0]) frame_angle();
+}
+
+/**
+* Render the angles that connect the vertical with the horizontal frame parts
+*
+*/
+module verticalAngles(){
+    /**
+    * One side of the plane frame (1 dimension)
+    */   
+    module side(){
+        translate([0, profile_width+s, profile_width+s]) rotate([0,90,0]) frame_angle();
+        translate([profile_width, external-profile_width-s, profile_width+s]) rotate([0,90,180]) frame_angle();
+    }
+    /**
+    * One plane (2D)
+    */
+    module plane(){
+        side();
+        translate([profile_width+s,0,external]) rotate([0,180,0]) side();
+    }
+    plane();
+    translate([external-profile_width-s,0,0]) plane();
+    rotate(90) translate([external-profile_width-s,-external,0]) plane();
+    rotate(90) translate([0,-external,0]) plane();
 }
 
 /**
@@ -382,9 +413,7 @@ module 2YaxisClamps(rotY, endstop=false){
 *
 */
 module lcd_display_assembly(){
-    // translate([external-lcd_cover_size()[0]/2-profile_width, external+lcd_cover_size()[1], 0]) rotate([120, 0, 0]) lcd_cover();
     translate([external-profile_width, external, 0]) lcd_supports();
-
     translate([external-profile_width-105, external+38, 20]) rotate([270+45, 0, 0]) rotate(180) lcd_display();
     translate([external-profile_width-105, external+45, 55]) rotate([135, 0, 0]) rotate(180) lcd_cover();
 }

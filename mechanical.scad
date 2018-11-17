@@ -1,32 +1,36 @@
+/**
+* Helper modules and functions that render mechanical parts
+* such as linear or rotary bearings, idlers and couplers.
+*
+*/
 include <lib/functions.scad>
 include <general-values.scad>
-include <liblocal/colors.scad>
+include <lib/colors.scad>
 
-module LM10LUU(tolerance=0, length=55){
-    color(vitamins) cylinder(d=19+tolerance, h=length+e);
-}
-
-module LM8UU(tolerance=0){
-    cylinder(d=14+tolerance, h=24);
-}
-
-// function LM8UUsize() = [14, 14, 24];
-
-//627ZZ(true);
-
-bearing(name="627", hq=true, flanged=1);
-
+/* Print or preview */
+bearing(name="627", hq=true, flanged=3);
 translate([30,30,0]) idler();
 
-module 627ZZ(hq=false){
-    bearing(7,19,7,hq);
-}
-
-module 688Z(tolerance=0, hq=false){
-    bearing(8-tolerance,16+tolerance,5+tolerance,hq);
-}
-
-module bearing(id, od, h, hq=false, name=undef, flanged=false, hull=false, tolerance = 0){
+/**
+* Render a bearing from the list of bearings 
+* lower in this file
+*
+* @param name     string The name (identification code) of the bearing
+*                        as defined in the `bearings` table below.
+* @param id       float  Inner diameter of the bearing
+* @param od       float  Outer diameter of the bearing
+* @param h        float  Height of the cylinder
+* @param hq       bool   Whether to print the chamfered edges and other
+*                        visual bells and whistles
+* @param flanged  int    1: Flange on the bottom
+*                        2: Flange on the top
+*                        3: Flanges on both sides
+* @param hull     bool   Whether to print the hole inside or not (used 
+*                        for subtraction)
+* @param tolerance float How much bigger should the bearing be rendered
+*
+*/
+module bearing(name=undef, id, od, h, hq=false, flanged=0, hull=false, tolerance = 0){
     color(vitamins){
         if (value(name, bearings)==undef) echo(str("<font color='red'>ERROR: no such bearing ",name," </font>"));
         
@@ -79,7 +83,16 @@ module bearing(id, od, h, hq=false, name=undef, flanged=false, hull=false, toler
     }
 }
 
-
+/**
+* Render an idler (without the teeth)
+*
+* @param idler_diameter          float   Diameter of the idler where the timing belt touches
+* @param idler_height            float   Height of the idler including flanges
+* @param idler_flange_diameter   float   Diameter of the flange of the idler
+* @param idler_flange_thickness  float   Thickness of flange
+* @param idler_hole_d            float   Diameter of mounting hole
+*
+*/
 module idler(idler_diameter = 12, idler_height=8.5, idler_flange_diameter = 16, idler_flange_thickness = 1, idler_hole_d = 3){
     difference(){
         union(){
@@ -89,11 +102,23 @@ module idler(idler_diameter = 12, idler_height=8.5, idler_flange_diameter = 16, 
         }
         tol(Z) cylinder(h=idler_height+2e, d=idler_hole_d+mtol);
     }
-        
 }
 
+/**
+* Returns the dimensions of the given bearing
+*
+* @param name string The name (identification code e.g 608) of the
+*                    bearing according to the `bearings` table
+*
+* @return array3 [id, od, h] dimensions of the bearing
+*/
 function bearing_size(name) = value(name, bearings);
 
+/**
+* Table of bearings with names and dimensions
+* in the form `["608", [8, 22, 7] ]` 
+*
+*/
 bearings = [
 //    name   id od  h
     ["608", [8, 22, 7] ],
@@ -106,6 +131,13 @@ bearings = [
     ["LM8LUU", [8, 14, 48] ],
 ];
 
+/**
+* Cylindrical coupler of shafts of different diameters
+*
+* @param from float   Initial diameter
+* @param to   float   Target diameter
+*
+*/
 module coupler(from=5,to=8){
     difference(){
         color(vitamins) cylinder(h=25, d=18);

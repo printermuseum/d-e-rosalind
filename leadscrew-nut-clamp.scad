@@ -12,7 +12,7 @@ use <lib/utl.NEMA.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <bed.scad>
 use <bed-clamps.scad>
-include <liblocal/colors.scad>
+include <lib/colors.scad>
 
 /* Constants */
 
