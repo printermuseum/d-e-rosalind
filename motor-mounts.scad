@@ -8,19 +8,14 @@ use <angle-fastener.scad>
 use <lib/utl.NEMA.scad>
 use <y-axis-clamp.scad>
 
-/* Constants */
-
-left=false;
-mi = left?[0,0,0]:[1,0,0];
-
 /* Print or Preview */
 
-mirror(mi) print();
-//preview();
-//translate([-nema17_size(nema_length)[0]/2,-nema17_size(nema_length)[0]/2,0])
+print();
+// preview();
 
 /* Calculated Values */
 
+plate_thickness=minimum_thickness/2;
 taper=tapered_angle_fastener_bolts?4.5:0;
 hole=tapered_angle_fastener_bolts?11:angle_fastener_bolts+mtol*2;
 slab_height = y_clamps_slab_height;
@@ -39,6 +34,10 @@ mz=nema17_size(nema_length)[2];
 module preview(){
     XY_motor_mount();
     nema17(nema_length);
+    translate([nema17_size()[0]*2,0,-nema_length]){
+        z_motor_mount_top(motor=true);
+        z_motor_mount_bottom();
+    }
 }
 
 /**
@@ -53,14 +52,37 @@ module XY_motor_mount(){
     }
 }
 
+
 /**
 * Render the xy motor mount in a way best suited for
 * 3D printing without supports
 *
 */
 module print(){
-    rotate([0,0,0]) XY_motor_mount_internal();
-    rotate([0,180,0]) translate([0,nema17_size(nema_length)[0]+20,-nema_length]) XY_motor_mount_internal(true);
+    print_one(left=true);
+    translate([nema17_size()[0]*2.5,0,0]) print_one(left=false);
+    translate([-nema17_size()[0]/2,0,0]) print_z_motor_mount();
+}
+
+/**
+* Render the left xy motor mount in a way best suited
+* for 3D printing without supports
+*
+*/
+module print_left(){
+    translate([0,0,plate_thickness]) rotate([0,0,0]) XY_motor_mount_internal();
+    translate([0,0,plate_thickness]) rotate([0,180,0]) translate([0,nema17_size(nema_length)[0]+20,-nema_length]) XY_motor_mount_internal(true);
+}
+
+/**
+* Render either of the motor mounts
+*
+* @param left bool Whether to render the left or the
+*                  right mounts 
+*/
+module print_one(left=false){
+    mi = left?[0,0,0]:[1,0,0];
+    mirror(mi) print_left();
 }
 
 /**
@@ -96,7 +118,7 @@ module XY_motor_mount_internal(top=false){
 * @param thickness float  The thickness of the plate
 *
 */
-module plate(top=true, zeroz=false, thickness=minimum_thickness/2){
+module plate(top=true, zeroz=false, thickness=plate_thickness){
     difference(){
         XY_motor_mount_plate(top=top, zeroz=zeroz, thickness=thickness);
         //holes
@@ -142,6 +164,43 @@ module XY_motor_mount_plate(top=true, zeroz=false, thickness=minimum_thickness/2
         }
     else
         translate([0,0,-h/2]) cube([xy,xy,h], center=true);
+}
+
+/**
+* Render the top part of the motor mount for the z motor(s)
+*
+* @param motor bool Whether to show the motor itself or not
+*
+*/
+module z_motor_mount_top(motor = false){
+    half_nema = nema17_size()[0]/2;
+    if (motor) translate([0,0,nema_length]) nema17(nema_length);
+    plate();
+    translate([-half_nema,-half_nema-minimum_thickness,profile_width]) cube([nema17_size()[0],minimum_thickness,nema_length-profile_width+plate_thickness]);
+    translate([-half_nema,-half_nema-profile_width,profile_width]) difference(){    
+        cube([nema17_size()[0],profile_width,plate_thickness]);
+        translate([half_nema/2, profile_width/2, -e]) cylinder(d=frame_bolts, h=plate_thickness+2e);
+        translate([1.5*half_nema, profile_width/2, -e]) cylinder(d=frame_bolts, h=plate_thickness+2e);
+    }
+}
+
+/**
+* Render the bottom part of the motor mount for the z motor(s)
+*
+*/
+module z_motor_mount_bottom(){
+    half_nema = nema17_size()[0]/2;
+    plate(top=false);
+    translate([-half_nema,-half_nema-profile_width,-plate_thickness]) difference(){    
+        cube([nema17_size()[0],profile_width,plate_thickness]);
+        translate([half_nema/2, profile_width/2, -e]) cylinder(d=frame_bolts, h=plate_thickness+2e);
+        translate([1.5*half_nema, profile_width/2, -e]) cylinder(d=frame_bolts, h=plate_thickness+2e);
+    }
+}
+
+module print_z_motor_mount(){
+    translate([0,0,nema17_size()[0]/2]) rotate([0,90,0]) z_motor_mount_top();
+    translate([nema17_size()[0]*2,0,plate_thickness]) z_motor_mount_bottom();
 }
 
 /**

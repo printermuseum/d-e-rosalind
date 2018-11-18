@@ -1,3 +1,7 @@
+/**
+* The part that mounts the y-axis rails to the frame of the printer
+*
+*/
 use <lib/ISOThreadUM2.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 include <general-values.scad>
@@ -9,28 +13,44 @@ use <mechanical.scad>
 use <lib/electrical.scad>
 use <x-carriage.scad>
  
-//The "with endstop" version cannot be printed without support if `flip_secondary_axis` is false. Either enable supports on your slicer, or set one of the two options below to true.
+/* Print or Preview */
+
+//print(endstop=true);
+//print_endstop_holder();
+//translate([40,0,0]) mirror() y_axis_clamp_internal(false, idler=true);
+//y_axis_clamp_internal(false, idler=true);
+//y_axis_clamp();
+//intersection(){
+//    y_axis_clamp_internal(false, endstop=true);
+//    translate([-500,-500,-500]) cube([1000,1000,500]);
+//}
+//translate([6,-3,-20]) cube([10,6,30]);
+
+y_axis_clamp_internal(idler=true, endstop=true);
+
+/* Constants */
+
+// The "with endstop" version cannot be printed without support if 
+// `flip_secondary_axis` is false. Either enable supports on your 
+// slicer, or set one of the two options below to true.
 support = false; //set this to true to make this part easier to print
 two_parts = true; //another way to make easier to print
-
-//2.15
-rod = y_rod_d;
-bolt = frame_bolts;
+bolt_min_dist = 22;
 mtol = 1; //hole tolerance
-height = max(y_clamps_angle_height,y_clamps_slab_height/2);
 center = false;
-thickness = minimum_thickness;
 slab_thickness = 10;
 
+/* Calculated Values */
+
+rod = y_rod_d;
+bolt = frame_bolts;
+height = max(y_clamps_angle_height,y_clamps_slab_height/2);
+thickness = minimum_thickness;
 support2 = two_parts?false:support;
 angle_height = y_clamps_angle_height;
 slab_height = y_clamps_slab_height;
-
-bolt_min_dist = 22;
 nema = nema17_size(nema_length)[0];
 idler_shelf_t = belt_distance-idler_height+belt_width;
-
-//calc
 lower_x_carriage = x_axis_clamp_size()[2]/2+belt_width+belt_distance;
 
 //minimum_thickness/2 is the thickness of motor mount plates 
@@ -42,21 +62,10 @@ bolt_Z = angle_height+profile_width/2; //bolt position on slab
 idler_hole_offset = idler_flange_diameter+2*mtol; //needs tolerance so that flange doesn't touch the angled part
 idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-idler_shelf_t-x_axis_clamp_size()[2]/2-idler_height-idler_flange_thickness,0];
 
-//print(with_endstop=true);
-//print_endstop_holder();
-//translate([40,0,0]) mirror() y_axis_clamp_internal(false, with_idler=true);
-//y_axis_clamp_internal(false, with_idler=true);
-//y_axis_clamp();
-//intersection(){
-//    y_axis_clamp_internal(false, with_endstop=true);
-//    translate([-500,-500,-500]) cube([1000,1000,500]);
-//}
-//translate([6,-3,-20]) cube([10,6,30]);
+/* Checks */
 
-y_axis_clamp_internal(with_idler=true, with_endstop=true);
-
-// check if the y-carriage is big enough to hit the endstop if the enstop is flush with the 
-// clamp
+// check if the y-carriage is big enough to hit the
+// endstop if the enstop is flush with the clamp
 echo("x_axis_clamp_size[2]/2", x_axis_clamp_size()[2]/2);
 echo("x_axis_clamp_size()[2]/2+belt_width+belt_distance", x_axis_clamp_size()[2]/2+belt_width+belt_distance); //lower_x_carriage
 echo("endstop_width*0.4+rod/2+thickness*1.5",endstop_width*0.4+rod/2+thickness*1.5);
@@ -78,9 +87,21 @@ y_total = flip_secondary_axis?
     max(angle_height, endstop_height):
     max(y_home-angle_height,0);
 
-module print(with_idler=false, with_endstop){
+/* Modules */
+
+/**
+* Render the y-axis clamp in a way that is most convenient for
+* 3D printing
+*
+* @param idler   bool Whether to print the shelf where the 
+*                     two timing belt idlers will be mounted
+* @param endstop bool Whether to accommodate an endstop switch.
+*                     These two values should not both be true
+*                     as the belt will collide with the endstop
+*/
+module print(idler=false, endstop){
     difference(){
-        y_axis_clamp_internal(true, with_idler, with_endstop);
+        y_axis_clamp_internal(true, idler, endstop);
         if (two_parts&&!flip_secondary_axis)  translate([-rod/2-slab_thickness,-slab_width+thickness,0]){
             print_endstop_holder(prongs=true);
         }
@@ -88,23 +109,47 @@ module print(with_idler=false, with_endstop){
     if (two_parts&&!flip_secondary_axis) translate([30,-slab_width+rod,0]) rotate([0,-90,0]) print_endstop_holder();
 }
 
+/**
+* Render the y-axis clamp laid out for inclusion in the general assembly
+*
+* @param idler   bool Whether to print the shelf where the 
+*                     two timing belt idlers will be mounted
+* @param endstop bool Whether to accommodate an endstop switch.
+*                     These two values should not both be true
+*                     as the belt will collide with the endstop
+*/
 module y_axis_clamp(idler=false, endstop=false){
     translate([0,bolt_Z,0]) rotate([90,0,0]) y_axis_clamp_internal(idler, endstop);
 }
 
-module y_axis_clamp_internal(with_idler=false, with_endstop=false){
-    rod_clamp(with_endstop);
-    if (with_idler) {
+/**
+* Render the y-axis clamp laid out for development
+*
+* @param idler   bool Whether to print the shelf where the 
+*                     two timing belt idlers will be mounted
+* @param endstop bool Whether to accommodate an endstop switch.
+*                     These two values should not both be true
+*                     as the belt will collide with the endstop
+*/
+module y_axis_clamp_internal(idler=false, endstop=false){
+    rod_clamp(endstop);
+    if (idler) {
         _idler();
         difference(){
-            slab(with_endstop = with_endstop);
+            slab(endstop = endstop);
             belt_slot();
         }
     } else {
-        slab(with_endstop = with_endstop);
+        slab(endstop = endstop);
     }
 }
 
+/**
+* Locally positioned representation of the idler shelf.
+* This is a protrusion from the y-axis clamp on which two 
+* toothed timing belt aluminium idlers are mounted.
+*
+*/
 module _idler(){
     module hole(){
         cylinder(minimum_thickness,d=idler_inner_diameter);
@@ -112,8 +157,6 @@ module _idler(){
     module transform(){
         rotate([90,0,0]) translate([0,profile_width/4,-idler_shelf_t]) children();
     }
-    
-    
     translate(idler_offset) {
         difference(){
             cube([idler_hole_offset,idler_shelf_t,profile_width/2]);
@@ -133,6 +176,12 @@ module _idler(){
     
 }
 
+/**
+* The belt passes through the part in it's way to the other side. This is
+* the positive representation of the slot, created to be subtracted from
+* the part to create the actual belt passage.
+*
+*/
 module belt_slot(){
     x = -slab_thickness-rod/2-profile_width; //where profile_width is just a sufficiently big number
     y = -slab_width+idler_shelf_t+belt_width*0.9+idler_flange_thickness;
@@ -141,7 +190,17 @@ module belt_slot(){
     translate([x,y,z]) cube([profile_width*2, belt_width*1.2, belt_thickness*2]);
 }
 
-module slab(angle=true, slab_height=slab_height, slab_width=slab_width, with_endstop=false){
+/**
+* The part of the y-axis clamp that mounts to the aluminium frame
+*
+* @param angle          bool      Whether to reinforce the mounting slab with an angled part
+*                                 that hugs the aluminium profile 
+* @param slab_height    float     The Z dimension of the mounting slab
+* @param slab_width     float     The Y dimension of the mounting slab
+* @param endstop        bool      Whether to accomodate for an endstop switch
+*
+*/
+module slab(angle=true, slab_height=slab_height, slab_width=slab_width, endstop=false){
     //angle
     if (angle) translate([-profile_width/3-rod/2-slab_thickness,-slab_width+thickness,0]) hull(){
         translate([profile_width/3,0,0]) cube([0.01,slab_width,thickness]);
@@ -160,12 +219,19 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, with_end
                 }
             }
             //if (print==false) translate([-7,0,0]) bolts();
-            if (with_endstop) endstop_holder();
+            if (endstop) endstop_holder();
         }
         translate([0,0,-e]) cylinder(d=rodt, h=slab_height+2e);
     }
 }
 
+/**
+* In some cases the clamp needs an extension in order to fit the endstop. 
+* This is the part on which the endstop switch mounts in case it is required.
+* This is not always used. Depending on the endstop model and `flip_secondary_axis
+* the endstop switch might fit on the part itself.
+*
+*/
 module endstop_holder(){
     clearance=flip_secondary_axis?0:rod;
     translate([slab_thickness,(slab_width-endstop_width)-clearance,-y_total]) rotate(90) 
@@ -176,6 +242,14 @@ module endstop_holder(){
     }
 }
 
+/**
+* When a special extension for mounting the endstop
+* is required there is a case where this extension
+* must be printed separately and glued to the y-axis clamp
+*
+* @param prongs bool Set to true if you want small protrusions that 
+*                    snap into the makerbot endstop holes 
+*/
 module print_endstop_holder(prongs){
     difference(){
         endstop_holder();
@@ -190,8 +264,15 @@ module print_endstop_holder(prongs){
     }
 }
 
-module rod_clamp(with_endstop=false){
-        endstop_modifier=with_endstop&&(flip_secondary_axis||support2)?y_total:0;
+/**
+* The part of the y-axis clamp that actually clamps the smooth rod
+*
+* @param endstop bool Whether this particular clamp accomodates
+*                     an endstop switch
+*
+*/
+module rod_clamp(endstop=false){
+        endstop_modifier=endstop&&(flip_secondary_axis||support2)?y_total:0;
         difference(){
         //rod holder
         translate([0,0,-endstop_modifier]) union() {
@@ -205,7 +286,7 @@ module rod_clamp(with_endstop=false){
                 translate([0,-thickness/2,-e]) cube([thickness*4,thickness,height+endstop_modifier+2e]);
             }
             //endstop_holder
-            if(with_endstop&&flip_secondary_axis) translate([-endstop_width/2,rodt/2,0]) {
+            if(endstop&&flip_secondary_axis) translate([-endstop_width/2,rodt/2,0]) {
                 difference(){
                     cube([endstop_width,thickness,endstop_height]);
                 }
@@ -231,17 +312,77 @@ module rod_clamp(with_endstop=false){
     }
 }
 
+/**
+* Shape of mounting bolts without threads. To be subtracted
+* from the y-axis clamp in order to create the mounting holes
+*
+*/
 module bolts(){
     translate([25,slab_width/4,slab_height/2]) rotate([0,90,0]) rotate([0,180,0]) hex_bolt(dia=boltt, hi=height);
     translate([25,3*slab_width/4,slab_height/2]) rotate([30,0,0]) rotate([0,90,0]) rotate([0,180,0]) hex_bolt(dia=boltt, hi=height);
 }
 
-
+/**
+* Returns the thickness of the y-axis clamp. 
+* (The thickness of the clamping part) 
+*
+* @return float The thickness of the curved 
+*               part that squeezes the rod
+*/
 function y_axis_clamp_thickness() = thickness;
+
+/**
+* Returns the thickness of the mounting slab
+* of the y-axis clamp (the part that fastens
+* to the aluminium frame)
+*
+* @return float The thickness of the mounting 
+*               slab of the y-axis clamp
+*/
 function y_axis_slab_thickness() = slab_thickness;
+
+/**
+* Returns the total size of the y-axis clamp
+*
+* @return array3 x,y,z dimensions of the clamp
+*/
 function y_axis_clamp_size() = [thickness*2+rodt+slab_thickness*2.5,slab_height,slab_width+minimum_thickness];
+
+/**
+* The y-axis clamp is positioned so its local
+* origin point is in the middle of the rail.
+* These are the coordinates of the beginning
+* of the clamp based on that origin
+*
+* @return array3 How much you have to move
+*                away from the clamps position
+*                in order to stay clear
+*/
 function y_axis_clamp_offset() = [rod/2+slab_thickness,slab_height-profile_width+acrylic_position,0];
+
+/**
+* Deprecated: use `y_axis_clamp_offset()[0]` instead 
+*
+* @return array3 How much you have to move
+*                away from the clamps position
+*                in order to stay clear
+*/
 function y_axis_clamp_x_offset() = rod/2+slab_thickness;
 
+/**
+* Returns the length of the part of the y-axis clamp
+* that protrudes outside the "inner cube", in other
+* words the part that hugs the frame.
+*
+* @return float The height of the frame-hugging angle
+*/
 function y_axis_clamp_y_min() = angle_height;
+
+/**
+* Returns the xy coordinates of the idler relative
+* to the center of the end of the rod
+*
+* @return array3 x,y,0 coordinates of the idler mounting
+*                      hole
+*/
 function y_axis_clamp_idler_offset() = idler_offset;

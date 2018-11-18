@@ -12,7 +12,7 @@ include <general-values.scad>
 use <bed.scad>
 use <z-axis-clamp.scad>
 
-use <xy-motor-mount.scad>
+use <motor-mounts.scad>
 use <lib/utl.NEMA.scad>
 
 plate_thickness = 5;

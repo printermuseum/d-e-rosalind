@@ -34,3 +34,4 @@
 * Support bushing configuration (see x-carriage.scad)
 ** Move the lmu=true value to general-values
 ** Pass it through module arguments instead of global
+* Decide between `with_endstop` and `endstop` and enforce it throughout the codebase

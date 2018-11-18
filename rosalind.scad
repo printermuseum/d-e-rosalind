@@ -27,7 +27,7 @@ use <z-axis-clamp.scad>
 include <lib/PRZutility.scad>
 use <lib/utl.NEMA.scad>
 use <bed.scad>
-use <xy-motor-mount.scad>
+use <motor-mounts.scad>
 use <x-carriage.scad>
 use <y-axis-clamp.scad>
 use <mechanical.scad>
