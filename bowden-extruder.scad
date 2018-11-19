@@ -1,31 +1,25 @@
+/**
+* Assembly for mounting an e3d v6 on the Rosalind
+* in bowden configuration
+*
+*/
 include <general-values.scad>
 use <lib/mendel90/vitamins/e3d_hot_end.scad>
 use <x-carriage.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 include <lib/mendel90/conf/config.scad>
 
-length = 50;
-height = 85;
+/* Constants */
 
-min_length = x_carriage_size()[0]/2+2*modular_x_bolt;
-min_height = 2*x_carriage_size()[2]/3+2*modular_x_bolt;
+length = 55;
+height = 60;
+// how much further up should the mounting panel begin
+// compared to the x-carriage
+crop_bottom = 10;
 
 clamp_thickness = 15.375;
 clamp_length = 25.625;
 clamp_width = 14.350;
-
-
-if (length<min_length) echo("<font color=red>WARNING: extruder length smaller than positioning spheres distance</font>");
-if (height<min_height) echo("<font color=red>WARNING: extruder height smaller than positioning spheres distance</font>");
-
-l = max(min_length, length);
-h = max(min_height, height);
-w = minimum_thickness*2;
-
-
-bowden_extruder(dual=true);
-//translate([0,-x_carriage_size()[1]/2,0]) x_carriage();
-//print();
 
 screw_l = 50;
 cap_l = 40.7;
@@ -34,13 +28,44 @@ cap_h = 5.5;
 
 z_position = 39;
 
+/* Calculated Values */
+
+min_length = x_carriage_size()[0]/2+2*modular_x_bolt;
+min_height = x_carriage_size()[2]/3+3*modular_x_bolt;
+
+if (length<min_length) echo("<font color=red>WARNING: extruder length smaller than positioning spheres distance</font>");
+if (height<min_height) echo("<font color=red>WARNING: extruder height smaller than positioning spheres distance</font>");
+
+l = max(min_length, length);
+h = max(min_height, height);
+w = minimum_thickness*2;
+
+/* Print or Preview */
+
+// bowden_extruder(dual=false);
+// translate([0,-x_carriage_size()[1]/2,-crop_bottom]) rotate(180) x_carriage();
+print(false);
+
+/**
+* Lay out the e3d v6 bowden mount for printing
+*
+* @param dual bool Whether the mount should fit one
+*                  or two e3d v6's 
+*/
 module print(dual=true){
     translate([(dual?-l:0),-60,w]) rotate([-90,0,0]) slab(dual);
     translate([cap_l/2+30, -w, -z_position+cap_h/2]) connector();
-    translate([cap_l/2+30, -w-40, cap_w*2-1.4]) rotate([-90,0,0]) funnel();
-//    translate([cap_l/2+30, -w+20, z_position+cap_h/2]) rotate([-180,0,0]) funnel();
+    translate([cap_l/2+30, -w-40, cap_w*2-1.4-6]) rotate([-90,0,0]) funnel();
 }
 
+/**
+* Preview module for the bowden extruder.
+* Shows the extruder assembled on the mount
+* in single or dual configuration
+*
+* @param dual bool Whether to preview the single 
+*                  or the dual configuration
+*/
 module bowden_extruder(dual=false){
     translate([0,0,-x_carriage_size()[2]/2]) {
         slab(dual);
@@ -51,17 +76,27 @@ module bowden_extruder(dual=false){
             }
         }
     }
-    
 }
 
+/**
+* Preview a single e3d extruder
+*
+*/
 module single(){
-    z_offset = 41.7;
+    z_offset = z_position+2.7;
     connector();
     %translate([0,w+clamp_thickness,z_offset]) rotate([0,0,180]) e3d_hot_end([e3d,   "HEE3DCLNB: E3D clone aliexpress",66,  6.8, 16,    46, "lightgrey", 12,    5.6,  15, [1, 5,  -4.5], 14.5, 21]);
     funnel();
     color("DarkGrey") translate([0,w+11/2+cap_w*1.5,z_offset-20]) rotate([90,0,0]) fan(fan40x11);
 }
 
+/**
+* The funnel of the nozzle cooling fan
+* was too hard to create in OpenCSG so
+* I modelled it in blender. Here the 
+* stl file is imported and previewed
+*
+*/
 module funnel(){
     difference(){
         union(){
@@ -83,7 +118,15 @@ module funnel(){
     }
 }
 
-
+/**
+* This is the horizontal slab that clamps the extruder in place
+* (The "back" part, the one without the funnel)
+*
+* @param tol float This part is also used for subtraction to create 
+*                  a slot for the actual part to fit in. For an easy
+*                  fit the slot needs to be a little bit bigger. The
+*                  tolerance argument allows just that.
+*/
 module connector(tol=0){
     difference(){
         translate([-cap_l/2-tol/2, w-3-tol/2, z_position-cap_h/2-tol/2]) cube([cap_l+tol, cap_w/2+3+tol, cap_h+tol]);
@@ -92,16 +135,26 @@ module connector(tol=0){
     }
 }
 
+/**
+* The main mounting slab, with a hole for the single mounting block
+* and positioning spheres
+*
+* @param dual bool Whether this slab will accomodate one or two extruders 
+*
+*/
 module slab(dual){
     x_offset = dual?l/2:0;
-    bolt_z = x_carriage_size()[2]/2;
+    bolt_z = x_carriage_size()[2]/2-crop_bottom;
     difference(){
         union(){
             translate([-l/2,0,0]) cube([l+(dual?l:0),w,h]);
             translate([x_offset,0,bolt_z]) positioning_spheres(tolerance=-0.6);
         }
+        //single bolt
         translate([x_offset,-e,bolt_z]) rotate([-90,0,0]) cylinder(d=modular_x_bolt+mtol, h=30+2e);
+        //single bolt nut
         translate([x_offset,w-minimum_thickness+e,bolt_z]) rotate([90,0,0]) nutcatch_parallel(str("M",modular_x_bolt), l=minimum_thickness);
+        //small nutcatches
         nutcatch(); mirror([1,0,0]) nutcatch();
         screw(); mirror([1,0,0]) screw();
         connector(0.5);
@@ -115,9 +168,22 @@ module slab(dual){
     }
 }
 
+/**
+* Positioned nutcatch. Convenience module
+*
+*/
 module nutcatch(){translate([9.75,-e-4,z_position]) rotate([90,0,0]) nutcatch_parallel("M3", l=7.5);}
+
+/**
+* Positioned screw. Convenience module
+*
+*/
 module screw()  translate([9.75,0,z_position]) rotate([-90,0,0]) cylinder(d=4, h=screw_l);
 
+/**
+* Linear extrusion of a chamfered cube. Unused.
+*
+*/
 module chamfer(){
     a=clamp_length/2;
     d=(cap_l-clamp_length)/2;

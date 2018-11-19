@@ -1,5 +1,9 @@
 /**
 * The heated bed assembly
+* Usually you don't have to print anything here. 
+* If your bed pcb is significantly smaller than the
+* bed frame you might want to print support beams
+* Check out `print_support_beams()`
 *
 */
 
@@ -11,7 +15,7 @@ use <leadscrew-nut-clamp.scad>
 use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
-use <angle-fastener.scad>
+use <lib/angle-fastener.scad>
 use <vitamins/aluminium-profile.scad>
 
 /* Constants */
@@ -21,9 +25,8 @@ bed_countersunk_screws = true;
 
 /* Print or Preview */
 
-//print_support_beams();
+// print_support_beams();
 bed();
-// print_bed_clamps();
 
 /* Calculated Values */
 

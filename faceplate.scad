@@ -2,7 +2,10 @@
 * A very awesome faceplate that proudly displays "Rosalind".
 * The most important part of the printer :-P
 *
-* Print this file as it renders
+* Export to amf to preserve the dual colors or set your slicer
+* to print in a different color everything above 2mm
+*
+* (or just color it yourself :-P)
 *
 */
 

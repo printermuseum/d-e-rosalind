@@ -20,9 +20,9 @@ height = 90; // height of mount plate (z axis)
 
 /* Print or Preview */
 
-cyclops_bowden();
+print();
+// cyclops_bowden();
 //translate([0,-x_carriage_size()[1]/2,0]) x_carriage();
-//print();
 
 /* Calculated values */
 

@@ -20,8 +20,8 @@ thicker = 3;
 
 /* Print or Preview */
 
-// print();
-leadscrew_nut_clamp_internal(with_nut=true);
+print();
+// leadscrew_nut_clamp_internal(with_nut=true);
 
 /* Calculated Values */
 
@@ -45,6 +45,7 @@ bolts = bed_screws;
 */
 module print(){
     leadscrew_nut_clamp();
+    if (bed_platform_supports==2) translate([width*2,0,0]) leadscrew_nut_clamp(); 
 }
 
 /**

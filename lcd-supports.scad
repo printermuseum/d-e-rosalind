@@ -9,11 +9,20 @@ include <general-values.scad>
 
 /* Print or Preview */
 
-// translate([-60,-4,0]) rotate([0,0,180]) support();
-//left_lcd_support();
-lcd_supports();
+print_lcd_supports();
+// left_lcd_support();
+// lcd_supports();
 
 /* Modules */
+
+/**
+* Lay out the lcd supports for export and printing
+*
+*/
+module print_lcd_supports(){
+    translate([-80,0,0]) rotate([0,0,180]) support();
+    translate([0,0,0]) rotate([0,0,180]) left_lcd_support();
+}
 
 /**
 * Render the lcd supports positioned as they are on the 

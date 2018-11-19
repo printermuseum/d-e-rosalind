@@ -12,8 +12,8 @@ use <vitamins/aluminium-profile.scad>
 
 /* Print or preview */
 
-bed_clamp(endstop_adjuster=true, bearing=true);
-//print(endstop_adjuster = true);
+print_all_bed_clamps();
+// bed_clamp(endstop_adjuster=true, bearing=true);
 //rotate([90,0,0]) thickener();
 
 /* Constants */
@@ -57,6 +57,20 @@ bolts = frame_bolts;
 /* Modules */
 
 /**
+* Lays out all the needed bed clamps for this printer
+* for printing
+*
+*/
+module print_all_bed_clamps(){
+    print(endstop_adjuster=true);
+    translate([width*1.5, 0, 0]) mirror() print();
+    if (rigid) translate([0, width*2, 0]) {
+        print();
+        translate([width*1.5, 0, 0]) mirror() print();
+    }
+}
+
+/**
 * Render the bed clamp laid out for printing
 *
 * @param endstop_adjuster One of the bed clamps should have a
@@ -64,8 +78,9 @@ bolts = frame_bolts;
 *
 */
 module print(endstop_adjuster = false){
-    translate([0,0,0]) back();
-    translate([0,10,0]) front(endstop_adjuster);
+    if (rigid) back(extended=false);
+    else translate([0,0,length]) rotate([90,0,0]) back();
+    translate([0,10,rigid?0:length]) rotate([0,180,0]) front(endstop_adjuster);
 }
 
 /**
@@ -103,13 +118,13 @@ module front(endstop_adjuster = false){
     if (endstop_adjuster){
         eaw = width/3;
         eath = minimum_thickness;
-        translate([-eaw/2,_length,height/2-eath]) difference(){
+        translate([-eaw/2,_length,rigid?height/2-eath:height-eath]) difference(){
             // this needs to be as thick as the enstop so 
             // that the screw will hit it right in the middle
             cube([eaw,endstop_thickness,eath]);
             translate([eaw/2,endstop_thickness/2,-1]) {
                 cylinder(d=3, h=20);
-                translate([0,0,3]) nutcatch_parallel("M3", l=5);
+                // translate([0,0,3]) nutcatch_parallel("M3", l=5);
             }
         }
     }

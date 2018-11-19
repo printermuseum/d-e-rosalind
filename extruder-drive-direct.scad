@@ -16,6 +16,10 @@ use <bed.scad>
 use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
 
+/* Print */
+
+print(filler_block=true);
+
 /*
 	design goals:
 	- use 13x8mm hobbed pulley (mk8) or 13x12mm (mk7)
@@ -565,7 +569,6 @@ function extruder_drive_size() = [nema17_width,extruder_drive_mount_plate_length
 
 //compact_extruder(with_nema=false);
 //mirror([0,1,0]) 
-    print(filler_block=false);
 
 
 

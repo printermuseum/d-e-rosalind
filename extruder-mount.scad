@@ -7,6 +7,8 @@
 * there is also an optional filler block that makes sure the motors don't protrude
 * out of the acrylic enclosure
 *
+* The rosalind has not been tested with this extruder drive
+*
 */
 include <general-values.scad>
 use <bed.scad>

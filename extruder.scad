@@ -1,4 +1,9 @@
 /**
+* Functions returning sizes regarding the extruder assembly
+*
+*/
+
+/**
 * The size of the extruder assembly itself (non-printed parts)
 *
 * @return array3 The size of the non-printed parts of the extruder assembly 
