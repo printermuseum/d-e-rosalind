@@ -3,11 +3,11 @@
 * DONE fix bed assembly,// include screws and springs
 * DONE move x-carriage belts to the outside slot
 * DONE Fix the endstop-hitting protrusion of x-carriage 
-* DOING clean up and comment the code
+* DONE clean up and comment the code
 * DONE Show the LCD on the main rosalind model
 * make belts look like realbelts
 * flip secondary axis
-* Make sure the default state of all parts is `print()`
+* DOING Make sure the default state of all parts is `print()`
 * write tests
     * Export the printer as stl
     * Export all the parts separately

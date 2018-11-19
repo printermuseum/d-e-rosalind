@@ -43,6 +43,7 @@ use <lib/lcd_case.scad>
 use <faceplate.scad>
 include <lib/colors.scad>
 use <lib/functions.scad>
+use <lib/angle-fastener.scad>
 
 // calculate the width of the printer without the aluminium frame 
 internal = external-profile_width*2; 
@@ -337,15 +338,6 @@ module XYframe(){
     translate([0,external-profile_width,0]) aluminium_profile(external-2*profile_width);
     translate([externalZ-profile_width,external-profile_width,0]) aluminium_profile(external-2*profile_width);
     translate([externalZ-profile_width,0,0]) aluminium_profile(external-2*profile_width);
-}
-/**
-* Convenience module for a single angle with all it's parameters for the 
-* particlular frame
-*
-*/
-module frame_angle() {
-    l = frame_angle_fastener_side;
-    angle_fastener([2.5,l,profile_width],l,frame_bolts,stiffeners=1);
 }
 
 /**

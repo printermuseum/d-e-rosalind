@@ -17,8 +17,8 @@ thickness = 3;
 
 /* Print or preview */
 
-// print();
-preview();
+print();
+// preview();
 
 
 /* Modules */
@@ -41,7 +41,8 @@ module preview(){
 */
 module print(){
     translate([30,0,0]) rotate([0,90,0]) acrylic_angles_bottom();
-    translate([-60,0,0]) rotate([0,90,0]) acrylic_clip();
+    rotate([0,90,0]) acrylic_angles();
+    // translate([-60,0,width]) rotate([0,90,0]) acrylic_clip();
 }
 
 /**
@@ -60,7 +61,7 @@ module acrylic_angles_bottom(){
 *
 */
 module acrylic_angles(){
-    angle_fastener([3,profile_width-acrylic_position,20],profile_width/4,8,profile_width/2,4, stiffeners = 2, multiple_holes = false);
+    angle_fastener([3,profile_width-acrylic_position,20], profile_width/2, frame_bolts, profile_width/2, 4, stiffeners = 2, multiple_holes = false);
 }
 
 /**
