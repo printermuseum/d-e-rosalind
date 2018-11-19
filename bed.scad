@@ -17,6 +17,7 @@ use <lib/utl.NEMA.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <lib/angle-fastener.scad>
 use <vitamins/aluminium-profile.scad>
+use <lib/mechanical.scad>
 
 /* Constants */
 
@@ -219,7 +220,7 @@ module yprofile() {
 module xclamps(endstop_adjuster=false) {
     inner_clamp = bed_clamps_size()[1]-bed_clamps_size_outer()[1];
     translate(bed_x_clamps_position()) mirror([0,1,0]) bed_clamp(endstop_adjuster,bearing=true);
-    internal = external - bed_profile*2;
+    internal = external - profile_width*2;
     translate([0,-internal/2+nema17_size(nema_length)[0]/2,0]) mirror([0,1,0]) leadscrew_nut_clamp(with_nut=true);
 }
 

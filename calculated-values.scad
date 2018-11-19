@@ -36,6 +36,8 @@ y_max = external - 2*profile_width - y_axis_clamp_y_min() - max(y_axis_clamp_y_m
 echo("y_min", y_min);
 echo("y_max", y_max);
 
+bed_assembly_thickness = insulation_thickness + glass_thickness + heated_bed_pcb_thickness + bed_levelling_tolerance;
+
 z_home = external-y_axis_clamp_z_offset-x_carriage_size()[2]/2-extruder_offset-bed_assembly_thickness;
 y_home = flip_secondary_axis?y_max:y_min;
 x_home = x_axis_clamp_size()[1]/2+x_carriage_size()[0]/2; //this starts from the center of the Y rods
@@ -45,7 +47,6 @@ echo("x_home", x_home);
 echo("z_home", z_home);
 
 _bed_platform_length=bed_platform_length=="max"?external-2*(45+5):bed_platform_length=="auto"?heated_bed_length-2*profile_width:bed_platform_length;
-bed_assembly_thickness = insulation_thickness + glass_thickness + heated_bed_pcb_thickness + bed_levelling_tolerance;
 
 z_axis_screw_clamp_size = externalZ-nema_length-nema_shaft-leadscrew[2]+bearing_size(leadscrew_bearing)[2];
 

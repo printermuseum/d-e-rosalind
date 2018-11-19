@@ -368,7 +368,7 @@ module verticalAngles(){
     */
     module plane(){
         side();
-        translate([profile_width+s,0,external]) rotate([0,180,0]) side();
+        translate([profile_width+s,0,externalZ]) rotate([0,180,0]) side();
     }
     plane();
     translate([external-profile_width-s,0,0]) plane();

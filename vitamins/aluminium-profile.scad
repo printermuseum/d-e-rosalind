@@ -54,7 +54,7 @@ module square_profile(length){
 */
 module custom_alu_profile(length){
     color("silver") linear_extrude(height = length, center = true, convexity = 0)
-        import(custom_profile);
+        import(str("../",custom_profile));
 }
 
 module bed_profile(length){
