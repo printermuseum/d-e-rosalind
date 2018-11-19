@@ -6,7 +6,7 @@
 include <general-values.scad>
 include <calculated-values.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
-use <mechanical.scad>
+use <lib/mechanical.scad>
 use <lib/utl.NEMA.scad>
 use <bed-clamps.scad>
 

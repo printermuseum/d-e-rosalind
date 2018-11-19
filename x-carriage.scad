@@ -3,7 +3,7 @@
 *
 */
 include <general-values.scad>
-use <mechanical.scad>
+use <lib/mechanical.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <x-axis-clamp.scad>
 include <calculated-values-2.scad> 

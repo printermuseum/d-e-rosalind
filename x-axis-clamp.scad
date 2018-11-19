@@ -3,7 +3,7 @@
 * Otherwise known as the y-carriage
 *
 */
-use <mechanical.scad>
+use <lib/mechanical.scad>
 include <general-values.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <x-carriage.scad>

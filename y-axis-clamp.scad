@@ -9,8 +9,7 @@ include <calculated-values-2.scad>
 use <lib/utl.NEMA.scad>
 use <x-axis-clamp.scad>
 use <extruder.scad>
-use <mechanical.scad>
-use <lib/electrical.scad>
+use <lib/mechanical.scad>
 use <x-carriage.scad>
  
 /* Print or Preview */

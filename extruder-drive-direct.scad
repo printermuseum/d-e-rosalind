@@ -11,7 +11,7 @@
 // changed: 2015-10-13, designed alternative idler to solve breaking of bearing support
 
 include <general-values.scad>
-use <mechanical.scad>
+use <lib/mechanical.scad>
 use <bed.scad>
 use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>

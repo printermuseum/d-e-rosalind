@@ -6,7 +6,7 @@
 */
 
 include <general-values.scad>
-use <mechanical.scad>
+use <lib/mechanical.scad>
 use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>

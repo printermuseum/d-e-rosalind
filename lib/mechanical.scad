@@ -3,9 +3,8 @@
 * such as linear or rotary bearings, idlers and couplers.
 *
 */
-include <lib/functions.scad>
-include <general-values.scad>
-include <lib/colors.scad>
+include <functions.scad>
+include <colors.scad>
 
 /* Print or preview */
 bearing(name="627", hq=true, flanged=3);

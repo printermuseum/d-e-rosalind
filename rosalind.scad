@@ -30,7 +30,7 @@ use <bed.scad>
 use <motor-mounts.scad>
 use <x-carriage.scad>
 use <y-axis-clamp.scad>
-use <mechanical.scad>
+use <lib/mechanical.scad>
 include <calculated-values.scad>
 include <general-values.scad>
 use <extruder-drive-geared.scad>
