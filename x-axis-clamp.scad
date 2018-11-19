@@ -12,6 +12,8 @@ use <vitamins/belt.scad>
 use <y-axis-clamp.scad>
 include <calculated-values-2.scad>
 
+/* Constants */
+
 mtol = 1; //bolt tolerance
 rail_tolerance = 0.2;
 lpl = 55-e;
@@ -24,10 +26,10 @@ clamp_slot_height = 2;
 
 /* Print or Preview */
 
-//print(side="left", clamp=true);
-//translate([100,0,0]) print("right");
-x_axis_clamp(false, side="right", position=80);
-translate ([0,100,0]) x_axis_clamp(false, side="left", position=80);
+print_all_x_axis_clamps();
+// translate([100,0,0]) print("right");
+// x_axis_clamp(false, side="right", position=80);
+// translate ([0,100,0]) x_axis_clamp(false, side="left", position=80);
 
 /* Calculated Values */
 
@@ -47,11 +49,6 @@ alurodZ = x_carriage_rod_distance/2;
 lph = lmuHeight+5*sthick; //violating the thickness 
                           //rule so that the belt stays horizontal
 
-// I could have just made it equal in height 
-// with the clamp (lmuHeight+5*sthick) but 
-// this way assembly is easier (there's a slot so you don't need 
-// to hold the linear bearing while you screw the clamp
-
 alurodY = lpl-x_rod_d-sthick;
 bottom = alurodZ-x_rod_d-x_rod_dist;
 
@@ -61,6 +58,15 @@ clamp_bolt_head = part_bolts*2;
 clamp_width = lpl-alurodY+x_rod_d/2+sthick;
 
 /* Modules */
+
+/**
+* Print both x-axis clamps
+*
+*/
+module print_all_x_axis_clamps(){
+    print(side="left", clamp=true);
+    translate([0,-10,0]) print(side="right", clamp=true);
+}
 
 /**
 * Lay out the x-axis clamps for 3D printing 
@@ -76,7 +82,7 @@ clamp_width = lpl-alurodY+x_rod_d/2+sthick;
 module print(side="left", clamp=true, body=true){
     mi = side=="left"?[0,0,0]:[0,1,0];
     mirror(mi){
-        if (body) translate([0,0,lpw]) rotate([90,90,90]) body(side);
+        if (body) translate([0,0,lpw]) rotate([90,90,90]) body(side, print=true);
         if (clamp) translate([20,60,lpw]) rotate([0,-90,90]) translate([-lpw,0,-screw_end2]) clamp();
     }
 }
@@ -137,7 +143,7 @@ module idler_shelves(tolerance=0.5){
 * @param position        float  The position of the carriage along the y-axis
 *
 */
-module body(side="left", position = (external-2*profile_width)/2){
+module body(side="left", position = (external-2*profile_width)/2, print = false){
     x = x_axis_clamp_idler_center()[0];
     notchY = x_axis_clamp_idler_center()[1];
     sig = side=="right"?1:-1;
@@ -158,8 +164,8 @@ module body(side="left", position = (external-2*profile_width)/2){
             translate([0,0,notchH]) nutcatch_sidecut(str("M",bearingID),x);
         }
     }
-    %translate([x,notchY,-lph/2-0.1]) { 
-        if (side=="left"){
+    translate([x,notchY,-lph/2-0.1]) { 
+        vitamin(!print) if (side=="left"){
             translate([0,0,-bearingHeight]) {
                 bearing(name="623", flanged=2);
                 translate([0,0,-bearingHeight]) bearing(name="623", flanged=1);
@@ -179,11 +185,11 @@ module body(side="left", position = (external-2*profile_width)/2){
             d = -tensionerY;
             beltstart_up= side=="right"?[0,-idler_diameter]:[0,0];
             beltstart_down= side=="left"?[0,-idler_diameter]:[0,0];
-            belt([beltstart_up,[-belt_length,d]]);
-            translate([0,0,-belt_width-belt_distance]) belt([beltstart_down,[-belt_length,d]]);
+            belt([beltstart_up,[-belt_length,d]], show_belts=show_belts&&!print);
+            translate([0,0,-belt_width-belt_distance]) belt([beltstart_down,[-belt_length,d]], show_belts=show_belts&&!print);
         }
     }
-    if(side=="left") translate([endstop_height,alurodY-y_rod_d/2-sthick-endstop_width,lph/2]) rotate(90) endstop(endstop_model);
+    if(side=="left") translate([endstop_height,alurodY-y_rod_d/2-sthick-endstop_width,lph/2]) rotate(90) endstop(endstop_model, show=show_vitamins&&!print);
 }
 
 /**
@@ -271,9 +277,7 @@ module half(print = false){
 
         //rod support
         x_rail_stubs(rail_tolerance);
-        
     }
-
 }
 
 /**
@@ -364,7 +368,11 @@ module clamp_screws(){
 *
 */
 module clamp_cut(tolerance=0){
-    translate([0,-e,-lmuHeight/2-sthick*2-tolerance/2]) cube([lpw/2,lpl+2e,lmuHeight+4*sthick+tolerance]); //other part
+    // I could have just made it equal in height 
+    // with the clamp (lmuHeight+5*sthick) but 
+    // this way assembly is easier (there's a slot so you don't need 
+    // to hold the linear bearing while you screw the clamp
+    translate([-e,-e,-lmuHeight/2-sthick*2-tolerance/2]) cube([lpw/2,lpl+2e,lmuHeight+4*sthick+tolerance]); //other part
 }
 
 echo("alurodY",alurodY);

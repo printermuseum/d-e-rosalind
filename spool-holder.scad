@@ -5,19 +5,25 @@
 */
 include <general-values.scad>
 
+/* Constants */
+
 d = 48; // diameter of the spool hole
 h = 100; // length of the spool holder cylinder
 t = 6; // Thickness of the wall of the cylinder
 
-fh = profile_width-acrylic_position; //flange height
 flange_thickness = 10;
-
 profile_width=40;
 frame_bolts=8;
+
+/* Print or Preview */
 
 plain();
 // side_mounted();
 // straight_mounted();
+
+/* Calculated Values */
+
+fh = profile_width-acrylic_position; //flange height
 
 /**
 * Just a plain cylinder with a mounting hole

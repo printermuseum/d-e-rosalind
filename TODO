@@ -35,3 +35,6 @@
 ** Move the lmu=true value to general-values
 ** Pass it through module arguments instead of global
 * Decide between `with_endstop` and `endstop` and enforce it throughout the codebase
+* Add the z-motor mount to the general assembly
+* Create base.scad that shows the holes of the base (acrylic or plywood)
+* Create feet for the t-slot

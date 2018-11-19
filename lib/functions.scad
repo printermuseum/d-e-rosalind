@@ -50,16 +50,18 @@ include <colors.scad>
 * Print vitamins with a different color and only if `show_vitamins`
 * is true
 *
+* @param render bool Whether to display anything or not
 */
-module vitamin(){
-    if (show_vitamins) color(vitamins) children();
+module vitamin(show = show_vitamins){
+    if (show) color(vitamins) children();
 }
 
 /**
 * Print rails with a different color and only if `show_rails`
 * is true
 *
+* @param render bool Whether to display anything or not
 */
-module rail(){
-    if (show_rails) color(rails) children();
+module rail(show = show_rails){
+    if (show) color(rails) children();
 }

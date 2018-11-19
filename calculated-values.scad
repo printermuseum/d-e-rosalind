@@ -47,6 +47,8 @@ echo("z_home", z_home);
 _bed_platform_length=bed_platform_length=="max"?external-2*(45+5):bed_platform_length=="auto"?heated_bed_length-2*profile_width:bed_platform_length;
 bed_assembly_thickness = insulation_thickness + glass_thickness + heated_bed_pcb_thickness + bed_levelling_tolerance;
 
+z_axis_screw_clamp_size = externalZ-nema_length-nema_shaft-leadscrew[2]+bearing_size(leadscrew_bearing)[2];
+
 /* unused */
 //bottom_Y_rail_Z = external-y_axis_clamp_z_offset-x_carriage_rod_distance/2-bed_profile/2;
 // y_axis_clamp_z_offset = profile_width+x_axis_clamp_height()/2+y_axis_clamp_size()[2]-y_axis_clamp_offset()[2];

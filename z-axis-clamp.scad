@@ -14,15 +14,11 @@ use <bed-clamps.scad>
 save_material = true;
 
 /* Print or preview */
-z_axis_clamp(endstop=true, print = false);
-// z_axis_screw_clamp();
 
-//print(true, thickener = false);
-//print_leadscrew_clamp(height=lead_screw_clamp_height, pillow_thickness=3);
-
-//translate([-40,0,0]) z_axis_screw_clamp();
-//z_axis_clamp_internal(endstop = true);
-//rotate([0,90,0]) endstop_thickener();
+print_all_z_clamps();
+// z_axis_clamp(endstop=true, print = false);
+// z_axis_clamp_internal(endstop = true);
+// rotate([0,90,0]) endstop_thickener();
 
 /* Calculated Values */
 thickness = minimum_thickness-1;
@@ -34,7 +30,21 @@ fastener_width=min(_height*3+bolt*2, _bed_platform_length/2-bed_profile*2-2e);
 rodt = rod + mtol/2;
 boltt = bolt+mtol;
 fins = rod*1.5;
-lead_screw_clamp_height = externalZ - nema_length - nema_shaft - leadscrew_length - (profile_width-_height)/2;
+
+/**
+* Render all required z-axis-clamps for printing
+* Includes leadscrew clamp
+*
+*/
+module print_all_z_clamps(){
+    print(endstop=true, thickener = false);
+    translate([0, fastener_width + 10, 0]){
+        for(i=[0:bed_platform_supports*2-2]){
+            translate([-profile_width*i,0,0]) print(); 
+        } 
+    } 
+    translate([-5*profile_width,fastener_width+10,_height]) rotate([180,0,0]) z_axis_screw_clamp(z_axis_screw_clamp_size,save_material=true);
+}
 
 /**
 * Render the z axis clamp laid out for easy 3D printing
@@ -43,7 +53,7 @@ lead_screw_clamp_height = externalZ - nema_length - nema_shaft - leadscrew_lengt
 *                          Only one of the z-axis clamps has an endstop mount.
 *
 */
-module print(endstop = false, thickener = true){
+module print(endstop = false, thickener = false){
     rotate ([0,-90,0]) translate([thickness+rodt/2,0,0]) z_axis_clamp(endstop, print = true);
     if (thickener) translate([10,30,0]) rotate([0,90,0]) endstop_thickener();
 }
@@ -70,7 +80,6 @@ module print_leadscrew_clamp(height, pillow_thickness){
 module z_axis_clamp(endstop = false, print = true){
     z_axis_clamp_internal(endstop, print = print);
 }
-
 
 /**
 * The part that mounts the vertical (z-axis) smooth rods

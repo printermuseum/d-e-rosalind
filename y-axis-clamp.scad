@@ -14,18 +14,8 @@ use <x-carriage.scad>
  
 /* Print or Preview */
 
-//print(endstop=true);
-//print_endstop_holder();
-//translate([40,0,0]) mirror() y_axis_clamp_internal(false, idler=true);
-//y_axis_clamp_internal(false, idler=true);
-//y_axis_clamp();
-//intersection(){
-//    y_axis_clamp_internal(false, endstop=true);
-//    translate([-500,-500,-500]) cube([1000,1000,500]);
-//}
-//translate([6,-3,-20]) cube([10,6,30]);
-
-y_axis_clamp_internal(idler=true, endstop=true);
+print_all_y_axis_clamps();
+// y_axis_clamp_internal(idler=true, endstop=true);
 
 /* Constants */
 
@@ -89,6 +79,17 @@ y_total = flip_secondary_axis?
 /* Modules */
 
 /**
+* Render the four y-axis clamps for printing
+*
+*/
+module print_all_y_axis_clamps(){
+    print();
+    translate([0,y_axis_clamp_size()[0]*1.5,0]) print(idler=false, endstop=true);
+    translate([y_axis_clamp_size()[0]*1.5,0,0]) print(idler=true);
+    translate([y_axis_clamp_size()[0]*1,y_axis_clamp_size()[0]*1.5,0]) mirror() print(idler=true);
+}
+
+/**
 * Render the y-axis clamp in a way that is most convenient for
 * 3D printing
 *
@@ -98,9 +99,9 @@ y_total = flip_secondary_axis?
 *                     These two values should not both be true
 *                     as the belt will collide with the endstop
 */
-module print(idler=false, endstop){
+module print(idler=false, endstop=false){
     difference(){
-        y_axis_clamp_internal(true, idler, endstop);
+        y_axis_clamp_internal(idler, endstop, print=true);
         if (two_parts&&!flip_secondary_axis)  translate([-rod/2-slab_thickness,-slab_width+thickness,0]){
             print_endstop_holder(prongs=true);
         }
@@ -130,16 +131,16 @@ module y_axis_clamp(idler=false, endstop=false){
 *                     These two values should not both be true
 *                     as the belt will collide with the endstop
 */
-module y_axis_clamp_internal(idler=false, endstop=false){
+module y_axis_clamp_internal(idler=false, endstop=false, print=false){
     rod_clamp(endstop);
     if (idler) {
-        _idler();
+        _idler(print);
         difference(){
-            slab(endstop = endstop);
+            slab(endstop = endstop, print=print);
             belt_slot();
         }
     } else {
-        slab(endstop = endstop);
+        slab(endstop = endstop, print=print);
     }
 }
 
@@ -149,7 +150,7 @@ module y_axis_clamp_internal(idler=false, endstop=false){
 * toothed timing belt aluminium idlers are mounted.
 *
 */
-module _idler(){
+module _idler(print=false){
     module hole(){
         cylinder(minimum_thickness,d=idler_inner_diameter);
     }
@@ -161,7 +162,7 @@ module _idler(){
             cube([idler_hole_offset,idler_shelf_t,profile_width/2]);
             transform() hole();
         }
-        vitamin() transform() {
+        vitamin(!print) transform() {
             translate([0,0,idler_shelf_t]) cylinder(h=idler_height,d=idler_diameter);
             translate([0,0,-idler_height]) cylinder(h=idler_height,d=idler_diameter);
         }
@@ -199,7 +200,7 @@ module belt_slot(){
 * @param endstop        bool      Whether to accomodate for an endstop switch
 *
 */
-module slab(angle=true, slab_height=slab_height, slab_width=slab_width, endstop=false){
+module slab(angle=true, slab_height=slab_height, slab_width=slab_width, endstop=false, print=false){
     //angle
     if (angle) translate([-profile_width/3-rod/2-slab_thickness,-slab_width+thickness,0]) hull(){
         translate([profile_width/3,0,0]) cube([0.01,slab_width,thickness]);
@@ -218,7 +219,7 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, endstop=
                 }
             }
             //if (print==false) translate([-7,0,0]) bolts();
-            if (endstop) endstop_holder();
+            if (endstop) endstop_holder(print);
         }
         translate([0,0,-e]) cylinder(d=rodt, h=slab_height+2e);
     }
@@ -231,13 +232,13 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, endstop=
 * the endstop switch might fit on the part itself.
 *
 */
-module endstop_holder(){
+module endstop_holder(print=false){
     clearance=flip_secondary_axis?0:rod;
     translate([slab_thickness,(slab_width-endstop_width)-clearance,-y_total]) rotate(90) 
         cube([slab_width+clearance,slab_thickness+2e,y_total]);
     more = y_total > 0 ? 0 : 2*thickness;
     if (!flip_secondary_axis) translate([slab_thickness,slab_width-clearance-more,-y_total+endstop_height]) rotate([0,90,0]) rotate([0,0,-90]){
-        endstop(endstop_model);
+        endstop(endstop_model, show=!print);
     }
 }
 
@@ -251,7 +252,7 @@ module endstop_holder(){
 */
 module print_endstop_holder(prongs){
     difference(){
-        endstop_holder();
+        endstop_holder(print=true);
         if (!prongs) holes(4);
     }
     if (prongs) holes();
