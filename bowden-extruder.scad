@@ -43,8 +43,11 @@ w = minimum_thickness*2;
 /* Print or Preview */
 
 // bowden_extruder(dual=false);
-// translate([0,-x_carriage_size()[1]/2,-crop_bottom]) rotate(180) x_carriage();
+// translate([0,-x_carriage_size()[1]/2,0]) rotate(180) x_carriage();
 print(false);
+
+// translate([0,0,-57]) cube(7); // this helps measure `extruder_offset`
+
 
 /**
 * Lay out the e3d v6 bowden mount for printing
@@ -67,7 +70,7 @@ module print(dual=true){
 *                  or the dual configuration
 */
 module bowden_extruder(dual=false){
-    translate([0,0,-x_carriage_size()[2]/2]) {
+    translate([0,0,-x_carriage_size()[2]/2+crop_bottom]) {
         slab(dual);
         single();
         if (dual){

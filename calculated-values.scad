@@ -38,7 +38,7 @@ echo("y_max", y_max);
 
 bed_assembly_thickness = insulation_thickness + glass_thickness + heated_bed_pcb_thickness + bed_levelling_tolerance;
 
-z_home = external-y_axis_clamp_z_offset-x_carriage_size()[2]/2-extruder_offset-bed_assembly_thickness;
+z_home = externalZ-y_axis_clamp_z_offset-x_carriage_size()[2]/2-bed_assembly_thickness-extruder_offset;
 y_home = flip_secondary_axis?y_max:y_min;
 x_home = x_axis_clamp_size()[1]/2+x_carriage_size()[0]/2; //this starts from the center of the Y rods
 

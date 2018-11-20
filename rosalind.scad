@@ -55,7 +55,7 @@ internalZ = externalZ-profile_width*2;
 // The units are relative to the home position (i.e. 0,0 is a valid value)
 positionY = 0; //max: 229
 positionX = 50; //max: 262
-zposition = 0;
+positionZ = 0;
 
 // if the Y axis is flipped then the actual Y might be the revers of positionY
 Y = flip_secondary_axis?-positionY:positionY;
@@ -84,7 +84,7 @@ motors();
 bed_positioned();
 
 //show or hide the extruder (speeds up rendering)
-show_extruder=false;
+show_extruder=true;
 
 extruder_motor_x = profile_width+extruder_drive_size()[1]/2+frame_angle_fastener_side+s;
 extruder_motor_y = profile_width;
@@ -211,7 +211,7 @@ module acrylic_and_angles(){
 *
 */
 module bed_positioned(){
-    translate([external/2,external/2,z_home-zposition]) bed();
+    translate([external/2,external/2,z_home-positionZ]) bed();
 }
 
 /**

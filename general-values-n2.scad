@@ -164,7 +164,7 @@ tensioner_thickness = 8;
 tensioner_screw = 3;
 
 //how much does the extruder protrude below the x-carriage?
-extruder_offset = 25;
+extruder_offset = 8;
 
 //endstop stuff
 can_flip_endstop = true;
