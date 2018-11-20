@@ -25,7 +25,7 @@ minkR_PF = 0.05 * 20;  // Minkowski radius for the profile corners.
 module fillet(rad) {
   translate([-rad, -rad, 0])
   difference() {
-    translate([0, 0, 0]) square([rad + 0.01, rad + 0.01]);
+    translate([0, 0, 0]) square([rad, rad]);
     circle(r = rad, center = true, $fn = 32);
   }
 }
@@ -89,7 +89,7 @@ module tSlot() {
     translate([0, -0.255 * 20 / 2, 0]) fillet(minkR_TS / 2);
     translate([-0.087 * 20, -0.255 * 20 / 2, 0]) rotate([0, 0, 90]) fillet(minkR_TS / 2);
     scale([1, -1, 1]) translate([0, -0.255 * 20 / 2, 0]) fillet(minkR_TS / 2);
-    scale([1, -1, 1]) translate([-0.087 * 20, -0.255 * 20 / 2, 0]) rotate([0, 0, 90]) fillet(minkR_TS / 2);
+    scale([1, -1, 1]) translate([-0.087 * 20+0.01, -0.255 * 20 / 2, 0]) rotate([0, 0, 90]) fillet(minkR_TS / 2);
   }
 }
 

@@ -99,6 +99,7 @@ angle_fastener_bolts = frame_bolts;
 // diameter of protruding part of
 // motor (around the shaft)
 motor_shaft_hole = 24;
+motor_shaft_diameter = 5;
 
 // motor shaft length
 nema_shaft = 21; //22

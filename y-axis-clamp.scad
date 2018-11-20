@@ -42,14 +42,21 @@ nema = nema17_size(nema_length)[0];
 idler_shelf_t = belt_distance-idler_height+belt_width;
 lower_x_carriage = x_axis_clamp_size()[2]/2+belt_width+belt_distance;
 
-//minimum_thickness/2 is the thickness of motor mount plates 
-slab_width=min(lower_x_carriage+teeth_offset-minimum_thickness/2,max(bolt*4,bolt_min_dist*1.75,x_axis_clamp_height()/2+y_rod_d/2+idler_height+idler_shelf_t+idler_flange_thickness));
 rodt = rod + mtol;
 boltt = bolt+mtol;
-ifcenter = center ? slab_width/2 : 0;
 bolt_Z = angle_height+profile_width/2; //bolt position on slab
 idler_hole_offset = idler_flange_diameter+2*mtol; //needs tolerance so that flange doesn't touch the angled part
 idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-idler_shelf_t-x_axis_clamp_size()[2]/2-idler_height-idler_flange_thickness,0];
+//minimum_thickness/2 is the thickness of motor mount plates 
+slab_width=max(
+    lower_x_carriage+teeth_offset-minimum_thickness/2,
+    bolt*4,
+    bolt_min_dist*1.75,
+    -idler_offset[1]+belt_width*1.4+idler_shelf_t*2,//one belt is included in idler offset so we need it's 0.2 extra
+    x_axis_clamp_height()/2+y_rod_d/2+idler_height+idler_shelf_t+idler_flange_thickness
+);
+echo(idler_offset);
+ifcenter = center ? slab_width/2 : 0;
 
 /* Checks */
 
@@ -106,7 +113,7 @@ module print(idler=false, endstop=false){
             print_endstop_holder(prongs=true);
         }
     }
-    if (two_parts&&!flip_secondary_axis) translate([30,-slab_width+rod,0]) rotate([0,-90,0]) print_endstop_holder();
+    if (two_parts&&!flip_secondary_axis&&endstop) translate([-60,-slab_width+rod,0]) rotate([0,-90,0]) print_endstop_holder();
 }
 
 /**
@@ -184,10 +191,11 @@ module _idler(print=false){
 */
 module belt_slot(){
     x = -slab_thickness-rod/2-profile_width; //where profile_width is just a sufficiently big number
-    y = -slab_width+idler_shelf_t+belt_width*0.9+idler_flange_thickness;
+    y = idler_offset[1]+idler_shelf_t;
     z = profile_width/4 + idler_diameter/2 - belt_thickness/2;
     
     translate([x,y,z]) cube([profile_width*2, belt_width*1.2, belt_thickness*2]);
+    translate([x,y-idler_shelf_t-belt_width*1.2,z]) cube([profile_width*2, belt_width*1.2, belt_thickness*2]);
 }
 
 /**
@@ -221,7 +229,7 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, endstop=
             //if (print==false) translate([-7,0,0]) bolts();
             if (endstop) endstop_holder(print);
         }
-        translate([0,0,-e]) cylinder(d=rodt, h=slab_height+2e);
+        translate([0,0,-e-y_total]) cylinder(d=rodt, h=slab_height+2e+y_total);
     }
 }
 
@@ -235,7 +243,7 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, endstop=
 module endstop_holder(print=false){
     clearance=flip_secondary_axis?0:rod;
     translate([slab_thickness,(slab_width-endstop_width)-clearance,-y_total]) rotate(90) 
-        cube([slab_width+clearance,slab_thickness+2e,y_total]);
+        cube([slab_width,slab_thickness+2e,y_total]);
     more = y_total > 0 ? 0 : 2*thickness;
     if (!flip_secondary_axis) translate([slab_thickness,slab_width-clearance-more,-y_total+endstop_height]) rotate([0,90,0]) rotate([0,0,-90]){
         endstop(endstop_model, show=!print);

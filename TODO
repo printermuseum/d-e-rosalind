@@ -38,3 +38,4 @@
 * Add the z-motor mount to the general assembly
 * Create base.scad that shows the holes of the base (acrylic or plywood)
 * Create feet for the t-slot
+* DONE Fix y-axis-clamp printing arrangement for N1

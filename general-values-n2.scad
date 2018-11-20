@@ -105,6 +105,7 @@ motor_shaft_hole = 24;
 
 // motor shaft length
 nema_shaft = 21; //22
+motor_shaft_diameter = 5;
 
 // leadscrew sizes
 leadscrew = [8,8,300];

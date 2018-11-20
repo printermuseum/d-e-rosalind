@@ -77,14 +77,16 @@ y_axis_clamps();
 
 //z axes
 zclamps();
-
 //x-carriage
 x_carriage_positioned();
 //acrylic_and_angles();
 motors();
 bed_positioned();
 
-extruder_motor_x = profile_width+extruder_drive_size()[1]/2+frame_angle_fastener_side;
+//show or hide the extruder (speeds up rendering)
+show_extruder=false;
+
+extruder_motor_x = profile_width+extruder_drive_size()[1]/2+frame_angle_fastener_side+s;
 extruder_motor_y = profile_width;
 extruder_motor_z = externalZ-profile_width-nema17_size()[0]/2;
 
@@ -219,7 +221,7 @@ module bed_positioned(){
 module x_carriage_positioned(){
     translate([profile_width+y_axis_clamp_x_offset()+positionX+x_home, Y+y_home+profile_width, externalZ -y_axis_clamp_z_offset]) {
         x_carriage(rails=false, bearings=true);
-        if (flip_secondary_axis) translate([0,x_carriage_size()[1]/2,0]) bowden_extruder();
+        if(show_extruder) if (flip_secondary_axis) translate([0,x_carriage_size()[1]/2,0]) bowden_extruder();
         else translate([0,-x_carriage_size()[1]/2,0]) mirror([0,1,0]) bowden_extruder();
     }
 }
@@ -233,20 +235,23 @@ module x_carriage_positioned(){
 *
 */
 module XYmotor(side="up"){
-    nema_offset = [ -half_nema+profile_width+XY_motor_mount_slab_thickness(),
-                    external-half_nema-profile_width,
+    nema_offset = [ -half_nema+profile_width+XY_motor_mount_slab_thickness()+s,
+                    external-half_nema-profile_width-s,
                     externalZ-y_axis_clamp_z_offset-teeth_offset-x_axis_clamp_size()[2]/2-idler_height+idler_flange_thickness ];
     
     translate(nema_offset) rotate([0,0,0]) {
-        nema17(height=nema_length);
-        translate([0,0,teeth_offset-2]) cylinder(d=idler_diameter, h=10);
+        translate([0,0,-s]) nema17(height=nema_length-2*s);
+        translate([0,0,teeth_offset-2]) difference(){
+            vitamin() cylinder(d=idler_diameter, h=10);
+            cylinder(d=motor_shaft_diameter+s, h=10);
+        }
         rotate(90) XY_motor_mount();
     }
     belts(side);
     
     module belts(){
         y_clamp_idler = [ profile_width+y_axis_clamp_x_offset()+y_axis_clamp_idler_offset()[0],
-                      5*profile_width/4 ];
+                      y_axis_clamp_y_min()+profile_width-idler_diameter/2+belt_thickness ];
     
         x_clamp_idler = [ profile_width+y_axis_clamp_x_offset()-x_axis_clamp_width()/2-idler_diameter/3+belt_thickness, 
                           positionY+y_home+profile_width+x_axis_clamp_idler_center()[0] ];
@@ -259,7 +264,7 @@ module XYmotor(side="up"){
             rad = (idler_diameter/2 + belt_thickness/2);
             
             belt([y_clamp_idler-[0, rad],
-                 [external-y_clamp_idler[0], y_clamp_idler[1]-rad]], show_belts = show_belts);
+                 [external-y_clamp_idler[0], y_clamp_idler[1]-rad+5]], show_belts = show_belts);
             
             belt([nema_offset+[idler_diameter/2,0],x_clamp_idler], show_belts = show_belts);
         }
@@ -335,7 +340,7 @@ module zclamp(rod=false, endstop=false){
 */
 module XYframe(){
     aluminium_profile(external-2*profile_width);
-    translate([0,external-profile_width,0]) aluminium_profile(external-2*profile_width);
+    translate([0,external-profile_width,0]) aluminium_profile(external-2*profile_width-s);
     translate([externalZ-profile_width,external-profile_width,0]) aluminium_profile(external-2*profile_width);
     translate([externalZ-profile_width,0,0]) aluminium_profile(external-2*profile_width);
 }
@@ -386,7 +391,7 @@ module verticalAngles(){
 *
 */
 module YAxisClampP(rotY=0,rotZ,idler = false, endstop = false){
-    translate([profile_width+y_axis_clamp_x_offset(),profile_width/2,externalZ-y_axis_clamp_z_offset]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp(idler, endstop=endstop);
+    translate([profile_width+y_axis_clamp_x_offset()+s,profile_width/2+s,externalZ-y_axis_clamp_z_offset]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp(idler, endstop=endstop);
 }
 
 /**
