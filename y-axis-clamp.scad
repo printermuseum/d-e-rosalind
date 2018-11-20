@@ -45,7 +45,7 @@ lower_x_carriage = x_axis_clamp_size()[2]/2+belt_width+belt_distance;
 rodt = rod + mtol;
 boltt = bolt+mtol;
 bolt_Z = angle_height+profile_width/2; //bolt position on slab
-idler_hole_offset = idler_flange_diameter+2*mtol; //needs tolerance so that flange doesn't touch the angled part
+idler_hole_offset = idler_flange_diameter/2+2*mtol; //needs tolerance so that flange doesn't touch the angled part
 idler_offset = [-rod/2-slab_thickness-idler_hole_offset,
                 -idler_shelf_t-x_axis_clamp_size()[2]/2-idler_height-idler_flange_thickness,
                 profile_width/4];
@@ -168,7 +168,7 @@ module _idler(print=false){
     module transform(){
         rotate([90,0,0]) translate([0,profile_width/4,-idler_shelf_t]) children();
     }
-    translate(idler_offset) {
+    translate(idler_offset-[0,0,profile_width/4]) {
         difference(){
             cube([idler_hole_offset,idler_shelf_t,profile_width/2]);
             transform() hole();
@@ -196,7 +196,7 @@ module _idler(print=false){
 module belt_slot(){
     x = -slab_thickness-rod/2-profile_width; //where profile_width is just a sufficiently big number
     y = idler_offset[1]+idler_shelf_t;
-    z = profile_width/4 + idler_diameter/2 - belt_thickness/2;
+    z = idler_offset[2] + idler_diameter/2 - belt_thickness/2;
     
     translate([x,y,z]) cube([profile_width*2, belt_width*1.2, belt_thickness*2]);
     translate([x,y-idler_shelf_t-belt_width*1.2,z]) cube([profile_width*2, belt_width*1.2, belt_thickness*2]);
