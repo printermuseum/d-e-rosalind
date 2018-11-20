@@ -24,8 +24,6 @@ print_all_z_clamps();
 thickness = minimum_thickness;
 extra_offset = y_axis_clamp_y_min()-y_axis_clamp_idler_offset()[2]-idler_diameter/2+belt_thickness-thickness;
 
-translate([40,40,0]) cube(-y_axis_clamp_idler_offset()[0]);
-
 rod = z_rod_d;
 bolt = frame_bolts;
 _height = bolt+8;

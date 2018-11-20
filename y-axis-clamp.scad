@@ -14,8 +14,8 @@ use <x-carriage.scad>
  
 /* Print or Preview */
 
-// print_all_y_axis_clamps();
-y_axis_clamp_internal(idler=true, endstop=true);
+print_all_y_axis_clamps();
+// y_axis_clamp_internal(idler=true, endstop=true);
 
 /* Constants */
 
@@ -51,7 +51,6 @@ idler_offset = [-rod/2-slab_thickness-idler_hole_offset,
                 profile_width/4];
 //minimum_thickness/2 is the thickness of motor mount plates 
 slab_width=max(
-    lower_x_carriage+teeth_offset-minimum_thickness/2,
     bolt*4,
     bolt_min_dist*1.75,
     -idler_offset[1]+belt_width*1.4+idler_shelf_t*2,//one belt is included in idler offset so we need it's 0.2 extra
@@ -149,7 +148,10 @@ module y_axis_clamp_internal(idler=false, endstop=false, print=false){
             belt_slot();
         }
     } else {
-        slab(endstop = endstop, print=print);
+        // on the side of the upper motor we don't have enough height for the full width
+        // the full width is needed on the side with the idlers to accommodate the two
+        // slots sans overhangs
+        slab(endstop = endstop, print=print, slab_width = lower_x_carriage+teeth_offset-minimum_thickness/2);
     }
 }
 

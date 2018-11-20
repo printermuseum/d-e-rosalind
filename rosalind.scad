@@ -55,7 +55,7 @@ internalZ = externalZ-profile_width*2;
 // The units are relative to the home position (i.e. 0,0 is a valid value)
 positionY = 0; //max: 229
 positionX = 50; //max: 262
-positionZ = 0;
+positionZ = 0; //max: 160 (n2)
 
 // if the Y axis is flipped then the actual Y might be the revers of positionY
 Y = flip_secondary_axis?-positionY:positionY;
