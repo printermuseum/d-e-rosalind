@@ -264,7 +264,7 @@ module XYmotor(side="up"){
             rad = (idler_diameter/2 + belt_thickness/2);
             
             belt([y_clamp_idler-[0, rad],
-                 [external-y_clamp_idler[0], y_clamp_idler[1]-rad+5]], show_belts = show_belts);
+                 [external-y_clamp_idler[0], y_clamp_idler[1]-rad]], show_belts = show_belts);
             
             belt([nema_offset+[idler_diameter/2,0],x_clamp_idler], show_belts = show_belts);
         }

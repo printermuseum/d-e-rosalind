@@ -21,7 +21,11 @@ print_all_z_clamps();
 // rotate([0,90,0]) endstop_thickener();
 
 /* Calculated Values */
-thickness = minimum_thickness-1;
+thickness = minimum_thickness;
+extra_offset = y_axis_clamp_y_min()-y_axis_clamp_idler_offset()[2]-idler_diameter/2+belt_thickness-thickness;
+
+translate([40,40,0]) cube(-y_axis_clamp_idler_offset()[0]);
+
 rod = z_rod_d;
 bolt = frame_bolts;
 _height = bolt+8;
@@ -99,14 +103,18 @@ module z_axis_clamp_internal(endstop = false, print = true){
             //fins
             translate([rodt/2,-3*thickness/2,0]) cube([fins,thickness,_height]);
             translate([rodt/2,1*thickness/2,0]) cube([fins,thickness,_height]);
-            hull(){
-                cylinder(d=ext_d, h=cylinder_height );
-                if (endstop) translate([-ext_d/2,-ext_d/2,0]) cube([thickness,ext_d,cylinder_height]);
+            difference(){ 
+                hull(){
+                    cylinder(d=ext_d, h=cylinder_height);
+                    if (endstop) translate([-ext_d/2-extra_offset,-ext_d/2,0]) cube([thickness+extra_offset,ext_d,cylinder_height]);
+                }
+                translate([-ext_d/2-extra_offset-e,-ext_d,y_axis_clamp_z_offset-y_axis_clamp_idler_offset()[1]-rodt/2-belt_width*2.25])
+                     cube([extra_offset+thickness,ext_d*2,belt_width*4]);
             }
             if (endstop){
-                translate([-ext_d/2,endstop_width-endstop_offset,cylinder_height-endstop_height]) {
+                translate([-ext_d/2-extra_offset,endstop_width-endstop_offset,cylinder_height-endstop_height]) {
                     rotationz = endstop_model=="makerbot" ? 90 : -90;
-                    % if (!print) translate([-endstop_thickness,0,0]) rotate([180,90,0]) rotate([0,0,90]) endstop(endstop_model);
+                    if (!print) translate([-endstop_thickness,0,0]) rotate([180,90,0]) rotate([0,0,90]) endstop(endstop_model);
                     translate([0,-endstop_width,0]) {
                         cube([5,endstop_width,endstop_height]);
                         if (!print) endstop_thickener();
@@ -135,12 +143,12 @@ module z_axis_clamp_internal(endstop = false, print = true){
 *                     surface of the frame
 *
 */
-module plate(offset=rodt/2+thickness){
+module plate(offset=rodt/2+thickness+extra_offset){
     difference(){
-        translate([-offset,-fastener_width/2,0]) cube([thickness, fastener_width, _height]);
+        translate([-offset,-fastener_width/2,0]) cube([thickness+extra_offset, fastener_width, _height]);
         //screw
-        translate([-offset-e,fastener_width/4+thickness/2+bolt/3,_height/2]) rotate([0,90,0]) cylinder(d=boltt, h=thickness+2e);
-        translate([-offset-e,-fastener_width/4-thickness/2-bolt/3,_height/2]) rotate([0,90,0]) cylinder(d=boltt, h=thickness+2e);
+        translate([-offset-e,fastener_width/4+thickness/2+bolt/3,_height/2]) rotate([0,90,0]) cylinder(d=boltt, h=thickness+extra_offset+2e);
+        translate([-offset-e,-fastener_width/4-thickness/2-bolt/3,_height/2]) rotate([0,90,0]) cylinder(d=boltt, h=thickness+extra_offset+2e);
     }
 }
 
@@ -198,7 +206,7 @@ module endstop_thickener(){
 *
 * @return array3 The x, y and z dimensions of the part
 */
-function z_axis_clamp_size() = [thickness+rodt+fins,fastener_width,_height];
+function z_axis_clamp_size() = [thickness+rodt+fins+extra_offset,fastener_width,_height];
 
 /**
 * The distance between the z-axis smooth rod center and the surface
@@ -206,4 +214,4 @@ function z_axis_clamp_size() = [thickness+rodt+fins,fastener_width,_height];
 *
 * @return float The distance between the rod axis and the frame
 */
-function z_axis_clamp_x_mountpoint_offset() = rodt/2+thickness;
+function z_axis_clamp_x_mountpoint_offset() = rodt/2+thickness+extra_offset;

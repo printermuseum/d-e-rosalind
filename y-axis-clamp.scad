@@ -14,8 +14,8 @@ use <x-carriage.scad>
  
 /* Print or Preview */
 
-print_all_y_axis_clamps();
-// y_axis_clamp_internal(idler=true, endstop=true);
+// print_all_y_axis_clamps();
+y_axis_clamp_internal(idler=true, endstop=true);
 
 /* Constants */
 
@@ -46,7 +46,9 @@ rodt = rod + mtol;
 boltt = bolt+mtol;
 bolt_Z = angle_height+profile_width/2; //bolt position on slab
 idler_hole_offset = idler_flange_diameter+2*mtol; //needs tolerance so that flange doesn't touch the angled part
-idler_offset = [-rod/2-slab_thickness-idler_hole_offset,-idler_shelf_t-x_axis_clamp_size()[2]/2-idler_height-idler_flange_thickness,0];
+idler_offset = [-rod/2-slab_thickness-idler_hole_offset,
+                -idler_shelf_t-x_axis_clamp_size()[2]/2-idler_height-idler_flange_thickness,
+                profile_width/4];
 //minimum_thickness/2 is the thickness of motor mount plates 
 slab_width=max(
     lower_x_carriage+teeth_offset-minimum_thickness/2,
@@ -388,9 +390,10 @@ function y_axis_clamp_y_min() = angle_height;
 
 /**
 * Returns the xy coordinates of the idler relative
-* to the center of the end of the rod
+* to the intersection of center of the rod with the 
+* innermost XZ plane of the clamp
 *
-* @return array3 x,y,0 coordinates of the idler mounting
+* @return array3 x,y,z coordinates of the idler mounting
 *                      hole
 */
 function y_axis_clamp_idler_offset() = idler_offset;
