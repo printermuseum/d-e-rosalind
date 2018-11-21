@@ -156,7 +156,7 @@ module XY_motor_mount_plate(top=true, zeroz=false, thickness=minimum_thickness/2
     xy = nema17_size(nema_length)[0];
     h = thickness;
     tz = zeroz?0:mz+h/2;
-    echo ("tz",tz);
+    // echo ("tz",tz);
     if (top)
         translate([0,0,tz]) difference(){    
             cube([xy,xy,h], center=true);

@@ -6,7 +6,7 @@ external=400;
 externalZ = 400;
 
 // size of aluminum profile section
-profile_width=20.1;
+profile_width=20;
 
 // choose frame aluminum profile section
 // write "t-slot" for classic T-Slot or provide

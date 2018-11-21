@@ -260,12 +260,11 @@ module half(print = false){
         //translate([lpw/2,lpl-(clamp_bolts+sthick)/2,alurodZ+vch-25]) { //25mm screws
             //tightening screw hole
             cylinder(d=clamp_bolts, h=ceil5(screw_l2+e), $fn=16);
-            echo(str("Screw M3x",screw_l2));
+            // echo(str("Screw M3x",screw_l2));
             //space for tightening-screw head
             translate([0,0,screw_l2-screw_head_height]) cylinder(d=clamp_bolt_head, h=13);    
             //nut traps 
-            //TODO: fix 2.5 hardcoded value and M3 bolt
-            rotate([0,0,90]) translate([0,0,2.5]) nutcatch_sidecut("M3", l=10, clh=0.2, clsl=0.2);
+            rotate([0,0,90]) translate([0,0,minimum_thickness/2]) nutcatch_sidecut(str("M",clamp_bolts), l=10, clh=0.2, clsl=0.2);
         }
         
         translate([lpw/2,-e,lmuZ]) rotate([-90,0,0]) cylinder(d=bearing_size(x_linear_bearing)[1], h=lpl+2e);
@@ -309,7 +308,7 @@ module x_rail_stubs(rail_tolerance=0, side){
 *                                    and to the left (X-)
 */
 module x_rails_positioned(rail_tolerance=0, side){
-    if (side=="left") color("Gainsboro") translate([0,alurodY,0]) x_rails(rail_tolerance);   
+    if (side=="left") rail() translate([0,alurodY,0]) x_rails(rail_tolerance);   
 }
 
 /**
@@ -322,7 +321,6 @@ module x_rails_positioned(rail_tolerance=0, side){
 */
 module x_rail(tolerance=0){
     length = external-y_axis_clamp_x_offset()*2-profile_width*2+lpw; //lpw is the width of the whole clamp
-    echo("X axis rod length: ",length);
     translate([0,0,alurodZ]) rotate([0,90,0]) cylinder(d=x_rod_d+tolerance, h=length, $fn = 64); 
 }
 
@@ -426,3 +424,10 @@ function x_axis_clamp_idler_center() = [lpw-idler_diameter/3,lpl-clamp_width-idl
 *               along the y-axis.
 */
 function x_axis_clamp_y_offset() = flip_secondary_axis?lpl-alurodY:alurodY;
+
+/**
+* Return the length of the x-rails
+*
+* @return float The length of a single x-axis smooth rod
+*/
+function x_rail_length() = external-y_axis_clamp_x_offset()*2-profile_width*2+lpw;

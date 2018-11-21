@@ -63,6 +63,9 @@ Y = flip_secondary_axis?-positionY:positionY;
 //echo (str("Z Home: ",z_home));
 half_nema = nema17_size(nema_length)[0]/2;
 
+// before starting rendering let's echo some data
+echo("X axis rod length: ", x_rail_length());
+
 // Z motor
 translate([external/2,half_nema+profile_width,0]) Zmotor();
 if (bed_platform_supports==2) translate([external/2,-half_nema+profile_width+internal,0]) mirror([0,1,0]) Zmotor();
@@ -126,9 +129,11 @@ module Zmotor() {
 *
 */
 module frame(){
+    echo("Vertical T-Slot profiles (4 pieces): (mm)", externalZ);
+    echo("Horizontal T-Slot profiles (8 pieces): (mm)", external-2*profile_width);
     translate([0,0,externalZ/2]){
         //Z
-        aluminium_profile(externalZ);
+        translate([-s,-s,0]) aluminium_profile(externalZ);
         translate([0,external-profile_width+s,0]) aluminium_profile(externalZ);
         translate([external-profile_width+s,external-profile_width+s,0]) aluminium_profile(externalZ);
         translate([external-profile_width+s,0,0]) aluminium_profile(externalZ);
@@ -339,7 +344,7 @@ module zclamp(rod=false, endstop=false){
 *
 */
 module XYframe(){
-    aluminium_profile(external-2*profile_width);
+    translate([0,-s,s]) aluminium_profile(external-2*profile_width);
     translate([0,external-profile_width,0]) aluminium_profile(external-2*profile_width-s);
     translate([externalZ-profile_width,external-profile_width,0]) aluminium_profile(external-2*profile_width);
     translate([externalZ-profile_width,0,0]) aluminium_profile(external-2*profile_width);
