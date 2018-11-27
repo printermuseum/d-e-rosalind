@@ -197,6 +197,14 @@ drive_gear_hobbed_offset = 3.2;
 drive_gear_length = 13;
 drive_gear_tooth_depth = 0.2;
 
+// bottom plywood thickness
+bottom_plate_thickness = 10;
+
+// PSU (Power Supply Unit) info
+psu_screw_distance = [120, 200];
+psu_size = [130, 210, 30];
+psu_bolts = 3;
+
 //openscad tolerances
 e=0.01;
 2e=2*e;
@@ -207,3 +215,4 @@ s= 0.01; //set positive to make sure all the parts are separate in the resulting
 show_vitamins = true;
 show_belts = true;
 show_rails = true;
+show_wood = true;

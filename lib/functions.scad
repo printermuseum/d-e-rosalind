@@ -65,3 +65,13 @@ module vitamin(show = show_vitamins){
 module rail(show = show_rails){
     if (show) color(rails) children();
 }
+
+/**
+* Print wooden parts with a different color and only if `show_wood`
+* is true
+*
+* @param render bool Whether to display anything or not
+*/
+module wood(show = show_wood){
+    if (show) color(wood) children();
+}
