@@ -185,7 +185,7 @@ makerbot_endstop = true;
 endstop_tolerance = 10;
 
 //bed assembly thickness
-insulation_thickness = 5; //set to 0 if insulation does not protrude from the bed frame
+insulation_thickness = 5; //set to 0 if insulation does not protrude from the bed frame, usually plywood
 glass_thickness = 2; //set to 0 if no glass
 heated_bed_pcb_thickness = 3;
 bed_levelling_tolerance = 5;

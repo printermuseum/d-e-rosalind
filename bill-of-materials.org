@@ -1,0 +1,28 @@
+* Bill of materials
+** Printed parts
+***
+** Vitamins
+*** Printer Frame
+**** Four pieces of T-slot aluminium profile length: $externalZ
+**** Eight pieces of T-slot aluminium profile length: $internal
+*** Rods (usually steel)
+**** Two rods Φ$y_rod_d, length: $y_rod_length
+**** Two rods Φ$x_rod_d, length: $x_rod_length
+**** $no_z_rods rods Φ$z_rod_d, length: $z_rod_length
+*** Bed
+**** Two pieces of $bed_profile mm wide T-slot aluminium profile length: $y_bed_frame_length
+**** $bed_supports of $bed_profile mm wide T-slot aluminium profile length: $x_bed_frame_length
+**** One piece of $glass_thickness mm thick glass, size: $heated_bed_width mm x $heated_bed_length mm
+**** One piece of $insulation_thickness mm thick wood size, size: $bed_insulation_width mm x $bed_insulation_length mm
+**** One 12V pcb heating element, size: $heated_bed_width mm x $heated_bed_length mm
+**** Two springs 0.8x6x20 (make sure the springs fit your bed screws; if you need to go bigger, go!)
+**** One $leadscrew_d mm leadscrew nut of length $leadscrew_l mm
+**** Four bulldog clips
+**** One thermistor compatible with Marlin :electronics:
+Visit the following link to check all supported thermistors
+  https://github.com/MarlinFirmware/Marlin/blob/1.1.x/Marlin/Configuration.h#L261
+*** Screws and Bolts
+**** Enough M$frame_bolts in all lengths between 8 and 20mm (around 100 in total).
+**** Enough M$part_bolts in all lengths between 10 and 50mm (around 200 in total).
+** Electronics
+***
