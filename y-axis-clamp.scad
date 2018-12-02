@@ -23,7 +23,7 @@ print_all_y_axis_clamps();
 // `flip_secondary_axis` is false. Either enable supports on your 
 // slicer, or set one of the two options below to true.
 support = false; //set this to true to make this part easier to print
-two_parts = true; //another way to make easier to print
+two_parts = false; //another way to make easier to print
 bolt_min_dist = 22;
 mtol = 1; //hole tolerance
 center = false;

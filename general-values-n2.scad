@@ -198,7 +198,7 @@ drive_gear_length = 13;
 drive_gear_tooth_depth = 0.2;
 
 // bottom plywood thickness
-bottom_plate_thickness = 10;
+base_plate_thickness = 10;
 
 // PSU (Power Supply Unit) info
 psu_screw_distance = [120, 200];
@@ -216,3 +216,4 @@ show_vitamins = true;
 show_belts = true;
 show_rails = true;
 show_wood = true;
+show_electronics = true;

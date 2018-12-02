@@ -198,7 +198,7 @@ module y_axis_clamps(){
 * Render the X and Y motors
 *
 */
-module motors(){ //translate([profile_width*1.5+angle_fastener_thickness,internal+profile_width/2-angle_fastener_thickness,internal+2*profile_width/3]) rotate([0,180,0]) nema17(height=nema_length);
+module motors(){ 
     translate([0,0,0]) XYmotor();
     translate([external,0,-belt_distance-belt_width]) mirror() XYmotor("down");
 }

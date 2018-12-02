@@ -75,3 +75,14 @@ module rail(show = show_rails){
 module wood(show = show_wood){
     if (show) color(wood) children();
 }
+
+
+/**
+* Show 3D models of electronics with a different color and
+* only if `show_electronics` is true
+*
+* @param render bool Whether to display anything or not
+*/
+module electronics(show = show_electronics){
+    if (show) color(electronics) children();
+}
