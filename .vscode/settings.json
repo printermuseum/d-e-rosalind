@@ -1,5 +1,6 @@
 {
     "files.associations": {
         "TODO": "org"
-    }
+    },
+    "python.pythonPath": "/usr/local/bin/python3"
 }

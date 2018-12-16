@@ -182,8 +182,8 @@ module y_carriage(flip=false){
 *
 */
 module y_axis_clamps(){
-    2YaxisClamps();
-    translate([external,0,0]) mirror([1,0,0]) 2YaxisClamps(endstop=true);
+    2_y_axis_clamps();
+    translate([external,0,0]) mirror([1,0,0]) 2_y_axis_clamps(endstop=true);
 
     //Y rods
     translate([profile_width,profile_width,externalZ-y_axis_clamp_z_offset]){
@@ -406,7 +406,7 @@ module YAxisClampP(rotY=0,rotZ,idler = false, endstop = false){
 * @param endstop  bool   Whether one of the clamps of this side holds and endstop switch
 *
 */
-module 2YaxisClamps(rotY, endstop=false){
+module 2_y_axis_clamps(rotY, endstop=false){
     YAxisClampP(rotY, rotZ=0, idler = true, endstop = endstop?flip_secondary_axis:false);
     translate([0,external,0]) mirrory() YAxisClampP(rotY, rotZ=0, endstop = endstop?!flip_secondary_axis:false);  
 }

@@ -20,6 +20,7 @@
     * have a print_all file
     * have ready made most used plates (20x20, 30x30)
     * move calculations out of general values
+    * make show_vitamins and friends overridable
 * annotate the code with images
 * Endstops on the right side (I think the y enstops being on the max isn't optimal, dunno why)
 * DONE fix yellow 2020 in bed assembly

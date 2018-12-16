@@ -5,6 +5,7 @@
 */
 
 include <general-values.scad>
+use <lib/mechanical.scad>
 use <x-axis-clamp.scad>
 use <y-axis-clamp.scad>
 use <x-carriage.scad>

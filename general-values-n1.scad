@@ -84,11 +84,11 @@ minimum_thickness = 7;
 // diameter of bolts used to fasten parts on the frame
 frame_bolts = 8;
 
-// diameter of bolts used to fasten printed parts together (not all parts honor this yet)
-part_bolts = 3;
-
 // diameter of bolts used to fasten parts on the bed platform
 bed_screws = 3;
+
+// diameter of bolts used to fasten printed parts together (not all parts honor this yet)
+part_bolts = 3;
 
 // countersunk bolts for the frame angle fasteners
 tapered_angle_fastener_bolts = true;
@@ -99,10 +99,10 @@ angle_fastener_bolts = frame_bolts;
 // diameter of protruding part of
 // motor (around the shaft)
 motor_shaft_hole = 24;
-motor_shaft_diameter = 5;
 
 // motor shaft length
 nema_shaft = 21; //22
+motor_shaft_diameter = 5;
 
 // leadscrew sizes
 leadscrew = [8,8,400];
@@ -146,6 +146,7 @@ teeth_offset = 14;
 belt_width = 6;
 belt_thickness = 1.36;
 belt_pitch = 2;
+// distance between the two belts
 belt_distance = minimum_thickness;
 
 // bronze bushings 
@@ -187,6 +188,14 @@ drive_gear_hobbed_offset = 3.2;
 drive_gear_length = 13;
 drive_gear_tooth_depth = 0.2;
 
+// bottom plywood thickness
+base_plate_thickness = 10;
+
+// PSU (Power Supply Unit) info
+psu_screw_distance = [120, 200];
+psu_size = [130, 210, 30];
+psu_bolts = 3;
+
 //openscad tolerances
 e=0.01;
 2e=2*e;
@@ -194,6 +203,9 @@ e=0.01;
 s= 0.01; //set positive to make sure all the parts are separate in the resulting stl
          //set negative to make sure it exports as one monolithic thing
 
+//whether to display vitamins or not
 show_vitamins = true;
 show_belts = true;
 show_rails = true;
+show_wood = true;
+show_electronics = true;
