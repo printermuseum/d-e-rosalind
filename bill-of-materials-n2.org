@@ -1,0 +1,92 @@
+* Bill of materials
+** Printed parts
+*** y_axis_clamps
+*** angle_fasteners
+
+** Printer Frame
+**** Eight pieces of 360mm 2020 T-slot aluminium profile.
+**** Four pieces of 400mm 2020 T-slot aluminium profile.
+
+** Enclosure
+**** A piece of plywood 400x400 mm (for the bottom).
+**** A sheet of acrylic 360x360x3 mm (for the back).
+**** 300mm self-adhesive led strip.
+
+** Vitamins
+*** Rods (usually steel)
+**** Two 400mm Φ8mm smooth rods.
+**** Two ~400mm Φ8mm smooth rods.
+**** Two ~400mm Φ8mm smooth rods.
+**** One 8mm leadscrew of length 300 mm.
+**** Three end-stop microswitches.
+*** Linear Bearings
+**** Four LM8UU or two LM8LUU (z-axis).
+**** Four LM8UU or two LM8LUU (y-axis).
+**** Four LM8UU or two LM8LUU (x-axis).
+*** Bed
+**** Two 250mm pieces of 20 mm wide T-slot aluminium profile.
+**** One 160mm piece of 20 mm wide T-slot aluminium profile.
+**** One piece of 5 mm thick plywood size, size: 214 mm x 257 mm.
+**** One 12V pcb heating element, size: 214 mm x 214 mm.
+**** One piece of 2 mm thick glass, size: 214 mm x 214 mm.
+**** One thermistor compatible with Marlin :electronics:
+  Visit the following link to check all supported thermistors
+  https://github.com/MarlinFirmware/Marlin/blob/1.1.x/Marlin/Configuration.h#L261
+**** Two springs 0.8x6x20 (make sure the springs fit your bed screws; if you need to go bigger, go!).
+**** Four bulldog clips.
+*** Belt Assembly
+**** Six 3mm bore, GT2, timing idlers for 6mm belt width (20 teeth).
+**** Two 3mm bore, GT2, timing idlers for 6mm belt width (toothless) or four 623zz flanged bearings.
+**** Two 5mm, GT2, timing pulley for 6mm belt width (20 teeth).
+**** 4m 6mm GT2 timing belt.
+*** Extruder Drive
+**** One 608ZZ bearing.
+**** One extruder drive hobbed pulley MK8.
+**** 300mm bowden (PTFE) tube.
+**** One brass PTFE tube push-fit connector.
+*** One e3d v6 extruder assembly.
+**** One 30Watt heating element.
+**** One 100K Ohm thermistor cartridge (semitec 104gt2).
+**** One 30mm fan.
+**** One heatsink.
+**** One aluminium heating block.
+**** One 0,3mm brass nozzle.
+**** One stainless steel heat break.
+**** One silicone sock.
+**** One 40mm, 12V fan.
+
+** Electronics
+*** Arduino and friends
+**** One arduino (a small 8-bit, single-purpose computer).
+**** One ramps shield.
+**** One RepRapDiscount smart controller.
+**** A USB extension cable (to connect the 3D printer to a computer).
+**** Four motor drivers.
+*** Motors
+**** Three nemo17 motors (minimum 20 NKm torque).
+**** One 5x8mm flexible coupler.
+**** One nemo17 motor (75NKm torque) (this is for extruder drive, direct; for a geared extruder drives 40NKm should be enough).
+*** Power and Cables
+**** One ATX computer PSU or 12V LED PSU (power supply unit).
+**** One power supply cable.
+**** Electronics' cables* (we need lots. we need to research on required gauge. we will need all colors. - 22awg 0,34mm).
+**** 4pin female - 4pin female cables for (enough, of sufficient length).
+**** 3pin female - 3pin female cables for (enough, of sufficient length).
+**** 2pin female - 4pin female cables for (enough, of sufficient length).
+
+** Consumables
+**** A spool of PETG filament.
+
+** Screws and Bolts
+**** Enough M5 in all lengths between 8 and 20mm (around 100 in total).
+**** Enough M3 in all lengths between 10 and 50mm (around 200 in total).
+
+* Improvements
+**** 24V power supply
+**** 2 mosfets
+**** one power plug
+**** one power switch
+**** one raspberry
+**** one camera
+**** one SD card
+**** a KVM (no redundant USB cable)
