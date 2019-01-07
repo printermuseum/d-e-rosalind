@@ -1,3 +1,6 @@
 [submodule "wiki"]
 	path = wiki
 	url = git@gitlab.com:d-e/rosalind.wiki.git
+[submodule "lib/nutsnbolts"]
+	path = lib/nutsnbolts
+	url = git@github.com:JohK/nutsnbolts.git
