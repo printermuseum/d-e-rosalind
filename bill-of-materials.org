@@ -23,7 +23,8 @@
 **** One piece of $insulation_thickness mm thick wood size, size: $bed_insulation_width mm x $bed_insulation_length mm.
 **** One 12V pcb heating element, size: $heated_bed_width mm x $heated_bed_length mm.
 **** Two springs 0.8x6x20 (make sure the springs fit your bed screws; if you need to go bigger, go!).
-**** One $leadscrew_d mm leadscrew nut of length $leadscrew_l mm.
+**** One $leadscrew_d mm leadscrew of length $leadscrew_l mm.
+**** One $leadscrew_d mm leadscrew nut.
 **** Four bulldog clips.
 **** One thermistor compatible with Marlin :electronics:
 Visit the following link to check all supported thermistors
