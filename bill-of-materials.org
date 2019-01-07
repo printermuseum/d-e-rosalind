@@ -57,7 +57,7 @@ Visit the following link to check all supported thermistors
 **** One 40mm, 12V fan.
 
 ** Electronics
-**** One arduino (a small 8-bit, single-purpose computer).
+**** One arduino MEGA (a small 8-bit, single-purpose computer).
 **** Four motor drivers.
 **** Three nemo17 motors (minimum 20 NKm torque).
 **** One nemo17 motor (75NKm torque) (this is for extruder drive, direct; for a geared extruder drives 40NKm should be enough).
@@ -80,6 +80,6 @@ Visit the following link to check all supported thermistors
 **** one raspberry
 **** one camera
 **** one SD card
-**** a KVM (no reduntant USB cable)
+**** a KVM (no redundant USB cable)
 
 
