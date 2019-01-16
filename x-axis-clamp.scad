@@ -430,4 +430,4 @@ function x_axis_clamp_y_offset() = flip_secondary_axis?lpl-alurodY:alurodY;
 *
 * @return float The length of a single x-axis smooth rod
 */
-function x_rail_length() = external-y_axis_clamp_x_offset()*2-profile_width*2+lpw;
+function x_rod_length() = external-y_axis_clamp_x_offset()*2-profile_width*2+lpw;

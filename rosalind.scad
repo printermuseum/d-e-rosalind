@@ -64,7 +64,7 @@ Y = flip_secondary_axis?-positionY:positionY;
 half_nema = nema17_size(nema_length)[0]/2;
 
 // before starting rendering let's echo some data
-echo("X axis rod length: ", x_rail_length());
+echo("X axis rod length: ", x_rod_length());
 
 // Z motor
 translate([external/2,half_nema+profile_width,0]) Zmotor();

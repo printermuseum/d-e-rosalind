@@ -38,9 +38,7 @@ lx = _bed_platform_length;
 ly = bed_platform_width=="auto"?autoy:bed_platform_width;
 
 half_nema = nema17_size(nema_length)[0]/2;
-disty = (bed_platform_supports==2) ?
-    min(autoy,bed_platform_width):
-    external-bed_profile-nema17_size()[0]-bed_profile-leadscrew[0]*2;
+disty = bed_dist_y;
 
 if (bed_platform_width<autoy) echo("Warning: build platform too small");
 
@@ -59,8 +57,9 @@ module print_support_beams(){
 *
 */
 module bed(){
-    l = lx+2*bed_profile;
-    w = bed_platform_supports==2?disty:disty-(disty-heated_bed_width)/2;
+    l = bed_insulation_length;
+    w = bed_insulation_width;
+    // these are also echoed in th
     echo(str("Bed wood size: ", l,"x",w));
 
     /**
@@ -123,7 +122,7 @@ module bed(){
 
     // the bed insulation (preferably plywood in order to have some structural stiffness)
     color("peru") difference(){
-        translate(insulation_translation) cube([l, w, insulation_thickness], center=true);
+        translate(insulation_translation) cube([bed_insulation_length, bed_insulation_width, insulation_thickness], center=true);
         translate(support_brick_1_offset) bed_screws();
         translate(support_brick_2_offset) bed_screws();
         translate(support_brick_3_offset) bed_screws();

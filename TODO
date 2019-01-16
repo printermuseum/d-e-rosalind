@@ -32,6 +32,7 @@
 * Holes for endstop mounting
 * Use the printable extruder drive with 1/3 ratio (https://github.com/AxMod3DPrint/Drakon-Extruder)
 * Fix Slic3r configuration to include single extruder and dual extruder configurations.
+* Fix Slic3r configuration to warm up the first extruder when printing with the second one.
 * Support bushing configuration (see x-carriage.scad)
 ** Move the lmu=true value to general-values
 ** Pass it through module arguments instead of global
@@ -40,3 +41,4 @@
 * Create base.scad that shows the holes of the base (acrylic or plywood)
 * Create feet for the t-slot
 * DONE Fix y-axis-clamp printing arrangement for N1
+* Make bom recognize long bearings and offer half the quantity
