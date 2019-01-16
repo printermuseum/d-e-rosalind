@@ -7,9 +7,9 @@
 **** Four pieces of T-slot aluminium profile length: $externalZ.
 **** Eight pieces of T-slot aluminium profile length: $internal.
 ** Enclosure
-**** A sheet of acrylic 360x360x3 mm (for the back).
-**** A piece of plywood 400x400 mm (for the bottom).
-**** 300mm self-adhesive ledstripe.
+**** A sheet of acrylic $internal x $internalZ x $acrylic_thickness mm (for the back).
+**** A piece of plywood $external x $external mm (for the bottom).
+**** $internal mm self-adhesive led strip.
 
 ** Vitamins
 *** Rods (usually steel)
@@ -38,8 +38,8 @@ Visit the following link to check all supported thermistors
 **** Two 5mm, gt2, timing pulley for $belt_width mm belt width (20 teeth).
 **** Two 5x$leadscrew_d mm flexible couplers.
 **** $no_z_bearings $z_linear_bearing linear bearings or $bed_platform_supports of them if you use the long variant LMxLUU (z-axis).
-**** Four y_linear_bearing (y-axis) (two for the long variant).
-**** Four x_linear_bearing (x-axis) (two for the long variant).
+**** Four $y_linear_bearing (y-axis) (two for the long variant).
+**** Four $x_linear_bearing (x-axis) (two for the long variant).
 **** One 608ZZ bearing.
 **** One extruder drive bobded pulley MK8.
 **** $external mm bowden (PTFE) tube.
@@ -51,7 +51,7 @@ Visit the following link to check all supported thermistors
 ***** One 30mm fan.
 ***** One heatsink.
 ***** One aluminium heating block.
-***** One 0,3mm brass nozzle.
+***** One 0.3mm brass nozzle.
 ***** One stainless steel heat break.
 ***** One silicone sock.
 **** One 40mm, 12V fan.

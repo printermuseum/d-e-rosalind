@@ -37,7 +37,7 @@ foreach($matches[0] as $match){
     if (isset($calculated_values[$searchFor])) {
         $bom = str_replace($match, $calculated_values[$searchFor], $bom);
     } else {
-        $pattern = '/'.$searchFor.'[\s]?=[\s]?([\w]+);/';
+        $pattern = '/'.$searchFor.'[\s]?=[\s]?"?([\w]+)"?;/';
         preg_match($pattern, $general_values, $int_matches);
     
         if (count($int_matches)==0) {
