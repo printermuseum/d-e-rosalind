@@ -10,6 +10,8 @@ include <general-values.scad>
 /* Print or Preview */
 
 print_frame_angles();
+print_atx_psu_angles();
+
 
 /* Modules */
 
@@ -34,5 +36,25 @@ module print_frame_angles(){
         translate([frame_angle_fastener_side*1.1*i,0,0]) for (i= [0:5]){
             translate([0,profile_width*1.1*i,0]) rotate([90,0,0]) frame_angle();
         }
+    }
+}
+
+/**
+* Angles that fit an ATX psu so that it can be mounted on its bottom
+*
+*/
+module print_atx_psu_angles(){
+    for (i= [0:4]) translate([0,profile_width*1.1*i,0]) atx_psu_angle();
+}
+
+module atx_psu_angle(){
+    rotate([90,0,0]) {
+        translate([-frame_angle_fastener_side-5,0,0]) angle_fastener(size=[2.5,12,profile_width],
+                                            size2=[2.5,frame_angle_fastener_side,profile_width],
+                                            hole_position=6,
+                                            hole_diameter=frame_bolts,
+                                            hole_position2=frame_angle_fastener_side/2,
+                                            stiffeners=1,
+                                            multiple_holes=false);
     }
 }

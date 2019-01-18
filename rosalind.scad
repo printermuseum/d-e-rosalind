@@ -44,6 +44,7 @@ use <faceplate.scad>
 include <lib/colors.scad>
 use <lib/functions.scad>
 use <lib/angle-fastener.scad>
+use <base.scad>
 
 // calculate the width of the printer without the aluminium frame 
 internal = external-profile_width*2; 
@@ -70,10 +71,8 @@ echo("X axis rod length: ", x_rod_length());
 translate([external/2,half_nema+profile_width,0]) Zmotor();
 if (bed_platform_supports==2) translate([external/2,-half_nema+profile_width+internal,0]) mirror([0,1,0]) Zmotor();
 
-//powerbrick
-color(components) translate([profile_width+s,profile_width+nema_length,0]) cube([240,130,50]);
-
 frame();
+translate([0,0,-base_plate_thickness]) base();
 
 //Y axis clamps
 y_axis_clamps();

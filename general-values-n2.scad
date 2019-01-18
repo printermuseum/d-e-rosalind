@@ -201,8 +201,9 @@ drive_gear_tooth_depth = 0.2;
 base_plate_thickness = 10;
 
 // PSU (Power Supply Unit) info
-psu_screw_distance = [120, 200];
-psu_size = [130, 210, 30];
+psu_screw_distance = [113, 200];
+psu_type = "ATX"; //LED or ATX
+psu_size = [150, 140, 86];
 psu_bolts = 3;
 
 //openscad tolerances

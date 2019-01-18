@@ -7,6 +7,7 @@
 include <general-values.scad>
 include <lib/functions.scad>
 include <lib/utl.NEMA.scad>
+use <z-axis-clamp.scad>
 
 /* Constants */
 spacer = profile_width/2;
@@ -14,8 +15,8 @@ $fn = 64;
 
 /* Print or Preview */
 
-// base();
-holes_plan();
+base();
+// holes_plan();
 
 /**
 * Show the base without electronics and vitamis so that 
@@ -35,17 +36,17 @@ module holes_plan(){
 module base(solo = false){
     usb_plug_space = 40;
     arduino_position = [profile_width+psu_size[0]+spacer+4.5, profile_width+usb_plug_space+nema17_size()[0]+2];
-    psu_screw_edge_distance = (psu_size - psu_screw_distance)/2;
+    psu_position = [profile_width, max(profile_width*1.5, nema17_size()[1], z_axis_clamp_size()[0]) + frame_angle_fastener_side, base_plate_thickness];
     difference(){
         wood() cube([external, external, base_plate_thickness]);
         frame_bolts();
-        translate([profile_width*1.5 + psu_screw_edge_distance[0], profile_width*1.5 + psu_screw_edge_distance[1], -e]) psu_bolts();
+        translate(psu_position) psu_bolts();
         translate(arduino_position+[-5,-2.5,0]) arduino_bolts();
         translate([external/2,nema17_size()[0]/2+profile_width,base_plate_thickness+2e]) nema_holes( nema17_holes()[0]+mtol, nema17_holes()[1]+mtol,nema_length*2);
     }
     if (!solo){
         translate(arduino_position+[0, 0, base_plate_thickness]) arduino();
-        translate([profile_width*1.5, profile_width*1.5, base_plate_thickness]) psu();
+        translate(psu_position) psu();
         translate([external/2,nema17_size()[0]/2+profile_width,base_plate_thickness+2e+nema_length]) nema17(nema_length);
     }
 }
@@ -80,11 +81,31 @@ module frame_bolts(){
 *
 */
 module psu_bolts(){
+    // if the psu is a computer power supply then it doesn't 
+    // have screw holes on the bottom so we will mount it using
+    // printed angles. Thus the screws will be outside the boundary
+    // of the PSU
+    psu_screw_diff = [12, -frame_angle_fastener_side];
+    psu_screw_distance = psu_type=="ATX"?psu_size - psu_screw_diff:psu_screw_distance;
     module psu_bolt(){cylinder(d=psu_bolts, h=base_plate_thickness+2e);}
-    translate([0, 0, 0]) psu_bolt();
-    translate([psu_screw_distance[0], 0, 0]) psu_bolt();
-    translate([0, psu_screw_distance[1], 0]) psu_bolt();
-    translate([psu_screw_distance[0], psu_screw_distance[1], 0]) psu_bolt();
+    translate(psu_screw_diff/2) {
+        psu_bolt();
+        translate([psu_screw_distance[0], 0, 0]) psu_bolt();
+        translate([0, psu_screw_distance[1], 0]) psu_bolt();
+        translate([psu_screw_distance[0], psu_screw_distance[1], 0]) psu_bolt();
+    }
+}
+
+/**
+* Angle fasteners to mount an atx psu to the 
+* wooden floor of the printer
+*
+* @param  
+*
+* @return  
+*/
+module atx_psu_mount(){
+
 }
 
 /**
