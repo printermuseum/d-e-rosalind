@@ -8,6 +8,7 @@ include <general-values.scad>
 include <lib/functions.scad>
 include <lib/utl.NEMA.scad>
 use <z-axis-clamp.scad>
+use <angle-fastener.scad>
 
 /* Constants */
 spacer = profile_width/2;
@@ -17,6 +18,10 @@ $fn = 64;
 
 base();
 // holes_plan();
+
+/* Calculated Values */
+psu_screw_diff = [12, -frame_angle_fastener_side, -e-base_plate_thickness*2];
+_psu_screw_distance = psu_type=="ATX"?psu_size - psu_screw_diff:psu_screw_distance;
 
 /**
 * Show the base without electronics and vitamis so that 
@@ -46,7 +51,10 @@ module base(solo = false){
     }
     if (!solo){
         translate(arduino_position+[0, 0, base_plate_thickness]) arduino();
-        translate(psu_position) psu();
+        translate(psu_position) {
+            psu();
+            atx_psu_mount();
+        }
         translate([external/2,nema17_size()[0]/2+profile_width,base_plate_thickness+2e+nema_length]) nema17(nema_length);
     }
 }
@@ -85,14 +93,12 @@ module psu_bolts(){
     // have screw holes on the bottom so we will mount it using
     // printed angles. Thus the screws will be outside the boundary
     // of the PSU
-    psu_screw_diff = [12, -frame_angle_fastener_side];
-    psu_screw_distance = psu_type=="ATX"?psu_size - psu_screw_diff:psu_screw_distance;
     module psu_bolt(){cylinder(d=psu_bolts, h=base_plate_thickness+2e);}
     translate(psu_screw_diff/2) {
         psu_bolt();
-        translate([psu_screw_distance[0], 0, 0]) psu_bolt();
-        translate([0, psu_screw_distance[1], 0]) psu_bolt();
-        translate([psu_screw_distance[0], psu_screw_distance[1], 0]) psu_bolt();
+        translate([_psu_screw_distance[0], 0, 0]) psu_bolt();
+        translate([0, _psu_screw_distance[1], 0]) psu_bolt();
+        translate([_psu_screw_distance[0], _psu_screw_distance[1], 0]) psu_bolt();
     }
 }
 
@@ -105,7 +111,11 @@ module psu_bolts(){
 * @return  
 */
 module atx_psu_mount(){
-
+    a = -profile_width/2+6;
+    translate([a,0,0]) rotate(90) atx_psu_angle();
+    translate([a+_psu_screw_distance[0], 0, 0]) rotate(90) atx_psu_angle();
+    translate([a+profile_width, _psu_screw_distance[1]-frame_angle_fastener_side, 0]) rotate([0,-90,0]) rotate(-90) frame_angle();
+    translate([a+profile_width+_psu_screw_distance[0], _psu_screw_distance[1]-frame_angle_fastener_side, 0]) rotate([0,-90,0]) rotate(-90) frame_angle();
 }
 
 /**

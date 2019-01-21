@@ -67,6 +67,6 @@ module _face(size, hole_position, hole_diameter, taper = 0, multiple_holes = tru
         }
     }
     module hole(position){
-        translate([-0.01, position,size[2]/2]) rotate([0,90,0]) cylinder(d=hole_diameter+taper, d2=hole_diameter, h=size[0]+0.02);
+        translate([-0.01, position,size[2]/2]) rotate([0,90,0]) cylinder(d=hole_diameter+taper, d2=hole_diameter, h=size[0]+0.2);
     }
 }

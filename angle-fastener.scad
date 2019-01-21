@@ -44,17 +44,17 @@ module print_frame_angles(){
 *
 */
 module print_atx_psu_angles(){
-    for (i= [0:4]) translate([0,profile_width*1.1*i,0]) atx_psu_angle();
+    for (i= [0:4]) translate([-frame_angle_fastener_side-5,profile_width*1.1*i,0]) atx_psu_angle();
 }
 
 module atx_psu_angle(){
     rotate([90,0,0]) {
-        translate([-frame_angle_fastener_side-5,0,0]) angle_fastener(size=[2.5,12,profile_width],
-                                            size2=[2.5,frame_angle_fastener_side,profile_width],
-                                            hole_position=6,
-                                            hole_diameter=frame_bolts,
-                                            hole_position2=frame_angle_fastener_side/2,
-                                            stiffeners=1,
-                                            multiple_holes=false);
+        angle_fastener(size=[2.5,12,profile_width],
+                        size2=[2.5,frame_angle_fastener_side,profile_width],
+                        hole_position=6,
+                        hole_diameter=frame_bolts,
+                        hole_position2=frame_angle_fastener_side/2,
+                        stiffeners=1,
+                        multiple_holes=false);
     }
 }
