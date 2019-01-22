@@ -16,8 +16,8 @@ $fn = 64;
 
 /* Print or Preview */
 
-base();
-// holes_plan();
+// base();
+holes_plan();
 
 /* Calculated Values */
 psu_screw_diff = [12, -frame_angle_fastener_side, -e-base_plate_thickness*2];
@@ -31,7 +31,7 @@ _psu_screw_distance = psu_type=="ATX"?psu_size - psu_screw_diff:psu_screw_distan
 *
 */
 module holes_plan(){
-    projection() base(solo = true);
+    projection() base(solo = false);
 }
 
 /**
