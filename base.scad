@@ -31,7 +31,10 @@ _psu_screw_distance = psu_type=="ATX"?psu_size - psu_screw_diff:psu_screw_distan
 *
 */
 module holes_plan(){
-    projection() base(solo = false);
+    projection() difference(){
+        base(solo = false);
+        translate([profile_width,profile_width,0]) cube([150,1,10]);
+    }
 }
 
 /**
