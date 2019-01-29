@@ -100,9 +100,18 @@ module nema17(has_back, is_cylinder, height = 48){
   
 }
 
-module nema_holes(holeL,holeR,bodyL){
-    translate(v=[holeL,holeL,0-bodyL/2]) cylinder(r = holeR, h = bodyL+10, center=true);
-    translate(v=[-holeL,holeL,0-bodyL/2]) cylinder(r = holeR, h = bodyL+10, center=true);
-    translate(v=[-holeL,-holeL,0-bodyL/2]) cylinder(r = holeR, h = bodyL+10, center=true);
-    translate(v=[holeL,-holeL,0-bodyL/2]) cylinder(r = holeR, h = bodyL+10, center=true);
+module nema_holes(holeL = nema17_holes()[0]+mtol, holeR = nema17_holes()[1]+mtol, bodyL = nema_length*2){
+    nema_hole_positioner(holeL,holeR,bodyL) cylinder(r = holeR, h = bodyL+10, center=true);
+}
+
+/**
+* Position something at the distance of the nema17 motor holes
+* Useful for drawing crosses inside the holes in the base plan
+*
+*/
+module nema_hole_positioner(holeL = nema17_holes()[0]+mtol, holeR = nema17_holes()[1]+mtol, bodyL = nema_length*2){
+    translate(v=[holeL,holeL,0-bodyL/2]) children();
+    translate(v=[-holeL,holeL,0-bodyL/2]) children();
+    translate(v=[-holeL,-holeL,0-bodyL/2]) children();
+    translate(v=[holeL,-holeL,0-bodyL/2]) children();
 }

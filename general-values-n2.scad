@@ -206,6 +206,9 @@ psu_type = "ATX"; //LED or ATX
 psu_size = [150, 140, 86];
 psu_bolts = 3;
 
+// Diameter of electronics mounting holes
+electronics_bolts = 3;
+
 //openscad tolerances
 e=0.01;
 2e=2*e;

@@ -13,6 +13,10 @@ use <angle-fastener.scad>
 /* Constants */
 spacer = profile_width/2;
 $fn = 64;
+usb_plug_space = 40;
+arduino_position = [profile_width+psu_size[0]+spacer+4.5, profile_width+usb_plug_space+nema17_size()[0]+2];
+psu_position = [profile_width, max(profile_width*1.5, nema17_size()[1], z_axis_clamp_size()[0]) + frame_angle_fastener_side, base_plate_thickness];
+z_motor_position = [external/2,nema17_size()[0]/2+profile_width,base_plate_thickness+2e];
 
 /* Print or Preview */
 
@@ -24,16 +28,22 @@ psu_screw_diff = [12, -frame_angle_fastener_side, -e-base_plate_thickness*2];
 _psu_screw_distance = psu_type=="ATX"?psu_size - psu_screw_diff:psu_screw_distance;
 
 /**
-* Show the base without electronics and vitamis so that 
+* Show the base without electronics and vitamins so that 
 * it can be exported to dxf and 2D printed
 * The resulting paper can be used as a guide to drill the
 * holes on a piece of plywood
 *
 */
 module holes_plan(){
-    projection() difference(){
-        base(solo = false);
-        translate([profile_width,profile_width,0]) cube([150,1,10]);
+    projection() {
+        difference(){
+            base(solo = true);
+            translate([profile_width,profile_width,0]) cube([150,1,10]);
+        }
+        frame_crosses();
+        translate(psu_position) psu_positioner() cross();
+        translate(arduino_position+[-5,-2.5,0]) arduino_positioner() cross();
+        translate(z_motor_position) nema_hole_positioner() cross();
     }
 }
 
@@ -42,15 +52,12 @@ module holes_plan(){
 *
 */
 module base(solo = false){
-    usb_plug_space = 40;
-    arduino_position = [profile_width+psu_size[0]+spacer+4.5, profile_width+usb_plug_space+nema17_size()[0]+2];
-    psu_position = [profile_width, max(profile_width*1.5, nema17_size()[1], z_axis_clamp_size()[0]) + frame_angle_fastener_side, base_plate_thickness];
     difference(){
         wood() cube([external, external, base_plate_thickness]);
         frame_bolts();
-        translate(psu_position) psu_bolts();
-        translate(arduino_position+[-5,-2.5,0]) arduino_bolts();
-        translate([external/2,nema17_size()[0]/2+profile_width,base_plate_thickness+2e]) nema_holes( nema17_holes()[0]+mtol, nema17_holes()[1]+mtol,nema_length*2);
+        translate(psu_position) psu_positioner() base_bolt(d=psu_bolts);
+        translate(arduino_position+[-5,-2.5,0]) arduino_positioner() base_bolt(d=electronics_bolts);
+        translate(z_motor_position) nema_holes();
     }
     if (!solo){
         translate(arduino_position+[0, 0, base_plate_thickness]) arduino();
@@ -58,7 +65,7 @@ module base(solo = false){
             psu();
             atx_psu_mount();
         }
-        translate([external/2,nema17_size()[0]/2+profile_width,base_plate_thickness+2e+nema_length]) nema17(nema_length);
+        translate(z_motor_position) nema17(nema_length);
     }
 }
 
@@ -68,8 +75,25 @@ module base(solo = false){
 *
 */
 module frame_bolt(){
-    cylinder(d=frame_bolts*1.5, h=base_plate_thickness+2e);
+    cylinder(d=frame_bolts*1.2, h=base_plate_thickness+2e);
 }
+
+/**
+* Positioning module for frame bolts and crosses. These
+* represent the sheet metal screws that will mount the
+* frame to the base of the printer positioned at the four
+* corners of the base 
+*
+*/
+module frame_bolts_crosses_positioner(){
+    translate([0, 0, -e]) {
+        translate([profile_width/2, profile_width/2, 0]) children();
+        translate([external-profile_width/2, external-profile_width/2, 0]) children();
+        translate([external-profile_width/2, profile_width/2, 0]) children();
+        translate([profile_width/2, external-profile_width/2, 0]) children();
+    }
+}
+
 
 /**
 * Cylinders representing the sheet metal screws that will 
@@ -78,11 +102,31 @@ module frame_bolt(){
 *
 */
 module frame_bolts(){
+    frame_bolts_crosses_positioner() frame_bolt();
+}
+
+/**
+* 3D cross of planes that shows as a cross when projected to a plane
+*
+*
+*/
+module cross(r = 10, h = 10, t=0.5){
+    cube([r, t, h], center = true);
+    cube([t, r, h], center = true);
+}
+
+/**
+* Cylinders representing the sheet metal screws that will 
+* mount the frame to the base of the printer positioned
+* at the four corners of the base
+*
+*/
+module frame_crosses(){
     translate([0, 0, -e]) {
-        translate([profile_width/2, profile_width/2, 0]) frame_bolt();
-        translate([external-profile_width/2, external-profile_width/2, 0]) frame_bolt();
-        translate([external-profile_width/2, profile_width/2, 0]) frame_bolt();
-        translate([profile_width/2, external-profile_width/2, 0]) frame_bolt();
+        translate([profile_width/2, profile_width/2, 0]) cross(r = frame_bolts);
+        translate([external-profile_width/2, external-profile_width/2, 0]) cross(r = frame_bolts);
+        translate([external-profile_width/2, profile_width/2, 0]) cross(r = frame_bolts);
+        translate([profile_width/2, external-profile_width/2, 0]) cross(r = frame_bolts);
     }
 }
 
@@ -91,17 +135,16 @@ module frame_bolts(){
 * wooden floor of the printer
 *
 */
-module psu_bolts(){
+module psu_positioner(){
     // if the psu is a computer power supply then it doesn't 
     // have screw holes on the bottom so we will mount it using
     // printed angles. Thus the screws will be outside the boundary
     // of the PSU
-    module psu_bolt(){cylinder(d=psu_bolts, h=base_plate_thickness+2e);}
     translate(psu_screw_diff/2) {
-        psu_bolt();
-        translate([_psu_screw_distance[0], 0, 0]) psu_bolt();
-        translate([0, _psu_screw_distance[1], 0]) psu_bolt();
-        translate([_psu_screw_distance[0], _psu_screw_distance[1], 0]) psu_bolt();
+        children();
+        translate([_psu_screw_distance[0], 0, 0]) children();
+        translate([0, _psu_screw_distance[1], 0]) children();
+        translate([_psu_screw_distance[0], _psu_screw_distance[1], 0]) children();
     }
 }
 
@@ -125,12 +168,22 @@ module atx_psu_mount(){
 * Arduino mounting holes
 *
 */
-module arduino_bolts(){
-    translate([7.3,18.2,-e]) cylinder(h=base_plate_thickness+2e, d=3);  
-    translate([56,16.7,-e]) cylinder(h=base_plate_thickness+2e, d=3); 
-    translate([7.3,93.6,-e]) cylinder(h=base_plate_thickness+2e, d=3); 
-    translate([56,101,-e]) cylinder(h=base_plate_thickness+2e, d=3);  
+module arduino_positioner(){
+    translate([7.3,18.2,-e]) children();
+    translate([56,16.7,-e]) children();
+    translate([7.3,93.6,-e]) children();
+    translate([56,101,-e]) children();
 }
+
+/**
+* One part bolt sized and positioned so that it can penetrate the
+* base plywood
+*
+*/
+module base_bolt(d = 3){
+    cylinder(h=base_plate_thickness+2e, d=d); 
+}
+
 
 /**
 * Show the arduino mega and ramps 
