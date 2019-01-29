@@ -5,10 +5,25 @@
 */
 include <general-values.scad>
 
+$fn=48;
+
 /* Print and preview */
 
-foot();
+print();
+// foot();
 
+module print(){
+    rotate([180,0,0]) foot();
+    translate([profile_width*1.5,0,0]) rotate([180,0,0]) foot();
+    translate([0,profile_width*1.5,0]) rotate([180,0,0]) foot();
+    translate([profile_width*1.5,profile_width*1.5,0]) rotate([180,0,0]) foot();
+}
+
+/**
+* Plastic feet for the underside of the printer. Include recess for the frame
+* bolt heads
+*
+*/
 module foot(){
     height = profile_width/3;
     translate([profile_width/2,profile_width/2,0]) rotate([180,0,0]) difference(){
