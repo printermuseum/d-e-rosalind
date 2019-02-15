@@ -11,10 +11,12 @@ for ($i=0; $i < count($matches[1]); $i++) {
     $calculated_values[$matches[1][$i]] = $matches[2][$i];
 }
 
+if (isset($argv[1])) $bom_path = $argv[1]; else $bom_path = "config/bill-of-materials.org";
+
 // initialize error status variable
 $error = 0;
 
-$bom = file_get_contents('bill-of-materials.org');
+$bom = file_get_contents($bom_path);
 
 // get general values file and read it. Does it reference another general 
 // values file?

@@ -7,17 +7,17 @@
 *
 */
 
-include <lib/Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
-include <general-values.scad>
-include <calculated-values.scad>
-use <bed-clamps.scad>
-use <leadscrew-nut-clamp.scad>
-use <z-axis-clamp.scad>
-use <lib/utl.NEMA.scad>
-use <lib/nutsnbolts/cyl_head_bolt.scad>
-use <lib/angle-fastener.scad>
-use <vitamins/aluminium-profile.scad>
-use <lib/mechanical.scad>
+include <../lib/Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
+include <../general-values.scad>
+include <../calculated-values.scad>
+use <../bed-clamps.scad>
+use <../leadscrew-nut-clamp.scad>
+use <../z-axis-clamp.scad>
+use <../lib/utl.NEMA.scad>
+use <../lib/nutsnbolts/cyl_head_bolt.scad>
+use <../lib/angle-fastener.scad>
+use <../vitamins/aluminium-profile.scad>
+use <../lib/mechanical.scad>
 
 /* Constants */
 

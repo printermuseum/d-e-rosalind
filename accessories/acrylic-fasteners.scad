@@ -5,9 +5,9 @@
 *
 */
 
-use <angle-fastener.scad>
-include <general-values.scad>
-use <vitamins/aluminium-profile.scad>
+use <../angle-fastener.scad>
+include <../general-values.scad>
+use <../vitamins/aluminium-profile.scad>
 
 
 /* Basic fastener dimensions */
@@ -17,8 +17,8 @@ thickness = 3;
 
 /* Print or preview */
 
-print();
-// preview();
+// print();
+preview();
 
 
 /* Modules */

@@ -13,11 +13,11 @@
   ==========================================================
 \*                                                          */
 
-include <general-values.scad>
-include <lib/functions.scad>
-include <lib/utl.NEMA.scad>
-use <z-axis-clamp.scad>
-use <angle-fastener.scad>
+include <../general-values.scad>
+include <../lib/functions.scad>
+include <../lib/utl.NEMA.scad>
+use <../z-axis-clamp.scad>
+use <../angle-fastener.scad>
 
 /* Constants */
 spacer = profile_width/2;
@@ -201,7 +201,7 @@ module base_bolt(d = 3){
 *
 */
 module arduino(){
-    translate([13.1,55,10]) rotate(90) import("lib/RAMPS1_4_decimated.stl");
+    translate([13.1,55,10]) rotate(90) import("../lib/RAMPS1_4_decimated.stl");
 }
 
 /**

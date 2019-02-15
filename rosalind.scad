@@ -26,7 +26,7 @@ use <x-axis-clamp.scad>
 use <z-axis-clamp.scad>
 include <lib/PRZutility.scad>
 use <lib/utl.NEMA.scad>
-use <bed.scad>
+use <assemblies/bed.scad>
 use <motor-mounts.scad>
 use <x-carriage.scad>
 use <y-axis-clamp.scad>
@@ -44,7 +44,7 @@ use <faceplate.scad>
 include <lib/colors.scad>
 use <lib/functions.scad>
 use <lib/angle-fastener.scad>
-use <base.scad>
+use <assemblies/base.scad>
 
 // calculate the width of the printer without the aluminium frame 
 internal = external-profile_width*2; 
@@ -117,7 +117,6 @@ module extruder_drive() {
 *
 */
 module Zmotor() {
-        // translate([0,0,nema_length]) nema17(height=nema_length);
         translate([0,0,nema_length+nema_shaft/2]) coupler();
         rotate(90) translate([0,0,externalZ-profile_width/2-z_axis_clamp_size()[2]/2]) z_axis_screw_clamp(z_axis_screw_clamp_size, save_material=true);
         rail() translate([0,0,nema_length+nema_shaft]) cylinder(d=leadscrew[0], h=leadscrew[2]);

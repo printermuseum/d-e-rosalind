@@ -12,7 +12,8 @@
             "label": "preview current file",
             "type": "shell",
             "command": "openscad ${file}",
-            "group": "build"
+            "group": "build",
+            "problemMatcher": []
         }
     ]
 }
