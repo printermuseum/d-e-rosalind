@@ -1,8 +1,17 @@
 /**
 * Representation of the bottom of the printer along with all electronics
-* 
+* Also used to print a 2D plan to help print the holes on the base plywood
 *
 */
+
+
+/*                                                         *\
+  ==========================================================
+
+          ATTENTION: Export this as SVG, not STL
+
+  ==========================================================
+\*                                                          */
 
 include <general-values.scad>
 include <lib/functions.scad>
@@ -16,6 +25,7 @@ $fn = 64;
 usb_plug_space = 40;
 arduino_position = [profile_width+psu_size[0]+spacer+4.5, profile_width+usb_plug_space+nema17_size()[0]+2];
 psu_position = [profile_width, max(profile_width*1.5, nema17_size()[1], z_axis_clamp_size()[0]) + frame_angle_fastener_side, base_plate_thickness];
+// This is the position of the motor base (not the start of the shaft as usual)
 z_motor_position = [external/2,nema17_size()[0]/2+profile_width,base_plate_thickness+2e];
 
 /* Print or Preview */
@@ -43,7 +53,7 @@ module holes_plan(){
         frame_crosses();
         translate(psu_position) psu_positioner() cross();
         translate(arduino_position+[-5,-2.5,0]) arduino_positioner() cross();
-        translate(z_motor_position) nema_hole_positioner() cross();
+        translate(z_motor_position) nema_hole_positioner(bodyL=nema_length) cross();
     }
 }
 
@@ -57,7 +67,7 @@ module base(solo = false){
         frame_bolts();
         translate(psu_position) psu_positioner() base_bolt(d=psu_bolts);
         translate(arduino_position+[-5,-2.5,0]) arduino_positioner() base_bolt(d=electronics_bolts);
-        translate(z_motor_position) nema_holes();
+        translate(z_motor_position) nema_holes(bodyL=nema_length);
     }
     if (!solo){
         translate(arduino_position+[0, 0, base_plate_thickness]) arduino();
@@ -65,7 +75,7 @@ module base(solo = false){
             psu();
             atx_psu_mount();
         }
-        translate(z_motor_position) nema17(nema_length);
+        translate(z_motor_position + [0,0,nema_length]) nema17(nema_length);
     }
 }
 

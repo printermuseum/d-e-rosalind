@@ -117,7 +117,7 @@ module extruder_drive() {
 *
 */
 module Zmotor() {
-        translate([0,0,nema_length]) nema17(height=nema_length);
+        // translate([0,0,nema_length]) nema17(height=nema_length);
         translate([0,0,nema_length+nema_shaft/2]) coupler();
         rotate(90) translate([0,0,externalZ-profile_width/2-z_axis_clamp_size()[2]/2]) z_axis_screw_clamp(z_axis_screw_clamp_size, save_material=true);
         rail() translate([0,0,nema_length+nema_shaft]) cylinder(d=leadscrew[0], h=leadscrew[2]);
