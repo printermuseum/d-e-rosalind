@@ -3,7 +3,7 @@
 * aluminium frame
 *
 */
-include <config/general-values.scad>
+include <../config/general-values.scad>
 
 /* Constants */
 

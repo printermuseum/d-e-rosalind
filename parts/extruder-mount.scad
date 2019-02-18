@@ -10,12 +10,12 @@
 * The rosalind has not been tested with this extruder drive
 *
 */
-include <config/general-values.scad>
-use <assemblies/bed.scad>
+include <../config/general-values.scad>
+use <../assemblies/bed.scad>
 use <z-axis-clamp.scad>
 
 use <motor-mounts.scad>
-use <lib/utl.NEMA.scad>
+use <../lib/utl.NEMA.scad>
 
 plate_thickness = 5;
 

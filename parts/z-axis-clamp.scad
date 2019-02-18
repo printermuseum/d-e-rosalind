@@ -3,11 +3,11 @@
 * Includes mounting space for the z-axis endstop switch
 *
 */
-include <config/general-values.scad>
-include <config/calculated-values.scad>
-use <lib/nutsnbolts/cyl_head_bolt.scad>
-use <lib/mechanical.scad>
-use <lib/utl.NEMA.scad>
+include <../config/general-values.scad>
+include <../config/calculated-values.scad>
+use <../lib/nutsnbolts/cyl_head_bolt.scad>
+use <../lib/mechanical.scad>
+use <../lib/utl.NEMA.scad>
 use <bed-clamps.scad>
 
 /* Constants */

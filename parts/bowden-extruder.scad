@@ -3,11 +3,11 @@
 * in bowden configuration
 *
 */
-include <config/general-values.scad>
-use <lib/mendel90/vitamins/e3d_hot_end.scad>
+include <../config/general-values.scad>
+use <../lib/mendel90/vitamins/e3d_hot_end.scad>
 use <x-carriage.scad>
-use <lib/nutsnbolts/cyl_head_bolt.scad>
-include <lib/mendel90/conf/config.scad>
+use <../lib/nutsnbolts/cyl_head_bolt.scad>
+include <../lib/mendel90/conf/config.scad>
 
 /* Constants */
 
@@ -103,7 +103,7 @@ module single(){
 module funnel(){
     difference(){
         union(){
-            translate([0,w,z_position+1]) rotate([0,0,180]) import("lib/E3D_print_fan_funnel.stl");
+            translate([0,w,z_position+1]) rotate([0,0,180]) import("../lib/E3D_print_fan_funnel.stl");
             translate([0,w+cap_w/2,z_position-cap_h/2]) {
                 difference(){
                     translate([ cap_l/2, cap_w, e]) rotate([0,0,180]) cube([cap_l,cap_w,cap_h]);

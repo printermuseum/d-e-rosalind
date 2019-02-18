@@ -6,11 +6,11 @@
 
 include <../config/general-values.scad>
 use <../lib/mechanical.scad>
-use <../x-axis-clamp.scad>
-use <../y-axis-clamp.scad>
-use <../x-carriage.scad>
+use <../parts/x-axis-clamp.scad>
+use <../parts/y-axis-clamp.scad>
+use <../parts/x-carriage.scad>
 use <../assemblies/extruder.scad>
-use <../extruder-drive-direct.scad>
+use <../parts/extruder-drive-direct.scad>
 
 //FIXME: refactor small_angle_fastener_height out.
 y_axis_clamp_z_offset = max(

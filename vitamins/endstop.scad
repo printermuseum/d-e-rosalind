@@ -4,12 +4,12 @@ endstop_thickness =  endstop_model=="makerbot" ? 7.5  : 6   ;
 
 module endstop(type, show = true){
     vitamin(show) if (type=="makerbot"){
-        translate([0,0,0.7]) %import("lib/MakerBot_Endstop.stl");
+        translate([0,0,0.7]) %import("../lib/MakerBot_Endstop.stl");
         echo ("makerbot endstop");
         endstop_holes();
     } else if (type=="simple"){
         echo ("simple endstop switch");
-        translate([10,12,6]) rotate([90,180,180]) import("lib/Endstop_Switch.stl");
+        translate([10,12,6]) rotate([90,180,180]) import("../lib/Endstop_Switch.stl");
     } else if (type=="custom"){
         echo ("custom endstop switch", endstop_custom_stl);
         translate(custom_endstop_translation_matrix) rotate(custom_endstop_rotation_matrix) import(endstop_custom_stl);

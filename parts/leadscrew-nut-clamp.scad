@@ -5,14 +5,14 @@
 *
 */
 
-include <config/general-values.scad>
-use <lib/mechanical.scad>
+include <../config/general-values.scad>
+use <../lib/mechanical.scad>
 use <z-axis-clamp.scad>
-use <lib/utl.NEMA.scad>
-use <lib/nutsnbolts/cyl_head_bolt.scad>
-use <assemblies/bed.scad>
+use <../lib/utl.NEMA.scad>
+use <../lib/nutsnbolts/cyl_head_bolt.scad>
+use <../assemblies/bed.scad>
 use <bed-clamps.scad>
-include <lib/colors.scad>
+include <../lib/colors.scad>
 
 /* Constants */
 

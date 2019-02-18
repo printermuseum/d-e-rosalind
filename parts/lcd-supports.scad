@@ -5,7 +5,7 @@
 // http://www.reprap.org/wiki/Prusa_Mendel
 // http://prusamendel.org
 
-include <config/general-values.scad>
+include <../config/general-values.scad>
 
 /* Print or Preview */
 

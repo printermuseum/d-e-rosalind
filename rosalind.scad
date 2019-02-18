@@ -21,26 +21,26 @@
                                                                             */
 
 use <vitamins/aluminium-profile.scad>
-use <angle-fastener.scad>
-use <x-axis-clamp.scad>
-use <z-axis-clamp.scad>
+use <parts/angle-fastener.scad>
+use <parts/x-axis-clamp.scad>
+use <parts/z-axis-clamp.scad>
 include <lib/PRZutility.scad>
 use <lib/utl.NEMA.scad>
 use <assemblies/bed.scad>
-use <motor-mounts.scad>
-use <x-carriage.scad>
-use <y-axis-clamp.scad>
+use <parts/motor-mounts.scad>
+use <parts/x-carriage.scad>
+use <parts/y-axis-clamp.scad>
 use <lib/mechanical.scad>
 include <config/calculated-values.scad>
 include <config/general-values.scad>
 use <assemblies/extruder-drive-geared.scad>
-use <extruder-drive-direct.scad>
-use <bowden-extruder.scad>
+use <parts/extruder-drive-direct.scad>
+use <parts/bowden-extruder.scad>
 include <vitamins/belt.scad>
-use <LCD-cover-ORIGINAL-MK3.scad>
-use <lcd-supports.scad>
+use <parts/LCD-cover-ORIGINAL-MK3.scad>
+use <parts/lcd-supports.scad>
 use <lib/lcd_case.scad>
-use <faceplate.scad>
+use <parts/faceplate.scad>
 include <lib/colors.scad>
 use <lib/functions.scad>
 use <lib/angle-fastener.scad>

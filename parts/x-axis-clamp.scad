@@ -3,14 +3,14 @@
 * Otherwise known as the y-carriage
 *
 */
-use <lib/mechanical.scad>
-include <config/general-values.scad>
-use <lib/nutsnbolts/cyl_head_bolt.scad>
+use <../lib/mechanical.scad>
+include <../config/general-values.scad>
+use <../lib/nutsnbolts/cyl_head_bolt.scad>
 use <x-carriage.scad>
-use <lib/functions.scad>
-use <vitamins/belt.scad>
+use <../lib/functions.scad>
+use <../vitamins/belt.scad>
 use <y-axis-clamp.scad>
-include <config/calculated-values-2.scad>
+include <../config/calculated-values-2.scad>
 
 /* Constants */
 

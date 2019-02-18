@@ -2,13 +2,13 @@
 * The parts that clamp the bed frame to the z-axis smooth rods
 *
 */
-include <config/general-values.scad>
-use <lib/mechanical.scad>
+include <../config/general-values.scad>
+use <../lib/mechanical.scad>
 use <z-axis-clamp.scad>
-use <lib/utl.NEMA.scad>
-use <lib/nutsnbolts/cyl_head_bolt.scad>
-use <assemblies/bed.scad>
-use <vitamins/aluminium-profile.scad>
+use <../lib/utl.NEMA.scad>
+use <../lib/nutsnbolts/cyl_head_bolt.scad>
+use <../assemblies/bed.scad>
+use <../vitamins/aluminium-profile.scad>
 
 /* Print or preview */
 

@@ -16,8 +16,8 @@
 include <../config/general-values.scad>
 include <../lib/functions.scad>
 include <../lib/utl.NEMA.scad>
-use <../z-axis-clamp.scad>
-use <../angle-fastener.scad>
+use <../parts/z-axis-clamp.scad>
+use <../parts/angle-fastener.scad>
 
 /* Constants */
 spacer = profile_width/2;

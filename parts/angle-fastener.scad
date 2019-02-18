@@ -4,8 +4,8 @@
 *
 */
 
-use <lib/angle-fastener.scad>
-include <config/general-values.scad>
+use <../lib/angle-fastener.scad>
+include <../config/general-values.scad>
 
 /* Print or Preview */
 

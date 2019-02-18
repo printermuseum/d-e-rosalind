@@ -4,7 +4,7 @@
 *
 */
 include <../config/general-values.scad>
-include <../extruder-mount.scad>
+include <../parts/extruder-mount.scad>
 
 module extruder_drive_geared(){
     import("../lib/bwadestruder/geared-bstruder-wades_v2.stl");
