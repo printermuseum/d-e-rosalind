@@ -12,7 +12,7 @@
 
 include <general-values.scad>
 use <lib/mechanical.scad>
-use <bed.scad>
+use <assemblies/bed.scad>
 use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
 

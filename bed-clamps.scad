@@ -7,7 +7,7 @@ use <lib/mechanical.scad>
 use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
-use <bed.scad>
+use <assemblies/bed.scad>
 use <vitamins/aluminium-profile.scad>
 
 /* Print or preview */

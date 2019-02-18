@@ -9,7 +9,7 @@
 
 include <../lib/Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
 include <../general-values.scad>
-include <../calculated-values.scad>
+include <../config/calculated-values.scad>
 use <../bed-clamps.scad>
 use <../leadscrew-nut-clamp.scad>
 use <../z-axis-clamp.scad>

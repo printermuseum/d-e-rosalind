@@ -10,7 +10,7 @@ use <x-carriage.scad>
 use <lib/functions.scad>
 use <vitamins/belt.scad>
 use <y-axis-clamp.scad>
-include <calculated-values-2.scad>
+include <config/calculated-values-2.scad>
 
 /* Constants */
 

@@ -7,7 +7,7 @@
 
      Rosalind is free software: you can redistribute it and/or modify
      it under the terms of the GNU General Public License as published by
-     the Free Software Foundation, either version 2 of the License, or
+     the Free Software Foundation, either version 3 of the License, or
      (at your option) any later version.
 
      Rosalind is distributed in the hope that it will be useful,
@@ -31,7 +31,7 @@ use <motor-mounts.scad>
 use <x-carriage.scad>
 use <y-axis-clamp.scad>
 use <lib/mechanical.scad>
-include <calculated-values.scad>
+include <config/calculated-values.scad>
 include <general-values.scad>
 use <extruder-drive-geared.scad>
 use <extruder-drive-direct.scad>

@@ -4,7 +4,7 @@
 *
 */
 include <general-values.scad>
-include <calculated-values.scad>
+include <config/calculated-values.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
 use <lib/mechanical.scad>
 use <lib/utl.NEMA.scad>

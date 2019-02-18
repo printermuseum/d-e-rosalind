@@ -1,6 +1,6 @@
 include <general-values.scad>
 use <x-axis-clamp.scad>
-include <calculated-values.scad>
+include <config/calculated-values.scad>
 use <lib/utl.NEMA.scad>
 
 echo("internal" , external - profile_width*2);

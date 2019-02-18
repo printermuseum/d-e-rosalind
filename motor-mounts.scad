@@ -3,7 +3,7 @@
 *
 */
 include <general-values.scad>
-include <calculated-values-2.scad> 
+include <config/calculated-values-2.scad> 
 use <angle-fastener.scad>
 use <lib/utl.NEMA.scad>
 use <y-axis-clamp.scad>
