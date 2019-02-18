@@ -166,7 +166,7 @@ extruder_offset = 25;
 //endstop stuff
 can_flip_endstop = false;
 endstop_model = "makerbot";
-include <vitamins/endstop.scad>
+include <../vitamins/endstop.scad>
 
 //how much is the switch off center?
 endstop_offset = 10;

@@ -5,7 +5,7 @@
 *
 */
 
-include <general-values.scad>
+include <config/general-values.scad>
 use <lib/mechanical.scad>
 use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>

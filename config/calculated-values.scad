@@ -4,12 +4,12 @@
 *
 */
 
-include <../general-values.scad>
+include <../config/general-values.scad>
 use <../lib/mechanical.scad>
 use <../x-axis-clamp.scad>
 use <../y-axis-clamp.scad>
 use <../x-carriage.scad>
-use <../extruder.scad>
+use <../assemblies/extruder.scad>
 use <../extruder-drive-direct.scad>
 
 //FIXME: refactor small_angle_fastener_height out.

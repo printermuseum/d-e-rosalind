@@ -1,7 +1,7 @@
-include <general-values.scad>
-use <x-axis-clamp.scad>
-include <config/calculated-values.scad>
-use <lib/utl.NEMA.scad>
+include <../config/general-values.scad>
+use <../x-axis-clamp.scad>
+include <calculated-values.scad>
+use <../lib/utl.NEMA.scad>
 
 echo("internal" , external - profile_width*2);
 echo("internalZ" , externalZ - profile_width*2);

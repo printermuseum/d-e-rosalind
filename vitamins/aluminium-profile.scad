@@ -4,7 +4,7 @@
 *
 */
 
-include <../general-values.scad>
+include <../config/general-values.scad>
 include <../lib/Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
 
 /* Preview */
@@ -18,7 +18,7 @@ rotate([90,180,90]) aluminium_profile(type="squar",100);
 
 /**
 * Render a length of aluminium profile. The profile width is determined
-* by the values in `general-values.scad`. For the time being it can only
+* by the values in `config/general-values.scad`. For the time being it can only
 * support, square, 20x20 t-slot or custom (dxf) cross-section
 *
 * @param length float The length of the profile to be printer 

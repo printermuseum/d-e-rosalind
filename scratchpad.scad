@@ -4,7 +4,7 @@
 * file
 *
 */
-include <general-values.scad>
+include <config/general-values.scad>
 use <vitamins/aluminium-profile.scad>
 use <rosalind.scad>
 frame();

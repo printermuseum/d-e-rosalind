@@ -4,11 +4,11 @@
 */
 use <lib/ISOThreadUM2.scad>
 use <lib/nutsnbolts/cyl_head_bolt.scad>
-include <general-values.scad>
+include <config/general-values.scad>
 include <config/calculated-values-2.scad>  
 use <lib/utl.NEMA.scad>
 use <x-axis-clamp.scad>
-use <extruder.scad>
+use <assemblies/extruder.scad>
 use <lib/mechanical.scad>
 use <x-carriage.scad>
  

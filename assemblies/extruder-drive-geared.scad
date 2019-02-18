@@ -3,11 +3,11 @@
 * The rosalnid has not been tested with this kind of extruder.
 *
 */
-include <general-values.scad>
-include <extruder-mount.scad>
+include <../config/general-values.scad>
+include <../extruder-mount.scad>
 
 module extruder_drive_geared(){
-    import("lib/bwadestruder/geared-bstruder-wades_v2.stl");
+    import("../lib/bwadestruder/geared-bstruder-wades_v2.stl");
 }
 
 extruder_drive_geared();

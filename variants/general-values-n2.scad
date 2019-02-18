@@ -169,7 +169,7 @@ extruder_offset = 8;
 //endstop stuff
 can_flip_endstop = true;
 endstop_model = "simple"; //simple, makerbot or custom (if you select custom you need to set the values below);
-include <vitamins/endstop.scad>
+include <../vitamins/endstop.scad>
 // endstop_custom_stl = "lib/Endstop_Switch.stl";
 // custom_endstop_translation_matrix = [0,0,0];
 // custom_endstop_rotation_matrix = [0,0,0];

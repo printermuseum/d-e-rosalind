@@ -2,7 +2,7 @@
 * This part mounts the x and y motors on the aluminium frame
 *
 */
-include <general-values.scad>
+include <config/general-values.scad>
 include <config/calculated-values-2.scad> 
 use <angle-fastener.scad>
 use <lib/utl.NEMA.scad>

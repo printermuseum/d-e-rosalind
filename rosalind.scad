@@ -32,8 +32,8 @@ use <x-carriage.scad>
 use <y-axis-clamp.scad>
 use <lib/mechanical.scad>
 include <config/calculated-values.scad>
-include <general-values.scad>
-use <extruder-drive-geared.scad>
+include <config/general-values.scad>
+use <assemblies/extruder-drive-geared.scad>
 use <extruder-drive-direct.scad>
 use <bowden-extruder.scad>
 include <vitamins/belt.scad>

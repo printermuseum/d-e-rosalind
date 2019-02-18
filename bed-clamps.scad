@@ -2,7 +2,7 @@
 * The parts that clamp the bed frame to the z-axis smooth rods
 *
 */
-include <general-values.scad>
+include <config/general-values.scad>
 use <lib/mechanical.scad>
 use <z-axis-clamp.scad>
 use <lib/utl.NEMA.scad>
@@ -51,7 +51,7 @@ length = _length < minimum_length ? minimum_length : _length;
 height = bed_profile;
 width = bed_profile*2;
 
-// just get the value from `general-values.scad`
+// just get the value from `config/general-values.scad`
 bolts = frame_bolts;
 
 /* Modules */
