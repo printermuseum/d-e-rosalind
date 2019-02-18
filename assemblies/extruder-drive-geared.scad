@@ -3,7 +3,7 @@
 * The rosalnid has not been tested with this kind of extruder.
 *
 */
-include <../config/general-values.scad>
+include <../general-values.scad>
 include <../parts/extruder-mount.scad>
 
 module extruder_drive_geared(){

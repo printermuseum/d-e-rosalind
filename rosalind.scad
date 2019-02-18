@@ -32,7 +32,7 @@ use <parts/x-carriage.scad>
 use <parts/y-axis-clamp.scad>
 use <lib/mechanical.scad>
 include <config/calculated-values.scad>
-include <config/general-values.scad>
+include <general-values.scad>
 use <assemblies/extruder-drive-geared.scad>
 use <parts/extruder-drive-direct.scad>
 use <parts/bowden-extruder.scad>

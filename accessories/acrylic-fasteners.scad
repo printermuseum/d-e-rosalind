@@ -6,7 +6,7 @@
 */
 
 use <../parts/angle-fastener.scad>
-include <../config/general-values.scad>
+include <../general-values.scad>
 use <../vitamins/aluminium-profile.scad>
 
 

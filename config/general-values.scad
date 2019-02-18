@@ -1,1 +1,0 @@
-include <../variants/general-values-n2.scad>

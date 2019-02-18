@@ -43,7 +43,7 @@ module tol(axis){
     if (axis == Z) translate([0,0,-e]) children();
 }
 
-include <../config/general-values.scad>
+include <../general-values.scad>
 include <colors.scad>
 
 /**

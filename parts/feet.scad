@@ -3,7 +3,7 @@
 * you use countersunk bolts to fasten electronics on the base.
 *
 */
-include <../config/general-values.scad>
+include <../general-values.scad>
 
 $fn=48;
 

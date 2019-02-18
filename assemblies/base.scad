@@ -13,7 +13,7 @@
   ==========================================================
 \*                                                          */
 
-include <../config/general-values.scad>
+include <../general-values.scad>
 include <../lib/functions.scad>
 include <../lib/utl.NEMA.scad>
 use <../parts/z-axis-clamp.scad>

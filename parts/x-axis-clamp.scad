@@ -4,7 +4,7 @@
 *
 */
 use <../lib/mechanical.scad>
-include <../config/general-values.scad>
+include <../general-values.scad>
 use <../lib/nutsnbolts/cyl_head_bolt.scad>
 use <x-carriage.scad>
 use <../lib/functions.scad>

@@ -10,7 +10,7 @@
 * The rosalind has not been tested with this extruder drive
 *
 */
-include <../config/general-values.scad>
+include <../general-values.scad>
 use <../assemblies/bed.scad>
 use <z-axis-clamp.scad>
 

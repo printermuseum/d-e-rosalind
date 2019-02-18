@@ -4,7 +4,7 @@
 *
 */
 
-include <../config/general-values.scad>
+include <../general-values.scad>
 use <../lib/mechanical.scad>
 use <../parts/x-axis-clamp.scad>
 use <../parts/y-axis-clamp.scad>

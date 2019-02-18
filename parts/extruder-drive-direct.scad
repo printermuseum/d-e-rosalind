@@ -10,7 +10,7 @@
 // changed: 2015-03-17, updated idler for better MK7 drive gear support
 // changed: 2015-10-13, designed alternative idler to solve breaking of bearing support
 
-include <../config/general-values.scad>
+include <../general-values.scad>
 use <../lib/mechanical.scad>
 use <../assemblies/bed.scad>
 use <z-axis-clamp.scad>

@@ -3,7 +3,7 @@
 * Includes mounting space for the z-axis endstop switch
 *
 */
-include <../config/general-values.scad>
+include <../general-values.scad>
 include <../config/calculated-values.scad>
 use <../lib/nutsnbolts/cyl_head_bolt.scad>
 use <../lib/mechanical.scad>

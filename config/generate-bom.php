@@ -1,7 +1,7 @@
 <?php
 
 // values that need some calculation and therefore 
-// do not appear verbatim in config/general-values.scad
+// do not appear verbatim in general-values.scad
 // must be read calculated from openscad 
 
 $output = shell_exec("openscad config/bom-values.scad -o bom-values.stl 2>&1");
@@ -21,7 +21,7 @@ $bom = file_get_contents($bom_path);
 
 // get general values file and read it. Does it reference another general 
 // values file?
-$general_values = file_get_contents('config/general-values.scad');
+$general_values = file_get_contents('general-values.scad');
 preg_match('/include <(general-values-n2\.scad)>/', $general_values, $matches);
 
 // if it does redirect to that new general files
@@ -31,7 +31,7 @@ if (count($matches)>0) $general_values = file_get_contents($matches[1]);
 preg_match_all('/\$[\w]*/', $bom, $matches);
 
 
-//iterate over them and find their values in config/general-values.scad
+//iterate over them and find their values in general-values.scad
 foreach($matches[0] as $match){
     // get rid of the dollar sign
     $searchFor = substr($match, 1);

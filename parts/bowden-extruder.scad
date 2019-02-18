@@ -3,7 +3,7 @@
 * in bowden configuration
 *
 */
-include <../config/general-values.scad>
+include <../general-values.scad>
 use <../lib/mendel90/vitamins/e3d_hot_end.scad>
 use <x-carriage.scad>
 use <../lib/nutsnbolts/cyl_head_bolt.scad>

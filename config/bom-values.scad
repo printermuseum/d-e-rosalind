@@ -1,4 +1,4 @@
-include <../config/general-values.scad>
+include <../general-values.scad>
 use <../parts/x-axis-clamp.scad>
 include <calculated-values.scad>
 use <../lib/utl.NEMA.scad>

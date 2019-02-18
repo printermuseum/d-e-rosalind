@@ -4,7 +4,7 @@
 */
 use <../lib/ISOThreadUM2.scad>
 use <../lib/nutsnbolts/cyl_head_bolt.scad>
-include <../config/general-values.scad>
+include <../general-values.scad>
 include <../config/calculated-values-2.scad>  
 use <../lib/utl.NEMA.scad>
 use <../parts/x-axis-clamp.scad>

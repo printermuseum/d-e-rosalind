@@ -5,7 +5,7 @@
 */
 
 use <../lib/angle-fastener.scad>
-include <../config/general-values.scad>
+include <../general-values.scad>
 
 /* Print or Preview */
 

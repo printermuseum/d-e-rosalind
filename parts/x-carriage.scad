@@ -2,7 +2,7 @@
 * The part that moves along the x-axis and carries the extruder
 *
 */
-include <../config/general-values.scad>
+include <../general-values.scad>
 use <../lib/mechanical.scad>
 use <../lib/nutsnbolts/cyl_head_bolt.scad>
 use <x-axis-clamp.scad>
