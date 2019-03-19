@@ -122,7 +122,7 @@ module plate(top=true, zeroz=false, thickness=plate_thickness){
     difference(){
         XY_motor_mount_plate(top=top, zeroz=zeroz, thickness=thickness);
         //holes
-        translate([0,0,nema_length*1.5]) nema_holes( nema17_holes()[0]+mtol, nema17_holes()[1]+mtol,nema_length*2);
+        translate([0,0,nema_length*3.5]) nema_holes( nema17_holes()[0]+mtol, nema17_holes()[1]+mtol,nema_length*2);
     }
 }
 
