@@ -17,12 +17,13 @@ include <../config/calculated-values-2.scad>
 mtol = 1; //bolt tolerance
 rail_tolerance = 0.2;
 lpl = 55-e;
-bearingRoom = 20;
 
 clamp_screws = 3;
 lmuPos = 20;
 lmuZ = 0;
 clamp_slot_height = 2;
+
+bearingClampTolerance = 0.5;
 
 /* Print or Preview */
 
@@ -164,6 +165,7 @@ module body(side="left", position = (external-2*profile_width)/2, print = false)
             translate([0,0,notchH]) nutcatch_sidecut(str("M",bearingID),x);
         }
     }
+    // timing belt idlers and bearings
     translate([x,notchY,-lph/2-0.1]) { 
         vitamin(!print) if (side=="left"){
             translate([0,0,-bearingHeight]) {
@@ -267,7 +269,8 @@ module half(print = false){
             rotate([0,0,90]) translate([0,0,minimum_thickness/2]) nutcatch_sidecut(str("M",clamp_bolts), l=10, clh=0.2, clsl=0.2);
         }
         
-        translate([lpw/2,-e,lmuZ]) rotate([-90,0,0]) cylinder(d=bearing_size(x_linear_bearing)[1], h=lpl+2e);
+        // LMXUU bearing cutout
+        translate([lpw/2,-e,lmuZ]) rotate([-90,0,0]) cylinder(d=bearingOD+bearingClampTolerance, h=lpl+2e, $fn=32);
         
         translate([0,0,lmuHeight/2+sthick]) clamp_screws();
         
