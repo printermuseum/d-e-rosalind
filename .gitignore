@@ -8,3 +8,4 @@ lib/CC-NC
 *.bak
 _autosave*
 stl
+parts/stl

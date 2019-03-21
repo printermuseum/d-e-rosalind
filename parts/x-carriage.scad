@@ -30,6 +30,7 @@ onepiece = false;
 */
 lmu = true;
 tensioner_block_cap_thickness = 3;
+$fn = 64;
 
 /* Calculated Values */
 
@@ -96,11 +97,11 @@ module print(){
             translate([100,0,0]) tensioner_block_cap();
         }
     } else {
-        rotate([90,0,0]) front();
-        translate([length+20,0,0]) rotate([-90,0,0]) back();
+        translate([0, 0, width/2]) rotate([90,0,0]) front();
+        translate([length+20,0,width/2]) rotate([-90,0,0]) back();
 //        translate([-length-10, 10, -width]) rotate([90,0,0]) pcb_slot();
-        rotate([90,0,0]) translate([-length-10,width/2,0]) tensioner_block();
-        translate([0,55,_wwide/2]) rotate([90,0,0]) tensioner_block_cap();
+        translate([-length-10,0,tensioner_block_thickness+width/2]) rotate([90,0,0]) tensioner_block();
+        translate([0,55,width/2+tensioner_block_cap_thickness]) rotate([90,0,0]) tensioner_block_cap();
     }
     
 }
@@ -161,8 +162,8 @@ module whole(){
         screws();
         if (!onepiece) 
             if (lmu){
-                translate([-e,0,_height/2]) rotate([0,90,0]) bearing(name=x_linear_bearing, hull=true, tolerance=0.5, h=length+2e);
-                translate([-e,0,-_height/2]) rotate([0,90,0]) bearing(name=x_linear_bearing, hull=true, tolerance=0.5, h=length+2e);
+                translate([-e,0,_height/2]) rotate([0,90,0]) bearing(name=x_linear_bearing, hull=true, tolerance=btol, h=length+2e);
+                translate([-e,0,-_height/2]) rotate([0,90,0]) bearing(name=x_linear_bearing, hull=true, tolerance=btol, h=length+2e);
             }else
                 bushings(mtol);
         

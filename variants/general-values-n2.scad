@@ -79,6 +79,7 @@ acrylic_position = acrylic_thickness;
 
 mtol=0.5; //bolt tolerance (big)
 ctol=0.2; //clamp tolerance (small)
+btol=0.6; //bearing tolerance 
 
 // minimum thickness of any part. 
 // 6 makes for a very solid printed machine

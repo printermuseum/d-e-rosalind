@@ -23,7 +23,7 @@ lmuPos = 20;
 lmuZ = 0;
 clamp_slot_height = 2;
 
-bearingClampTolerance = 0.5;
+bearingClampTolerance = btol;
 
 /* Print or Preview */
 

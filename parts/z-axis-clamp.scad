@@ -40,6 +40,8 @@ fins = rod*1.5;
 */
 module print_all_z_clamps(){
     print(endstop=true, thickener = false);
+    translate([-_height-10, fastener_width + 10, 0])  print(thickener = false);
+    translate([-2*_height-20, fastener_width + 10, 0])  print(thickener = false);
     translate([0, fastener_width + 10, 0]){
         for(i=[0:bed_platform_supports*2-2]){
             translate([-profile_width*i,0,0]) print(); 
@@ -56,7 +58,7 @@ module print_all_z_clamps(){
 *
 */
 module print(endstop = false, thickener = false){
-    rotate ([0,-90,0]) translate([thickness+rodt/2,0,0]) z_axis_clamp(endstop, print = true);
+    rotate ([0,-90,0]) translate([thickness+extra_offset+rodt/2,0,0]) z_axis_clamp(endstop, print = true);
     if (thickener) translate([10,30,0]) rotate([0,90,0]) endstop_thickener();
 }
 

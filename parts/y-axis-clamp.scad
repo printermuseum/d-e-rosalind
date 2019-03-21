@@ -91,7 +91,7 @@ y_total = flip_secondary_axis?
 *
 */
 module print_all_y_axis_clamps(){
-    print();
+    mirror() print();
     translate([0,y_axis_clamp_size()[0]*1.5,0]) print(idler=false, endstop=true);
     translate([y_axis_clamp_size()[0]*1.5,0,0]) print(idler=true);
     translate([y_axis_clamp_size()[0]*1,y_axis_clamp_size()[0]*1.5,0]) mirror() print(idler=true);
