@@ -185,8 +185,8 @@ module y_axis_clamps(){
 
     //Y rods
     translate([profile_width,profile_width,externalZ-y_axis_clamp_z_offset]){
-        color("Gainsboro") translate([y_axis_clamp_x_offset(), -profile_width/2, 0]) rotate([-90,0,0]) cylinder(d=y_rod_d, h=external-profile_width);
-        color("Gainsboro") translate([internal-y_axis_clamp_x_offset(), -profile_width/2, 0]) rotate([-90,0,0]) cylinder(d=y_rod_d, h=external-profile_width);
+        rail() translate([y_axis_clamp_x_offset(), -profile_width/2, 0]) rotate([-90,0,0]) cylinder(d=y_rod_d, h=external-profile_width);
+        rail() translate([internal-y_axis_clamp_x_offset(), -profile_width/2, 0]) rotate([-90,0,0]) cylinder(d=y_rod_d, h=external-profile_width);
         //x-axis clamp  (y-carriage)
         y_carriage(flip=flip_secondary_axis);
     }

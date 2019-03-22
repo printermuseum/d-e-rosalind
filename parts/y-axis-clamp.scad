@@ -317,8 +317,8 @@ module rod_clamp(endstop=false){
         translate([rodt/2+thickness,h/2,height/2]) rotate([90,0,0]) cylinder(d=3+mtol, h=h);
         
         //nut & head traps
-        translate([rodt/2+thickness,thickness,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
-        translate([rodt/2+thickness,-thickness,height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
+        translate([rodt/2+thickness,3*thickness/2+e,height/2]) rotate([90,0,0]) cylinder(d=6, h=3);
+        translate([rodt/2+thickness,-3*thickness/2-e,height/2]) rotate([90,0,0]) nutcatch_parallel("M3", l=3);
         // what is this?
         // if (!flip_secondary_axis) translate([-rodt/2,-slab_width+rodt/2,-y_total]) cube([endstop_thickness*2,endstop_width+10,endstop_height]);
     }
