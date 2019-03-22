@@ -270,7 +270,7 @@ module half(print = false){
         }
         
         // LMXUU bearing cutout
-        translate([lpw/2,-e,lmuZ]) rotate([-90,0,0]) cylinder(d=bearingOD+bearingClampTolerance, h=lpl+2e, $fn=32);
+        translate([lpw/2,-e,lmuZ]) rotate([-90,0,0]) cylinder(d=bearing_size(x_linear_bearing)[1]+bearingClampTolerance, h=lpl+2e, $fn=64);
         
         translate([0,0,lmuHeight/2+sthick]) clamp_screws();
         

@@ -276,7 +276,8 @@ module nutcatch(){
 *                        to 1 
 *
 */
-module hole(tolerance = 1){
+module hole(tolerance = btol){
+    $fn=64;
     if (rigid)
         translate([0,0,height]) bearing(name=z_linear_bearing, hull=true, tolerance = tolerance);
     translate([0,0,-e]) bearing(name=z_linear_bearing, hull=true, tolerance = tolerance);
