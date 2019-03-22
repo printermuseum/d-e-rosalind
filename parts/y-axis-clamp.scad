@@ -354,6 +354,16 @@ function y_axis_clamp_thickness() = thickness;
 function y_axis_slab_thickness() = slab_thickness;
 
 /**
+* Returns the width of the mounting slab
+* of the y-axis clamp (the part that fastens
+* to the aluminium frame)
+*
+* @return float The width of the mounting 
+*               slab of the y-axis clamp
+*/
+function y_axis_clamp_slab_width() = slab_width;
+
+/**
 * Returns the total size of the y-axis clamp
 *
 * @return array3 x,y,z dimensions of the clamp
