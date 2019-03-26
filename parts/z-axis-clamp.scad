@@ -15,7 +15,8 @@ save_material = true;
 
 /* Print or preview */
 
-print_all_z_clamps();
+print_all_z_axis_clamps();
+// annotate();
 // z_axis_clamp(endstop=true, print = false);
 // z_axis_clamp_internal(endstop = true);
 // rotate([0,90,0]) endstop_thickener();
@@ -34,11 +35,28 @@ boltt = bolt+mtol;
 fins = rod*1.5;
 
 /**
+* Render some textual annotations for the wiki
+*
+*
+*/
+module annotate(){
+    translate([20, 20, 0]) {
+        rotate(90) annotext("z-axis clamp", halign="right");
+        translate([20, 0, 0]) rotate(90) annotext("with endstop", halign="right");
+    }
+    translate([20, 30, 0]) rotate(90) annotext("z-axis clamps");
+    translate([-145, 30, 0]) rotate(90) annotext("leadscrew");
+    translate([-125, 100, 0]) rotate(90) annotext("pillow");
+    translate([-105, 100, 0]) rotate(90) annotext("block");
+}
+
+
+/**
 * Render all required z-axis-clamps for printing
 * Includes leadscrew clamp
 *
 */
-module print_all_z_clamps(){
+module print_all_z_axis_clamps(){
     print(endstop=true, thickener = false);
     translate([-_height-10, fastener_width + 10, 0])  print(thickener = false);
     translate([-2*_height-20, fastener_width + 10, 0])  print(thickener = false);

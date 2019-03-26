@@ -284,10 +284,10 @@ module XYmotor(side="up"){
 * Render the clamps that hold the z-axis smooth rails in place
 *
 */
-module zclamps(){
+module zclamps(rods=true){
     zclampz = profile_width/2-z_axis_clamp_size()[2]/2;
-    translate([0,0,zclampz]) zclampslevel(true);
-    translate([0,0,zclampz+internalZ+profile_width+z_axis_clamp_size()[2]]) mirror([0,0,1]) zclampslevel(endstop=true);
+    translate([0,0,zclampz]) zclampslevel(rods);
+    translate([0,0,zclampz+internalZ+profile_width+z_axis_clamp_size()[2]]) mirror([0,0,1]) zclampslevel(rods=rods, endstop=true);
 }
 
 /**

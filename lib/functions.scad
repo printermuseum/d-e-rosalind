@@ -86,3 +86,14 @@ module wood(show = show_wood){
 module electronics(show = show_electronics){
     if (show) color(electronics) children();
 }
+
+/**
+* 3D annotation text with 
+*
+* @param height the height of the extruded text (default 2)
+*
+*/
+
+module annotext(text="annotation", height=2, font="ocrb", halign="left"){
+    linear_extrude(height) text(text, font=font, halign=halign);
+}
