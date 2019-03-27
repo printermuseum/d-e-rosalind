@@ -264,7 +264,7 @@ module cap_screws(){
         rotate([90,0,0]){
             translate([0,0,-t]) cylinder(d=6, h=4);
             cylinder(d=3.5, h=20); 
-            translate([0,0,_wwide/2+3+2*e]) nutcatch_parallel("M3",l=3,clk=0.1);
+            translate([0,0,_wwide/2+3+2*e]) nutcatch_parallel("M3",l=3,clk=0.5);
         }
     }
 }
@@ -374,7 +374,7 @@ module screws(){
             translate([0,0,screw_length-screws]) cylinder(d=screws+3, h=screws);
             //nuts
             nut_h = nut_height(str("M",screws));
-            translate([0,0,nut_h-2e]) nutcatch_parallel(str("M",screws), l=nut_h);
+            translate([0,0,nut_h-2e]) nutcatch_parallel(str("M",screws), l=nut_h, clk=0.5);
         }
     }
 }
