@@ -310,7 +310,8 @@ module zclampslevel(rods=false, endstop=false){
 /**
 * Render the clamps that hold the z-axis smooth rails in place for a single axis
 * this module is then translated and called again for the other axis and then for
-* top/bottom
+* top/bottom. It is quite simple and just mirrors around the center of the printer
+* See the comment of zclamp() module for more.
 *
 * @param rods    bool Whether to render the steel rails
 * @param endstop bool Whether this axis has the endstop holding clamp or not (usually on the upper level)
@@ -322,7 +323,9 @@ module zclampsaxis(rods=false, endstop=false){
 }
 
 /**
-* Render a single z-axis smooth rail clamp
+* Render a single z-axis smooth rail clamp. The origin of htis module is the center
+* of the back side of the printer. This makes it easier to align the clamps to the
+* bed (which is always in the middle)
 *
 * @param rod     bool   Whether to render the steel rail 
 * @param endstop bool  Whether this particular clamp has an endstop holder extension
@@ -331,6 +334,8 @@ module zclampsaxis(rods=false, endstop=false){
 */
 module zclamp(rod=false, endstop=false){
     zclampx = profile_width+z_axis_clamp_x_mountpoint_offset();
+    // this translates from the middle of the printer and the other modules
+    // just mirror stuff
     translate([-bed_x_clamps_position()[0],zclampx,0]) rotate([0,0,90]) {
         z_axis_clamp(endstop, print = false);
         if (rod) color("silver") cylinder(d=z_rod_d, h=externalZ-profile_width/2);
