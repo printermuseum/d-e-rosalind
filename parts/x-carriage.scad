@@ -371,10 +371,16 @@ module screws(){
             screw_length = long?width+_wwide/2:width;
             cylinder(d=screwst, h=screw_length);
             //head space
-            translate([0,0,screw_length-screws]) cylinder(d=screws+3, h=screws);
+            translate([0,0,screw_length-screws]){
+                cylinder(d=screws+3, h=screws);
+                translate([0,0,-layer*3+e]) cylinder(d=screws, d2=screws+3, h=layer*3);
+            }
             //nuts
             nut_h = nut_height(str("M",screws));
-            translate([0,0,nut_h-2e]) nutcatch_parallel(str("M",screws), l=nut_h, clk=0.5);
+            translate([0,0,nut_h-2e]) {
+                nutcatch_parallel(str("M",screws), l=nut_h, clk=0.5);
+                translate([0,0,-e]) cylinder(d=screws*2, d2=screws, h=3*layer);
+            }
         }
     }
 }
