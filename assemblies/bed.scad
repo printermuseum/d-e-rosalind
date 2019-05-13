@@ -11,6 +11,7 @@ include <../lib/Fractional_T-Slot_20x_mm_OpenSCAD_Library/T-Slot.scad>
 include <../general-values.scad>
 include <../config/calculated-values.scad>
 use <../parts/bed-clamps.scad>
+use <../parts/bed-support-bricks.scad>
 use <../parts/leadscrew-nut-clamp.scad>
 use <../parts/z-axis-clamp.scad>
 use <../lib/utl.NEMA.scad>
@@ -143,29 +144,6 @@ module bed(){
     translate(support_brick_1_offset) bed_support_brick();
     translate(support_brick_2_offset) bed_support_brick();
     translate(support_brick_3_offset) bed_support_brick();
-}
-
-/**
-* The cuboids that connect the bed frame with the wooden insulation.
-* They are needed because the screws that fasten the insulation must
-* go through in order to enable spring suspension.
-*
-*/
-module bed_support_brick(){
-    difference(){
-        cube([bed_profile,bed_profile*3,bed_profile]);
-        // The vertical screws
-        bed_screws();
-        // The horizontal screws
-        translate([-e, bed_profile/2, bed_profile/2]) rotate([0,90,0]) {
-            cylinder(d=frame_bolts, h=2*bed_profile); //screw
-            cylinder(d=2*frame_bolts, h=frame_bolts); //head
-        }
-        translate([-e, 5*bed_profile/2, bed_profile/2]) rotate([0,90,0]) {
-            cylinder(d=frame_bolts, h=2*bed_profile);
-            cylinder(d=2*frame_bolts, h=frame_bolts);
-        }
-    }
 }
 
 /**

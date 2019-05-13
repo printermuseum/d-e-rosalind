@@ -1,5 +1,5 @@
 /**
-* This part mounts the x and y motors on the aluminium frame
+* This part mounts the x, y and z motors on the aluminium frame
 *
 */
 include <../general-values.scad>

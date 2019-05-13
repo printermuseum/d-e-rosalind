@@ -162,9 +162,12 @@ module whole(){
         screws();
         if (!onepiece) 
             if (lmu){
+                //Lower rail space is bigger so that the carriage moves freely even if 
+                //aluminium rods are not completely parallel
                 translate([-e,0,_height/2]) rotate([0,90,0]) bearing(name=x_linear_bearing, hull=true, tolerance=btol, h=length+2e);
-                translate([-e,0,-_height/2]) rotate([0,90,0]) bearing(name=x_linear_bearing, hull=true, tolerance=btol, h=length+2e);
+                translate([-e,0,-_height/2]) rotate([0,90,0]) bearing(name=x_linear_bearing, hull=true, tolerance=btol*2, h=length+2e);
             }else
+                //bushing tolerance is also bigger, see `bushings()`
                 bushings(mtol);
         
         //positioning spheres
@@ -262,11 +265,31 @@ module cap_screws(){
 
     module screw(){
         rotate([90,0,0]){
-            translate([0,0,-t]) cylinder(d=6, h=4);
+            //screw head space
+            translate([0,0,-t]) {
+                h=3;
+                cylinder(d=6, h=h);
+                translate([0,0,h]) mirror([0,0,1]) conical_space();
+            }
+            //screw
             cylinder(d=3.5, h=20); 
-            translate([0,0,_wwide/2+3+2*e]) nutcatch_parallel("M3",l=3,clk=0.5);
+            //nut
+            nut_length=4; //
+            translate([0,0,tensioner_block_thickness+e+nut_length]) nutcatch_parallel("M3",l=nut_length,clk=0.5);
+            conical_space();
         }
     }
+}
+
+/**
+* Conical space so that the nutcatches/headspaces can be printed upside down
+*
+* @param d_screw float The diameter of the screw
+* @param d_nut float The diameter of the screw head or nut
+*
+*/
+module conical_space(d_screw=screws, d_nut=screws+3){
+    translate([0,0,-layer*3+e]) cylinder(d=d_screw, d2=d_nut, h=layer*3);
 }
 
 /**
@@ -358,8 +381,10 @@ module screws(){
     if (!onepiece) two_screws();
     if (!onepiece) translate([0,0,height/2-sthick]) two_screws();
     //extra screws for belt tensioner
+    //middle pair
     translate([0,0,-height/8]) two_screws(long=true);
     if (!onepiece) translate([0,0,height/2-sthick]) two_screws();
+    //bottom pair
     translate([0,0,-(height/2-sthick)]) two_screws(long=true);
     
     module two_screws(long){
@@ -368,12 +393,13 @@ module screws(){
     }
     module screw(long=false){
         translate([0,width/2-e,0]) rotate([90,0,0]) {
-            screw_length = long?width+_wwide/2:width;
+            screw_length = long?width+tensioner_block_thickness:width;
             cylinder(d=screwst, h=screw_length);
             //head space
             translate([0,0,screw_length-screws]){
                 cylinder(d=screws+3, h=screws);
-                translate([0,0,-layer*3+e]) cylinder(d=screws, d2=screws+3, h=layer*3);
+                //conical space so that the nutcatches/headspaces can be printed upside-down
+                conical_space();
             }
             //nuts
             nut_h = nut_height(str("M",screws));
