@@ -136,7 +136,7 @@ idler_bearing = "608"; //deprecated
 idler_diameter =  12;
 idler_height = 8.5;
 idler_inner_diameter = 3;
-idler_flange_diameter = 16;
+idler_flange_diameter = 18;
 idler_flange_thickness = 1;
 
 // motor cogged wheel solid part thickness 

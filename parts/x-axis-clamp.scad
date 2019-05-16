@@ -14,7 +14,6 @@ include <../config/calculated-values-2.scad>
 
 /* Constants */
 
-mtol = 1; //bolt tolerance
 rail_tolerance = 0.2;
 lpl = 55-e;
 
@@ -127,7 +126,7 @@ module x_axis_clamp(original_coords=false, side="left", position = (external-2*p
 * @param tolerance float How much space (height) to give to the idlers 
 *                        so that they move freely
 */
-module idler_shelves(tolerance=0.5){
+module idler_shelves(tolerance=1.2){
     shelves_h = belt_width+belt_distance;
     shelves_w = idler_flange_diameter;
     translate([lpw-shelves_w,0,-lph/2+tolerance/2-shelves_h]) {
@@ -161,7 +160,7 @@ module body(side="left", position = (external-2*profile_width)/2, print = false)
         notchH = idler_height+minimum_thickness*2;
         transz = -(lph/2+0.1+idler_height+minimum_thickness);
         translate([x,notchY,transz]) { 
-            cylinder(d=bearingID, h=notchH);
+            cylinder(d=bearingID, h=notchH, $fn=16);
             translate([0,0,notchH]) nutcatch_sidecut(str("M",bearingID),x);
         }
     }

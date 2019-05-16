@@ -25,7 +25,6 @@ print_all_y_axis_clamps();
 support = false; //set this to true to make this part easier to print
 two_parts = false; //another way to make easier to print
 bolt_min_dist = 22;
-mtol = 1; //hole tolerance
 center = false;
 slab_thickness = 10;
 
@@ -41,6 +40,7 @@ slab_height = y_clamps_slab_height;
 nema = nema17_size(nema_length)[0];
 idler_shelf_t = belt_distance-idler_height+belt_width;
 lower_x_carriage = x_axis_clamp_size()[2]/2+belt_width+belt_distance;
+angle_thickness=profile_width/3;
 
 rodt = rod + mtol;
 boltt = bolt+mtol;
@@ -143,6 +143,9 @@ module y_axis_clamp_internal(idler=false, endstop=false, print=false){
     rod_clamp(endstop);
     if (idler) {
         _idler(print);
+        step = idler_height+idler_shelf_t+mtol;
+        translate([0,step,0]) _idler(true);
+        translate([0,-step,0]) _idler(true);
         difference(){
             slab(endstop = endstop, print=print);
             belt_slot();
@@ -163,14 +166,14 @@ module y_axis_clamp_internal(idler=false, endstop=false, print=false){
 */
 module _idler(print=false){
     module hole(){
-        cylinder(minimum_thickness,d=idler_inner_diameter);
+        translate([0,0,-e]) cylinder(minimum_thickness+e,d=idler_inner_diameter, $fn=16);
     }
     module transform(){
         rotate([90,0,0]) translate([0,profile_width/4,-idler_shelf_t]) children();
     }
-    translate(idler_offset-[0,0,profile_width/4]) {
+    translate(idler_offset-[angle_thickness/2,0,profile_width/4]) {
         difference(){
-            cube([idler_hole_offset,idler_shelf_t,profile_width/2]);
+            cube([idler_hole_offset+angle_thickness/2,idler_shelf_t,profile_width/2]);
             transform() hole();
         }
         vitamin(!print) transform() {
@@ -214,9 +217,9 @@ module belt_slot(){
 */
 module slab(angle=true, slab_height=slab_height, slab_width=slab_width, endstop=false, print=false){
     //angle
-    if (angle) translate([-profile_width/3-rod/2-slab_thickness,-slab_width+thickness,0]) hull(){
-        translate([profile_width/3,0,0]) cube([0.01,slab_width,thickness]);
-        translate([0,0,angle_height]) cube([profile_width/3,slab_width,0.01]);
+    if (angle) translate([-slab_thickness-angle_thickness-rod/2,-slab_width+thickness,0]) hull(){
+        translate([angle_thickness,0,0]) cube([0.01,slab_width,thickness]);
+        translate([0,0,angle_height]) cube([angle_thickness,slab_width,0.01]);
     }
     
     difference(){
