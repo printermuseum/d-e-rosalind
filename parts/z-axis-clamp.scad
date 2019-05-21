@@ -16,6 +16,8 @@ save_material = true;
 /* Print or preview */
 
 print_all_z_axis_clamps();
+
+// print_spacer();
 // annotate();
 // z_axis_clamp(endstop=true, print = false);
 // z_axis_clamp_internal(endstop = true);
@@ -23,7 +25,8 @@ print_all_z_axis_clamps();
 
 /* Calculated Values */
 thickness = minimum_thickness;
-extra_offset = y_axis_clamp_y_min()-y_axis_clamp_idler_offset()[2]-idler_diameter/2+belt_thickness-thickness;
+// extra offset so that the belt doesn't touch the z rods
+extra_offset = y_axis_clamp_y_min()-y_axis_clamp_idler_offset()[2]-idler_diameter/2+belt_thickness*2-thickness;
 
 rod = z_rod_d;
 bolt = frame_bolts;
@@ -33,6 +36,26 @@ fastener_width=min(_height*3+bolt*2, _bed_platform_length/2-bed_profile*2-2e);
 rodt = rod + mtol/2;
 boltt = bolt+mtol;
 fins = rod*1.5;
+
+/**
+* Render some spacers in case you need more extra offset and you don't want 
+* to reprint
+*
+* @param t float how thick is the spacer
+*
+*/
+module print_spacer(t=belt_thickness){
+    intersection(){
+        union(){
+            print();
+            translate([-3*_height-30, 0, 0]) print();
+            translate([-2*_height-20, 0, 0]) print();
+            translate([-_height-10, 0, 0]) print();
+        }
+        translate([-500,-500,0]) cube([1000,1000,t]);
+    }
+}
+
 
 /**
 * Render some textual annotations for the wiki
