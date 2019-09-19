@@ -91,10 +91,11 @@ y_total = flip_secondary_axis?
 *
 */
 module print_all_y_axis_clamps(){
-    mirror() print();
-    translate([0,y_axis_clamp_size()[0]*1.5,0]) print(idler=false, endstop=true);
+    extension = nema17_size()[0] + profile_width - slab_height;
+    mirror([1,0,0]) print();
+    translate([0,y_axis_clamp_size()[0]*1.5,extension]) print(idler=false, endstop=true);
     translate([y_axis_clamp_size()[0]*1.5,0,0]) print(idler=true);
-    translate([y_axis_clamp_size()[0]*1,y_axis_clamp_size()[0]*1.5,0]) mirror() print(idler=true);
+    translate([y_axis_clamp_size()[0]*1,y_axis_clamp_size()[0]*1.5,0]) mirror([1,0,0]) print(idler=true);
 }
 
 /**
@@ -216,6 +217,8 @@ module belt_slot(){
 *
 */
 module slab(angle=true, slab_height=slab_height, slab_width=slab_width, endstop=false, print=false){
+    extension = endstop ? nema17_size()[0] + profile_width - slab_height : 0 ;
+
     //angle
     if (angle) translate([-slab_thickness-angle_thickness-rod/2,-slab_width+thickness,0]) hull(){
         translate([angle_thickness,0,0]) cube([0.01,slab_width,thickness]);
@@ -226,7 +229,7 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, endstop=
         translate([-slab_thickness-rod/2,center?-slab_width/2:-slab_width+thickness,0]) {
             difference(){
                 //slab
-                translate([0,0,0]) cube([slab_thickness, slab_width, slab_height]);
+                translate([0,0,-extension]) cube([slab_thickness, slab_width, slab_height+extension]);
                 //bolts
                 translate([0,0,bolt_Z]){
                     translate([-e,slab_width/4,0]) rotate([0,90,0]) cylinder(d=boltt, h=height+2e);
@@ -236,7 +239,7 @@ module slab(angle=true, slab_height=slab_height, slab_width=slab_width, endstop=
             //if (print==false) translate([-7,0,0]) bolts();
             if (endstop) endstop_holder(print);
         }
-        translate([0,0,-e-y_total]) cylinder(d=rodt, h=slab_height+2e+y_total);
+        translate([0,0,-e-y_total-extension]) cylinder(d=rodt, h=slab_height+2e+y_total+extension);
     }
 }
 
@@ -288,17 +291,18 @@ module print_endstop_holder(prongs){
 */
 module rod_clamp(endstop=false){
         endstop_modifier=endstop&&(flip_secondary_axis||support2)?y_total:0;
+        extension = endstop ? nema17_size()[0] + profile_width - slab_height : 0 ;
         difference(){
         //rod holder
         translate([0,0,-endstop_modifier]) union() {
             //ears
-            translate([rodt/2,-3*thickness/2]) cube([thickness*2,thickness,height+endstop_modifier]);
-            translate([rodt/2,1*thickness/2]) cube([thickness*2,thickness,height+endstop_modifier]);
+            translate([rodt/2,-3*thickness/2,-extension]) cube([thickness*2,thickness,height+endstop_modifier+extension]);
+            translate([rodt/2,1*thickness/2,-extension]) cube([thickness*2,thickness,height+endstop_modifier+extension]);
             //circle
             difference(){
-                cylinder(d=rodt+thickness*2, h=height+endstop_modifier );
-                translate([0,0,-e]) cylinder(d=rodt, h=height+endstop_modifier+2e);
-                translate([0,-thickness/2,-e]) cube([thickness*4,thickness,height+endstop_modifier+2e]);
+                translate([0,0,-extension]) cylinder(d=rodt+thickness*2, h=height+endstop_modifier+extension );
+                translate([0,0,-e-extension]) cylinder(d=rodt, h=height+endstop_modifier+2e+extension);
+                translate([0,-thickness/2,-e-extension]) cube([thickness*4,thickness,height+endstop_modifier+2e+extension]);
             }
             //endstop_holder
             if(endstop&&flip_secondary_axis) translate([-endstop_width/2,rodt/2,0]) {
