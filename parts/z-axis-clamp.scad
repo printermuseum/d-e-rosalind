@@ -15,7 +15,8 @@ save_material = true;
 
 /* Print or preview */
 
-print_all_z_axis_clamps();
+    z_endstop_extension();
+// print_all_z_axis_clamps();
 
 // print_spacer();
 // annotate();
@@ -89,6 +90,7 @@ module print_all_z_axis_clamps(){
         } 
     } 
     translate([-5*profile_width,fastener_width+10,_height]) rotate([180,0,0]) z_axis_screw_clamp(z_axis_screw_clamp_size,save_material=true);
+    z_endstop_extension();
 }
 
 /**
@@ -238,6 +240,10 @@ module endstop_thickener(){
             translate([-14,-36,-15]) cylinder(d=4,h=30);
         }
     }
+}
+
+module z_endstop_extension(){
+    translate([-140,0,0]) cube([16,20,2]);
 }
 
 /* functions */
