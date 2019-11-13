@@ -15,8 +15,8 @@ save_material = true;
 
 /* Print or preview */
 
-    z_endstop_extension();
-// print_all_z_axis_clamps();
+// z_endstop_extension();
+print_all_z_axis_clamps();
 
 // print_spacer();
 // annotate();
