@@ -253,8 +253,8 @@ module screws(){
 */
 module screw(screw_length = 100){
     translate([width/3,_length+e,height/2]) rotate([90,0,0]) {
-        translate([0,0,bolts]) cylinder(d=bolts+mtol, h=screw_length+2e);
-        cylinder(d=2*bolts+mtol, h=bolts+e);
+        translate([0,0,bolts]) cylinder(d=bolts+mtol, h=screw_length+2e, $fn=32);
+        cylinder(d=2*bolts+mtol, h=bolts+e, $fn=32);
     }   
 }
 

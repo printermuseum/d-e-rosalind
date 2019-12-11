@@ -77,7 +77,7 @@ acrylic_thickness = 3;
 
 acrylic_position = acrylic_thickness;
 
-mtol=0.5; //bolt tolerance (big)
+mtol=0.8; //bolt tolerance (big)
 ctol=0.2; //clamp tolerance (small)
 btol=1; //bearing tolerance 
 layer=0.3; //printing resolution (layer height). Used to calculate minimum slope for printing overhangs
