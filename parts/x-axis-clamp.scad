@@ -129,9 +129,17 @@ module x_axis_clamp(original_coords=false, side="left", position = (external-2*p
 module idler_shelves(tolerance=1.2){
     shelves_h = belt_width+belt_distance;
     shelves_w = idler_flange_diameter;
-    translate([lpw-shelves_w,0,-lph/2+tolerance/2-shelves_h]) {
-        cube([shelves_w/2, 10, shelves_h]);
-        cube([shelves_w, lpl-clamp_width+minimum_thickness/2, shelves_h-idler_height-tolerance]); //TODO: check height
+    shelves_l = lpl-clamp_width+minimum_thickness/2;
+    translate([lpw-shelves_w,0,-lph/2+tolerance/2-2*shelves_h]) {
+        // top block
+        translate([0,0,shelves_h]) cube([shelves_w/2, 10, shelves_h]);
+        // bottom blocks
+        cube([shelves_w, 10, shelves_h]);
+        translate([0,shelves_l-minimum_thickness/2,0]) cube([shelves_w, minimum_thickness/2, shelves_h*2]);
+        // top shelf
+        translate([0,0,shelves_h]) cube([shelves_w, shelves_l, shelves_h-idler_height-tolerance]); //TODO: check height
+        // bottom shelf
+        cube([shelves_w, shelves_l, shelves_h-idler_height-tolerance]); //TODO: check height
     }
 }
 
@@ -159,8 +167,9 @@ module body(side="left", position = (external-2*profile_width)/2, print = false)
         //bearing screw notch
         notchH = idler_height+minimum_thickness*2;
         transz = -(lph/2+0.1+idler_height+minimum_thickness);
+        shelves_h = +belt_width+belt_distance;
         translate([x,notchY,transz]) { 
-            cylinder(d=bearingID, h=notchH, $fn=16);
+            translate([0,0,-shelves_h]) cylinder(d=bearingID, h=notchH+shelves_h, $fn=16);
             translate([0,0,notchH]) nutcatch_sidecut(str("M",bearingID),x);
         }
     }
