@@ -210,10 +210,10 @@ module back(extended = true){
                 translate([profile_width,-length,0]) cube([profile_width/3,length,height]);
                 translate([bed_profile/2,-2*length,bed_profile/2]) rotate([0,45,0]) cube([bed_profile/sqrt(2), length*2, bed_profile/sqrt(2)]);
             }
-            translate([width/2+bed_profile/2,-length+1,bed_profile/2]) rotate([90,0,0]) {
-                 minkowski(){
-                    bed_profile(length*2);
-                    cylinder(d=0.5,h=0.5);
+            translate([width/2+bed_profile/2,-length/2,bed_profile/2]) {
+                minkowski(){
+                    rotate([-90,0,0]) bed_profile(length+1+e);
+                    rotate([-90,0,0]) cylinder(d1=0, d2=0.5 ,h=length/3);
                 }
             }
         }
