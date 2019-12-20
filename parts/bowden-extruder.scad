@@ -26,6 +26,9 @@ cap_l = 40.7;
 cap_w = 31;
 cap_h = 5.5;
 
+nozzle_fan_size = 40;
+nozzle_fan_thickness = 10;
+
 z_position = 39;
 
 /* Calculated Values */
@@ -57,8 +60,9 @@ print(false);
 */
 module print(dual=true){
     translate([(dual?-l:0),-60,w]) rotate([-90,0,0]) slab(dual);
-    translate([cap_l/2+30, -w, -z_position+cap_h/2]) connector();
-    translate([cap_l/2+30, -w-40, cap_w*2-1.4-6]) rotate([-90,0,0]) funnel();
+    translate([0, -w+20, -z_position+cap_h/2]) connector();
+    //translate([cap_l/2+30, -w-40, cap_w*2-1.4-6]) 
+    translate([0,-cap_w, cap_l/2]) rotate([0,90,90]) funnel();
 }
 
 /**
@@ -90,7 +94,7 @@ module single(){
     connector();
     %translate([0,w+clamp_thickness,z_offset]) rotate([0,0,180]) e3d_hot_end([e3d,   "HEE3DCLNB: E3D clone aliexpress",66,  6.8, 16,    46, "lightgrey", 12,    5.6,  15, [1, 5,  -4.5], 14.5, 21]);
     funnel();
-    color("DarkGrey") translate([0,w+11/2+cap_w*1.5,z_offset-20]) rotate([90,0,0]) fan(fan40x11);
+    color("DarkGrey") translate([cap_l/2,cap_w+nozzle_fan_thickness,z_offset-nozzle_fan_size]) rotate([0,180,0]) rotate([-90,0,0]) import("../lib/40mm_Blower_Fan.stl");
 }
 
 /**
@@ -103,10 +107,13 @@ module single(){
 module funnel(){
     difference(){
         union(){
-            translate([0,w,z_position+1]) rotate([0,0,180]) import("../lib/E3D_print_fan_funnel.stl");
+            // vertical slab that mounts the nozzle fan
+            translate([-cap_l/2,w+cap_w,z_position-nozzle_fan_size+cap_h/2]) cube([cap_l,2,nozzle_fan_size]);
+            translate([0, cap_w*1.5-1.5, 1.8]) import("../lib/blower_fan_funnel.stl");
             translate([0,w+cap_w/2,z_position-cap_h/2]) {
                 difference(){
-                    translate([ cap_l/2, cap_w, e]) rotate([0,0,180]) cube([cap_l,cap_w,cap_h]);
+                    // horizontal slab that clamps the heatsink
+                    translate([ cap_l/2, cap_w/2, e]) rotate([0,0,180]) cube([cap_l,cap_w/2,cap_h]);
                     cylinder(d=12+ctol, h=30);
                     
                 }
