@@ -80,7 +80,7 @@ module print_all_bed_clamps(){
 module print(endstop_adjuster = false){
     if (rigid) back(extended=false);
     else translate([0,0,length]) rotate([90,0,0]) back();
-    translate([0,10,rigid?0:length]) rotate([0,180,0]) front(endstop_adjuster);
+    //translate([0,10,rigid?0:length]) rotate([0,180,0]) front(endstop_adjuster);
 }
 
 /**
@@ -205,6 +205,7 @@ module back(extended = true){
         screws();
     }
     if (extended) {
+        minkowski(){
         difference(){
             intersection(){
                 translate([profile_width,-length,0]) cube([profile_width/3,length,height]);
@@ -212,10 +213,12 @@ module back(extended = true){
             }
             translate([width/2+bed_profile/2,-length/2,bed_profile/2]) {
                 minkowski(){
-                    rotate([-90,0,0]) bed_profile(length+1+e);
-                    rotate([-90,0,0]) cylinder(d1=0, d2=0.5 ,h=length/3);
+                    rotate([90,0,0]) bed_profile(length+1+e);
+                    rotate([90,0,0]) cylinder(d1=0, d2=0.5 ,h=length/3);
                 }
             }
+        }
+        rotate([-90,0,0]) cylinder(d=0.5, h=0.01);
         }
     }
 }
