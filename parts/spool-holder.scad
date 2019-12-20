@@ -9,11 +9,12 @@ include <../general-values.scad>
 
 d = 48; // diameter of the spool hole
 h = 100; // length of the spool holder cylinder
-t = 6; // Thickness of the wall of the cylinder
+t = 5; // Thickness of the wall of the cylinder
 
+$fn=128;
 flange_thickness = 10;
 profile_width=40;
-frame_bolts=8;
+// frame_bolts=8;
 
 /* Print or Preview */
 
