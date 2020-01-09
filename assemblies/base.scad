@@ -22,9 +22,11 @@ use <../parts/angle-fastener.scad>
 /* Constants */
 spacer = profile_width/2;
 $fn = 64;
-usb_plug_space = 40;
-arduino_position = [profile_width+psu_size[0]+spacer+4.5, profile_width+usb_plug_space+nema17_size()[0]+2];
-psu_position = [profile_width, max(profile_width*1.5, nema17_size()[1], z_axis_clamp_size()[0]) + frame_angle_fastener_side, base_plate_thickness];
+usb_plug_space = 70;
+power_cable_space = 100;
+// The x coordinate is so that the PSU gives enough space for the angle fasteners to not collide with the profile.
+psu_position = [profile_width*1.5, max(profile_width*1.5, nema17_size()[1] + frame_angle_fastener_side + power_cable_space, z_axis_clamp_size()[0]) + frame_angle_fastener_side, base_plate_thickness];
+arduino_position = [psu_position[0]+psu_size[0]+spacer+4.5, profile_width+usb_plug_space+nema17_size()[0]+2];
 // This is the position of the motor base (not the start of the shaft as usual)
 z_motor_position = [external/2,nema17_size()[0]/2+profile_width,base_plate_thickness+2e];
 
