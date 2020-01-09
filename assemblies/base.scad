@@ -18,12 +18,13 @@ include <../lib/functions.scad>
 include <../lib/utl.NEMA.scad>
 use <../parts/z-axis-clamp.scad>
 use <../parts/angle-fastener.scad>
+use <../vitamins/atx-psu.scad>
 
 /* Constants */
 spacer = profile_width/2;
 $fn = 64;
 usb_plug_space = 70;
-power_cable_space = 100;
+power_cable_space = 70;
 // The x coordinate is so that the PSU gives enough space for the angle fasteners to not collide with the profile.
 psu_position = [profile_width*1.5, max(profile_width*1.5, nema17_size()[1] + frame_angle_fastener_side + power_cable_space, z_axis_clamp_size()[0]) + frame_angle_fastener_side, base_plate_thickness];
 arduino_position = [psu_position[0]+psu_size[0]+spacer+4.5, profile_width+usb_plug_space+nema17_size()[0]+2];
@@ -32,7 +33,7 @@ z_motor_position = [external/2,nema17_size()[0]/2+profile_width,base_plate_thick
 
 /* Print or Preview */
 
-// base();
+// base(solo = true);
 holes_plan();
 
 /* Calculated Values */
@@ -69,7 +70,7 @@ module base(solo = false){
         frame_bolts();
         translate(psu_position) psu_positioner() base_bolt(d=psu_bolts);
         translate(arduino_position+[-5,-2.5,0]) arduino_positioner() base_bolt(d=electronics_bolts);
-        translate(z_motor_position) nema_holes(bodyL=nema_length);
+        translate(z_motor_position- [0,0,-base_plate_thickness-e]) nema_holes(bodyL=base_plate_thickness+2e);
     }
     if (!solo){
         translate(arduino_position+[0, 0, base_plate_thickness]) arduino();
@@ -154,7 +155,8 @@ module psu_positioner(){
     // of the PSU
     translate(psu_screw_diff/2) {
         children();
-        translate([_psu_screw_distance[0], 0, 0]) children();
+        // The 6 below counteracts the psu_screw_diff above
+        translate([atx_psu_holes()[1][1][0]-6, 0, 0]) children();
         translate([0, _psu_screw_distance[1], 0]) children();
         translate([_psu_screw_distance[0], _psu_screw_distance[1], 0]) children();
     }
@@ -170,8 +172,8 @@ module psu_positioner(){
 */
 module atx_psu_mount(){
     a = -profile_width/2+6;
-    translate([a,0,0]) rotate(90) atx_psu_angle();
-    translate([a+_psu_screw_distance[0], 0, 0]) rotate(90) atx_psu_angle();
+    translate([a,0,0]) rotate(90) atx_psu_angle_tall();
+    translate([atx_psu_holes()[1][1][0]-profile_width/2, 0, 0]) rotate(90) atx_psu_angle();
     translate([a+profile_width, _psu_screw_distance[1]-frame_angle_fastener_side, 0]) rotate([0,-90,0]) rotate(-90) frame_angle();
     translate([a+profile_width+_psu_screw_distance[0], _psu_screw_distance[1]-frame_angle_fastener_side, 0]) rotate([0,-90,0]) rotate(-90) frame_angle();
 }
@@ -213,5 +215,11 @@ module arduino(){
 *
 */
 module psu(){
-    vitamin() cube(psu_size);
+    vitamin() {
+        if (psu_type == "ATX"){
+            atx_psu();
+        } else {
+            cube(psu_size);
+        }
+    }
 }

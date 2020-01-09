@@ -5,6 +5,7 @@
 */
 
 use <../lib/angle-fastener.scad>
+use <../vitamins/atx-psu.scad>
 include <../general-values.scad>
 
 /* Print or Preview */
@@ -51,7 +52,19 @@ module atx_psu_angle(){
     rotate([90,0,0]) {
         angle_fastener(size=[2.5,12,profile_width],
                         size2=[2.5,frame_angle_fastener_side,profile_width],
-                        hole_position=6,
+                        hole_position=atx_psu_holes()[1][1][2],
+                        hole_diameter=frame_bolts,
+                        hole_position2=frame_angle_fastener_side/2,
+                        stiffeners=1,
+                        multiple_holes=false);
+    }
+}
+
+module atx_psu_angle_tall(){
+    rotate([90,0,0]) {
+        angle_fastener(size=[2.5,atx_psu_holes()[1][0][2]*2,profile_width],
+                        size2=[2.5,frame_angle_fastener_side,profile_width],
+                        hole_position=atx_psu_holes()[1][0][2],
                         hole_diameter=frame_bolts,
                         hole_position2=frame_angle_fastener_side/2,
                         stiffeners=1,
