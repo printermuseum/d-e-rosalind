@@ -9,4 +9,6 @@ lib/CC-NC
 _autosave*
 stl
 parts/stl
+parts/*.stl
+parts/test.scad
 downloads

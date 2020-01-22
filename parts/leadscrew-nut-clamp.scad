@@ -66,11 +66,14 @@ module leadscrew_nut_clamp_internal(with_nut = false){
     half_nema = nema17_size(nema_length)[0]/2;
     mv = [0,-(external-2*profile_width-bed_size()[1]-nema17_size(nema_length)[0])/2,0];
     difference(){
-        translate(mv) union() {
-            rounded_corner(length);
-            mirror([1,0,0]) rounded_corner(length);;
-            translate([-width/4,0,0]) cube([width/2,length,height]);
-            translate([-width/2,0,0]) cube([width,length/2,height]);
+        intersection() { //fix the protrusions created by the rounded corners
+             translate(mv) union() {
+                rounded_corner(length);
+                mirror([1,0,0]) rounded_corner(length);;
+                translate([-width/4,0,0]) cube([width/2,length,height]);
+                translate([-width/2,0,0]) cube([width,length/2,height]);
+            }
+            translate(mv+[-width/2+e,0,0]) cube([width+2e, length+2e, height+2e]);
         }
         screw_nut_hole();
         screws();

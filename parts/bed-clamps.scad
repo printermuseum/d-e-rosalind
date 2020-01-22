@@ -80,7 +80,7 @@ module print_all_bed_clamps(){
 module print(endstop_adjuster = false){
     if (rigid) back(extended=false);
     else translate([0,0,length]) rotate([90,0,0]) back();
-    //translate([0,10,rigid?0:length]) rotate([0,180,0]) front(endstop_adjuster);
+    translate([0,10,rigid?0:length]) rotate([0,180,0]) front(endstop_adjuster);
 }
 
 /**

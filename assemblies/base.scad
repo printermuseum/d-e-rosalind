@@ -30,8 +30,8 @@ z_motor_position = [external/2,nema17_size()[0]/2+profile_width,base_plate_thick
 
 /* Print or Preview */
 
-// base();
-holes_plan();
+base();
+// holes_plan();
 
 /* Calculated Values */
 psu_screw_diff = [12, -frame_angle_fastener_side, -e-base_plate_thickness*2];
