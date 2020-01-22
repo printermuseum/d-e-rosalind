@@ -137,6 +137,10 @@ module screw_nut(tolerance = 1){
                 translate([0,0,1.30]) cylinder(d=21.82+tolerance, h=3.60);
             }
             translate([0,0,-e]) cylinder(d=8.1, h=20);
+            translate([0,8,-e]) cylinder(d=3, h=7);
+            translate([0,-8,-e]) cylinder(d=3, h=7);
+            translate([-8,0,-e]) cylinder(d=3, h=7);
+            translate([8,0,-e]) cylinder(d=3, h=7);
         }
     }
 }
