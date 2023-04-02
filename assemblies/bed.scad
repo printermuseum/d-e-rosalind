@@ -35,6 +35,10 @@ bed();
 //This is the max Y dimension when the constraining factor are the Z leadscrews
 autoy = external-2*bed_profile-nema17_size(nema_length)[0]-leadscrew_nut_d;
 
+bed_dist_y = (bed_platform_supports==2) ?
+    min(autoy,bed_platform_width):
+    external-bed_profile-nema17_size()[0]-bed_profile-leadscrew[0]*2;
+
 lx = _bed_platform_length;
 ly = bed_platform_width=="auto"?autoy:bed_platform_width;
 
@@ -170,7 +174,7 @@ module xprofile(endstop_adjuster=false) {
 *
 */
 module yprofile() {
-    color("silver") translate([(lx-bed_profile)/2, ly/2-disty/2-bed_clamps_size_back()[1], 0]) rotate([0,90,90]) bed_profile(ly); 
+    color("silver") translate([(lx-bed_profile)/2, 45+ly/2-disty/2-bed_clamps_size_back()[1], 0]) rotate([0,90,90]) bed_profile(ly); 
 }
 
 /**

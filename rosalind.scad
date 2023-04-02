@@ -398,7 +398,7 @@ module verticalAngles(){
 * @param endstop   bool      Whether this specific clamp holds an endstop switch.
 *
 */
-module YAxisClampP(rotY=0,rotZ,idler = false, endstop = false){
+module YAxisClampP(rotY = 0,rotZ,idler = false, endstop = false){
     translate([profile_width+y_axis_clamp_x_offset()+s,profile_width/2+s,externalZ-y_axis_clamp_z_offset]) rotate([0,rotY,0]) rotate(rotZ) y_axis_clamp(idler, endstop=endstop);
 }
 

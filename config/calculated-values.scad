@@ -49,7 +49,7 @@ echo("z_home", z_home);
 
 _bed_platform_length=bed_platform_length=="max"?external-2*(45+5):bed_platform_length=="auto"?heated_bed_length-2*profile_width:bed_platform_length;
 bed_insulation_length = _bed_platform_length+2*bed_profile;
-
+autoy = external-2*bed_profile-nema17_size(nema_length)[0]-leadscrew_nut_d;
 bed_dist_y = (bed_platform_supports==2) ?
     min(autoy,bed_platform_width):
     external-bed_profile-nema17_size()[0]-bed_profile-leadscrew[0]*2;
