@@ -110,11 +110,11 @@ motor_shaft_diameter = 5;
 
 // leadscrew sizes
 leadscrew = [10,10,1000];
-leadscrew_nut_d = 22;
+leadscrew_nut_d = 32;
 leadscrew_nut_h = 15;
 leadscrew_nut_flange_thickness = 4;
-leadscrew_nut_shaft_depth = 9;
-leadscrew_nut_shaft_d = 10.2;
+leadscrew_nut_shaft_depth = 15;
+leadscrew_nut_shaft_d = 16;
 leadscrew_bearing = "688";
 leadscrew_length = 1000; //FIXME auto
 

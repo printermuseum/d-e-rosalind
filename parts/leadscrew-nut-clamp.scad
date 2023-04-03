@@ -31,7 +31,7 @@ print();
 */
 sthick = minimum_thickness; 
 length = (external - profile_width*2 - z_axis_clamp_x_mountpoint_offset()*2 - bed_size()[1])/2;
-
+echo("len",length);
 height = bed_profile;
 width = bed_profile*2;
 
@@ -63,17 +63,18 @@ module leadscrew_nut_clamp(with_nut = false){
 *
 */
 module leadscrew_nut_clamp_internal(with_nut = false){
+    corner_radius = 9;
     half_nema = nema17_size(nema_length)[0]/2;
     mv = [0,-(external-2*profile_width-bed_size()[1]-nema17_size(nema_length)[0])/2,0];
     difference(){
         intersection() { //fix the protrusions created by the rounded corners
              translate(mv) union() {
-                rounded_corner(length);
-                mirror([1,0,0]) rounded_corner(length);;
-                translate([-width/4,0,0]) cube([width/2,length,height]);
-                translate([-width/2,0,0]) cube([width,length/2,height]);
+                translate([0,length/2,0]) rounded_corner(corner_radius*3.5); //the *3.5 is a hack because the rounded corner doesn't take mm
+                translate([0,length/2,0]) mirror([1,0,0]) rounded_corner(corner_radius*3.5);
+                translate([-width/4,0,0]) cube([width/2,length*2,height]);
+                translate([-width/2,0,0]) cube([width,length,height]);
             }
-            translate(mv+[-width/2+e,0,0]) cube([width+2e, length+2e, height+2e]);
+            translate(mv+[-width/2+e,0,0]) cube([width+2e, length+corner_radius+2e, height+2e]);
         }
         screw_nut_hole();
         screws();

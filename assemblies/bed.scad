@@ -35,17 +35,21 @@ bed();
 //This is the max Y dimension when the constraining factor are the Z leadscrews
 autoy = external-2*bed_profile-nema17_size(nema_length)[0]-leadscrew_nut_d;
 
-bed_dist_y = (bed_platform_supports==2) ?
-    min(autoy,bed_platform_width):
-    external-bed_profile-nema17_size()[0]-bed_profile-leadscrew[0]*2;
-
 lx = _bed_platform_length;
 ly = bed_platform_width=="auto"?autoy:bed_platform_width;
+
+bed_dist_y = (bed_platform_supports==2) ?
+    min(autoy,ly):
+    external-bed_profile-nema17_size()[0]-bed_profile-leadscrew[0]*2;
+
+echo("autoy",autoy, ly);
 
 half_nema = nema17_size(nema_length)[0]/2;
 disty = bed_dist_y;
 
-if (bed_platform_width<autoy) echo("Warning: build platform too small");
+if (ly<autoy) echo("Warning: build platform too small");
+    
+bed_insulation_width = bed_platform_supports==2?bed_dist_y:bed_dist_y-(bed_dist_y-heated_bed_width)/2;
 
 /**
 * Lay out the support beam for printing. Check out `support_beam()` for
@@ -110,14 +114,14 @@ module bed(){
     
     // if the pcb is way smaller than the platform (e.g. in case you plan to upgrade your printer but only have a 200x200 pcb) then 
     // print a diagonal support beam that passes through the point the hole in the pcb is
-    if ((bed_platform_length>250 || bed_platform_width>250) && bed_platform_width-heated_bed_width > 50 && bed_platform_length-heated_bed_length > 50) {
+    if ((bed_platform_length>250 || ly>250) && ly-heated_bed_width > 50 && bed_platform_length-heated_bed_length > 50) {
         support_beam();
         mirror([0,1,0]) support_beam();
     }
     //TODO: the beam overlaps one side of the bed assembly
     
     /* Calculated values */
-    insulation_translation = [0, -(disty-heated_bed_width)/4, insulation_thickness/2 + bed_levelling_tolerance];
+    insulation_translation = [0, bed_platform_supports==2?0:-(disty-heated_bed_width)/4, insulation_thickness/2 + bed_levelling_tolerance];
 
     // positions of the three bed support bricks
     support_brick_1_offset = [lx/2, (ly-disty-bed_clamps_size_back()[1]-3*bed_profile)/2, -bed_profile];
@@ -174,7 +178,9 @@ module xprofile(endstop_adjuster=false) {
 *
 */
 module yprofile() {
-    color("silver") translate([(lx-bed_profile)/2, 45+ly/2-disty/2-bed_clamps_size_back()[1], 0]) rotate([0,90,90]) bed_profile(ly); 
+    overlap_with_clamp = (bed_platform_supports==2) ? 0 : -(ly/2-disty/2-bed_clamps_size_back()[1]);
+    // todo: make overlap possible in 2-support version too
+    color("silver") translate([(lx-bed_profile)/2, -overlap_with_clamp, 0]) rotate([0,90,90]) bed_profile(ly+overlap_with_clamp*2); 
 }
 
 /**
