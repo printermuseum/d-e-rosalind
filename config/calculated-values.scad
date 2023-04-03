@@ -58,7 +58,7 @@ bed_insulation_width = bed_platform_supports==2?bed_dist_y:bed_dist_y-(bed_dist_
 
 
 
-z_axis_screw_clamp_size = externalZ-nema_length-nema_shaft-leadscrew[2]+bearing_size(leadscrew_bearing)[2];
+z_axis_screw_clamp_size = max(20, externalZ-nema_length-nema_shaft-leadscrew[2]+bearing_size(leadscrew_bearing)[2]);
 
 /* unused */
 //bottom_Y_rail_Z = external-y_axis_clamp_z_offset-x_carriage_rod_distance/2-bed_profile/2;

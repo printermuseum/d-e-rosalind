@@ -1,4 +1,6 @@
 // all length measurements in millimeters
+name="rosalind";
+version="1.3";
 
 // external X and Y dimensions
 external=800;
@@ -81,10 +83,10 @@ ctol=0.2; //clamp tolerance (small)
 
 // minimum thickness of any part. 
 // 6 makes for a very solid printed machine
-minimum_thickness = 7;
+minimum_thickness = 6;
 
 // diameter of bolts used to fasten parts on the frame
-frame_bolts = 8;
+frame_bolts = 5;
 
 // diameter of bolts used to fasten parts on the bed platform
 bed_screws = 3;
@@ -107,7 +109,7 @@ nema_shaft = 21; //22
 motor_shaft_diameter = 5;
 
 // leadscrew sizes
-leadscrew = [10,10,400];
+leadscrew = [10,10,1000];
 leadscrew_nut_d = 22;
 leadscrew_nut_h = 15;
 leadscrew_nut_flange_thickness = 4;

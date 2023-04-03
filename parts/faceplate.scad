@@ -9,21 +9,23 @@
 *
 */
 
-faceplate();
+include <../general-values.scad>
+
+faceplate(name, version);
 
 /**
 * Print a nice faceplate for the front of the printer
 * Displays the name "rosalind" and the version number
 *
 */
-module faceplate(){
+module faceplate(name="rosalind", version="1.0"){
     // The plate
     cube([faceplate_size()[0], faceplate_size()[2], faceplate_size()[1]]);
     // The text
     color("white") translate([10,10,2]) {
-        linear_extrude(height = 2) text("rosalind",font = "OpenGost Type A TT:style=Regular", size=14, center=true);
+        linear_extrude(height = 2) text(name ,font = "OpenGost Type A TT:style=Regular", size=14, center=true);
         //The version
-        translate([50,0,0]) linear_extrude(height = 2)  text("v1.0",font = "OpenGost Type A TT:style=Regular", size=8, center=true);
+        translate([50,0,0]) linear_extrude(height = 2)  text(str("v",version),font = "OpenGost Type A TT:style=Regular", size=8, center=true);
     }
 }
 

@@ -27,7 +27,7 @@ print_all_z_axis_clamps();
 /* Calculated Values */
 thickness = minimum_thickness;
 // extra offset so that the belt doesn't touch the z rods
-extra_offset = y_axis_clamp_y_min()-y_axis_clamp_idler_offset()[2]-idler_diameter/2+belt_thickness*2-thickness;
+extra_offset = max(0,y_axis_clamp_y_min()-y_axis_clamp_idler_offset()[2]-idler_diameter/2+belt_thickness*2-thickness);
 
 rod = z_rod_d;
 bolt = frame_bolts;
@@ -82,8 +82,8 @@ module annotate(){
 */
 module print_all_z_axis_clamps(){
     print(endstop=true, thickener = false);
-    translate([-_height-10, fastener_width + 10, 0])  print(thickener = false);
-    translate([-2*_height-20, fastener_width + 10, 0])  print(thickener = false);
+    // translate([-_height-10, fastener_width*2 + 10, 0])  print(thickener = false);
+    // translate([-2*_height-20, fastener_width*2 + 10, 0])  print(thickener = false);
     translate([0, fastener_width + 10, 0]){
         for(i=[0:bed_platform_supports*2-2]){
             translate([-profile_width*i,0,0]) print(); 
@@ -138,6 +138,7 @@ module z_axis_clamp(endstop = false, print = true){
 *
 */
 module z_axis_clamp_internal(endstop = false, print = true){
+    $fn = 64;
     ext_d = (rodt+thickness*2);
     cylinder_height = endstop?externalZ-z_home-profile_width/2+_height/2-endstop_tolerance:_height;
     difference(){
