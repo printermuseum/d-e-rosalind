@@ -11,14 +11,16 @@ use <y-axis-clamp.scad>
 /* Print or Preview */
 
 print();
-// preview();
+//preview();
 
 /* Calculated Values */
 
-plate_thickness=minimum_thickness/2;
+plate_thickness=minimum_thickness;
 taper=tapered_angle_fastener_bolts?4.5:0;
 hole=tapered_angle_fastener_bolts?11:angle_fastener_bolts+mtol*2;
 slab_height = y_clamps_slab_height;
+
+mount_brick_width = profile_width-acrylic_position;
 
 mx=-nema17_size(nema_length)[0]/2;
 my=nema17_size(nema_length)[0]/2;
@@ -61,7 +63,7 @@ module XY_motor_mount(){
 module print(){
     print_one(left=true);
     translate([nema17_size()[0]*2.5,0,0]) print_one(left=false);
-    translate([-nema17_size()[0]/2,0,0]) print_z_motor_mount();
+    // translate([-nema17_size()[0]/2,-nema17_size()[0],0]) print_z_motor_mount();
 }
 
 /**
@@ -70,7 +72,7 @@ module print(){
 *
 */
 module print_left(){
-    translate([0,0,plate_thickness]) rotate([0,0,0]) XY_motor_mount_internal();
+    translate([0,-10,plate_thickness]) rotate([0,0,0]) XY_motor_mount_internal();
     translate([0,0,plate_thickness]) rotate([0,180,0]) translate([0,nema17_size(nema_length)[0]+20,-nema_length]) XY_motor_mount_internal(true);
 }
 
@@ -92,12 +94,19 @@ module print_one(left=false){
 */
 module XY_motor_mount_internal(top=false){
     txx = nema17_size(nema_length)[0]/2;
-    tzz = top?(nema_length)/2:-minimum_thickness/2;
+    tzz = top?(nema_length)/2:-plate_thickness;
     tz_hole = top?3*nema_length/4:nema_length/4;
 
     difference(){
-        translate([0,0,tzz]) cube([profile_width-acrylic_position,y_axis_slab_thickness(),(nema_length+minimum_thickness)/2]);
+        translate([0,0,tzz]) cube([mount_brick_width,y_axis_slab_thickness(),(nema_length)/2+plate_thickness]);
         translate([profile_width/2, 0-e, tz_hole]) rotate([-90,0,0]) cylinder(d=frame_bolts+mtol, h=15+e);
+        if (top) pin(0.1);
+    }
+    slabExtended = nema17_size(nema_length)[0]>profile_width+y_axis_slab_thickness()?0:nema17_size(nema_length)[0];
+    rest_thickness = (nema17_size(nema_length)[0] - profile_width - y_axis_slab_thickness());
+    difference(){ //second plate (reinforcement)
+        translate([-slabExtended,profile_width+y_axis_slab_thickness(),tzz]) cube([mount_brick_width+slabExtended,rest_thickness,nema_length/2+plate_thickness]);
+        translate([profile_width/2, profile_width+y_axis_slab_thickness()-e, tz_hole]) rotate([-90,0,0]) cylinder(d=frame_bolts+mtol, h=rest_thickness+2e);
         if (top) pin(0.1);
     }
     if (!top) pin();
@@ -153,17 +162,18 @@ module pin(tolerance=0){
 *
 */
 module XY_motor_mount_plate(top=true, zeroz=false, thickness=minimum_thickness/2){
-    xy = nema17_size(nema_length)[0];
+    x = nema17_size(nema_length)[0];
+    y = max(nema17_size(nema_length)[0],profile_width+y_axis_slab_thickness()*2);
     h = thickness;
     tz = zeroz?0:mz+h/2;
     // echo ("tz",tz);
     if (top)
         translate([0,0,tz]) difference(){    
-            cube([xy,xy,h], center=true);
+            translate([mount_brick_width/2,(y-x)/2,0]) cube([x+mount_brick_width,y,h], center=true);
             translate([0,0,-5]) cylinder(d=motor_shaft_hole, h=20);
         }
     else
-        translate([0,0,-h/2]) cube([xy,xy,h], center=true);
+        translate([mount_brick_width/2,(y-x)/2,-h/2]) cube([x+mount_brick_width,y,h], center=true);
 }
 
 /**

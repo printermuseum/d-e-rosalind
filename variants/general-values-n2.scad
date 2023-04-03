@@ -3,7 +3,7 @@
 // external X and Y dimensions
 external=400;
 // external Z dimensions
-externalZ = 400;
+externalZ = 600;
 
 // size of aluminum profile section
 profile_width=20;
