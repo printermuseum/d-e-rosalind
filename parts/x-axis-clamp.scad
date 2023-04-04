@@ -26,10 +26,10 @@ bearingClampTolerance = btol;
 
 /* Print or Preview */
 
-//print_all_x_axis_clamps();
+print_all_x_axis_clamps();
 // translate([100,0,0]) print("right");
 // x_axis_clamp(false, side="right", position=80);
- translate ([0,100,0]) x_axis_clamp(false, side="left", position=80);
+// translate ([0,100,0]) x_axis_clamp(false, side="left", position=80);
 
 /* Calculated Values */
 

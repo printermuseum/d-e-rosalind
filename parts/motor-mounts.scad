@@ -163,17 +163,18 @@ module pin(tolerance=0){
 */
 module XY_motor_mount_plate(top=true, zeroz=false, thickness=minimum_thickness/2){
     x = nema17_size(nema_length)[0];
-    y = max(nema17_size(nema_length)[0],profile_width+y_axis_slab_thickness()*2);
+    y = nema17_size(nema_length)[1];
+//    y = max(nema17_size(nema_length)[0],profile_width+y_axis_slab_thickness()*2);
     h = thickness;
     tz = zeroz?0:mz+h/2;
     // echo ("tz",tz);
     if (top)
         translate([0,0,tz]) difference(){    
-            translate([mount_brick_width/2,(y-x)/2,0]) cube([x+mount_brick_width,y,h], center=true);
+            translate([0,(y-x)/2,0]) cube([x,y,h], center=true);
             translate([0,0,-5]) cylinder(d=motor_shaft_hole, h=20);
         }
     else
-        translate([mount_brick_width/2,(y-x)/2,-h/2]) cube([x+mount_brick_width,y,h], center=true);
+        translate([0,(y-x)/2,-h/2]) cube([x,y,h], center=true);
 }
 
 /**
