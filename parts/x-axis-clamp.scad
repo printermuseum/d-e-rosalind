@@ -39,7 +39,7 @@ bearingOD = bearing_size(y_carriage_bearing)[1];
 bearingID = bearing_size(y_carriage_bearing)[0];
 nuth = 5;
 
-lpw = bearingOD+profile_width/2; //left part width
+lpw = bearingOD+minimum_thickness*3; //left part width
 lmuHeight = bearing_size(y_linear_bearing)[1];
 x_rod_dist = x_carriage_rod_distance;
 bearing2Z = sthick+mtol+bearingHeight+mtol+sthick+mtol;
