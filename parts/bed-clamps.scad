@@ -64,7 +64,7 @@ bolts = frame_bolts;
 module print_all_bed_clamps(){
     print(endstop_adjuster=true);
     translate([width*1.5, 0, 0]) mirror() print();
-    if (rigid) translate([0, width*2, 0]) {
+    if (rigid) translate([0, width*3, 0]) {
         print();
         translate([width*1.5, 0, 0]) mirror() print();
     }

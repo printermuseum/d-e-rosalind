@@ -61,9 +61,9 @@ module XY_motor_mount(){
 *
 */
 module print(){
-    print_one(left=true);
-    translate([nema17_size()[0]*2.5,0,0]) print_one(left=false);
-    // translate([-nema17_size()[0]/2,-nema17_size()[0],0]) print_z_motor_mount();
+    //print_one(left=true);
+    //translate([nema17_size()[0]*2.5,0,0]) print_one(left=false);
+    translate([-nema17_size()[0]/2,-nema17_size()[0],0]) print_z_motor_mount();
 }
 
 /**
